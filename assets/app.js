@@ -1,5 +1,22 @@
 import { tasks, mechanisms } from './data.js';
 
+// WebGL and CAD assets are loaded only after the reader asks to explore.
+document.querySelectorAll('[data-camera]').forEach(button => { button.disabled = true; });
+document.querySelector('#start-viewer').addEventListener('click', async function () {
+  this.disabled = true;
+  const status = document.querySelector('#model-loading');
+  status.textContent = 'Loading the 3D viewer…';
+  try {
+    const { startViewer } = await import('./mechanism-viewer.js');
+    await startViewer(tasks);
+  } catch (error) {
+    status.textContent = '3D is unavailable in this browser. The mechanism close-up videos above remain available.';
+    this.disabled = false;
+    this.textContent = 'Retry 3D viewer';
+    console.error('3D viewer could not start:', error);
+  }
+});
+
 const $ = (selector) => document.querySelector(selector);
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let paused = reducedMotion.matches || Boolean(navigator.connection?.saveData);

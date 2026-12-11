@@ -24,6 +24,7 @@
   <link rel="canonical" href="https://agentic-design.github.io/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/viewer.css">
   <script type="module" src="assets/app.js"></script>
 </head>
 <body>
@@ -31,7 +32,7 @@
   <header class="site-header">
     <nav class="nav container" aria-label="Main navigation">
       <a class="wordmark" href="#"><svg aria-hidden="true" viewBox="0 0 30 32"><path d="M4 3h22M8 3v9l14 12v5M22 3v9L8 24v5M8 12l14 12M22 12 8 24"/></svg>AGCCD<span class="nav-divider">/</span><span class="nav-affiliation">Berkeley</span></a>
-      <div class="nav-links"><a href="#tasks">Tasks</a><a href="#method">Method</a><a href="#library">Mechanisms</a><a href="#results">Results</a><a class="nav-paper" href="assets/paper/agccd.pdf">Paper <span aria-hidden="true">↗</span></a></div>
+      <div class="nav-links"><a href="#tasks">Tasks</a><a href="#explore">Explore in 3D</a><a href="#method">Method</a><a href="#library">Mechanisms</a><a href="#results">Results</a><a class="nav-paper" href="assets/paper/agccd.pdf">Paper <span aria-hidden="true">↗</span></a></div>
     </nav>
   </header>
   <main id="main">
@@ -76,6 +77,41 @@
         </div>
         <p class="media-caption task-note" id="task-note"></p>
       </div>
+    </section>
+
+    <section class="section container" id="explore" aria-labelledby="explore-title">
+      <div class="section-heading"><div><p class="eyebrow">Hands-on / Interactive 3D</p><h2 id="explore-title">Take the mechanism apart.</h2></div><p>Rotate the actual CAD. Reveal the hidden links.<br> Move through the mechanism’s recorded poses.</p></div>
+      <div class="explorer" id="explorer">
+        <div class="explorer-visual">
+          <div class="explorer-toolbar"><span id="model-title">Nut cracking mechanism</span><div role="group" aria-label="Camera views"><button data-camera="home" title="Reset camera">Reset</button><button data-camera="front">Front</button><button data-camera="side">Side</button><button data-camera="below">Under</button></div></div>
+          <div class="model-stage" id="model-stage" aria-busy="false">
+            <div class="model-placeholder" id="model-placeholder"><img src="assets/images/force_amplifier.webp" width="1000" height="800" loading="lazy" alt="CAD preview of the nut-cracking mechanism"><button class="button primary" id="start-viewer">Explore the mechanism in 3D <span aria-hidden="true">↗</span></button><p id="model-loading" role="status">Drag to rotate · Scroll or pinch to zoom</p></div>
+            <span id="part-callout" class="part-callout" hidden></span>
+          </div>
+          <div class="model-legend"><span><i class="role-input"></i>Input</span><span><i class="role-transmission"></i>Transmission</span><span><i class="role-output"></i>Output</span><span><i class="role-support"></i>Support / hardware</span></div>
+          <p class="model-help" id="model-help">Drag to orbit · Pinch or scroll to zoom · Click a part to identify it.<br> Keyboard: focus the model, use arrow keys to orbit and + / − to zoom.</p>
+        </div>
+        <fieldset class="explorer-controls" id="explorer-controls" disabled>
+          <legend class="sr-only">Mechanism inspection controls</legend>
+          <label for="model-task">Choose a mechanism</label><select id="model-task"></select>
+          <div class="model-control-heading"><label for="model-pose">Recorded motion</label><output id="model-pose-count" for="model-pose">Pose 1</output></div>
+          <input id="model-pose" type="range" min="0" max="1" value="0" step="1" aria-describedby="model-pose-note">
+          <p id="model-phase" class="model-phase" aria-live="polite">Starting pose</p>
+          <div id="model-phases" class="model-phases" role="group" aria-label="Jump to a recorded phase"></div>
+          <p id="model-pose-note" class="control-note">Scrub the recorded states. The robot arm is held out of view so the mechanism’s motion is easier to see.</p>
+          <div class="model-control-heading"><label for="model-explode">Spread parts apart</label><output id="model-explode-value" for="model-explode">0%</output></div>
+          <input id="model-explode" type="range" min="0" max="100" value="0" step="1">
+          <p class="control-note" id="model-explode-note">Assembled configuration</p>
+          <label class="model-check"><input type="checkbox" id="model-fade" checked> See through supports</label>
+          <label class="model-check"><input type="checkbox" id="model-hardware" checked> Show fasteners and springs</label>
+          <label for="model-part" class="part-select-label">Inspect a part</label><select id="model-part"><option value="">Click a part or choose one</option></select>
+          <label class="model-check"><input type="checkbox" id="model-isolate" disabled> Isolate selected part</label>
+          <p class="selected-part-info" id="model-part-info" aria-live="polite">Select a part to highlight it and see its role.</p>
+          <a class="inline-link" id="model-video-link" href="#task-force_amplifier">Watch this mechanism do the task <span aria-hidden="true">↗</span></a>
+        </fieldset>
+      </div>
+      <p class="media-caption">Actual CAD from the paper’s frozen rendering assets, shown at recorded rigid-body poses. Springs and flexible fingers are displayed as rigid CAD geometry. Exploded spacing is an illustration of the parts, not a simulated assembly or a new physics experiment.</p>
+      <noscript><p><a href="#tasks">Watch the mechanism close-up videos</a> to inspect the moving parts without the 3D viewer.</p></noscript>
     </section>
 
     <section class="section container" id="method" aria-labelledby="method-title">

@@ -1,0 +1,92 @@
+[
+  {
+    "task": "advil_cap",
+    "parts": 32,
+    "poses": 30,
+    "sources": [
+      {
+        "path": "outputs/figures_work/frozen/advil_cap.pkl",
+        "sha256": "ad49bd8b11435891b56e175d79df729c5dafee2acf9c8d4c0f0a5f36ff0fc111"
+      },
+      {
+        "path": "outputs/figures_work/frozen/advil_cap.npz",
+        "sha256": "cdb5f83f808854828da8b231a66954d399b9bec5671df1d4bc064a071ab76eed"
+      }
+    ]
+  },
+  {
+    "task": "padlock_key",
+    "parts": 39,
+    "poses": 44,
+    "sources": [
+      {
+        "path": "outputs/figures_work/frozen/padlock_key.pkl",
+        "sha256": "862d2ac3751c05a084b5f6227b955ef340570c160cecae6133eaaae5faae0b28"
+      },
+      {
+        "path": "outputs/figures_work/frozen/padlock_key.npz",
+        "sha256": "c6a9434974db1ee2ef93c964242dfde3363741a922a9bbbec71830427b989cc7"
+      }
+    ]
+  },
+  {
+    "task": "card_pickup",
+    "parts": 45,
+    "poses": 27,
+    "sources": [
+      {
+        "path": "outputs/figures_work/frozen/card_pickup.pkl",
+        "sha256": "1831d3fc3668ccad36ec666728ce8914e05bfe33650ae8840435a9fdd75e4c6d"
+      },
+      {
+        "path": "outputs/figures_work/frozen/card_pickup.npz",
+        "sha256": "8d25b41330abc28bee7b729f1f9c4b9a75b6c32c4add09e675c8081efd2dfbd8"
+      }
+    ]
+  },
+  {
+    "task": "force_amplifier",
+    "parts": 31,
+    "poses": 51,
+    "sources": [
+      {
+        "path": "outputs/figures_work/frozen/force_amplifier.pkl",
+        "sha256": "00ec9576dfe76185d3ddd657a997b57e8c85ceba4eb94f4cfd29c399b4cecf43"
+      },
+      {
+        "path": "outputs/figures_work/frozen/force_amplifier.npz",
+        "sha256": "ade4ae185e0723d2b207d34e60d359ba92e88028513f2c9f42f6259cb9686337"
+      }
+    ]
+  },
+  {
+    "task": "rj45_unplug",
+    "parts": 52,
+    "poses": 88,
+    "sources": [
+      {
+        "path": "outputs/figures_work/frozen/rj45_unplug.pkl",
+        "sha256": "6593067d427770fd061f949c42dc00ffbcb13e0967bba04a67dc758987561c16"
+      },
+      {
+        "path": "outputs/figures_work/frozen/rj45_unplug.npz",
+        "sha256": "a8c717b8b4783ae6e35c78145ca71724fd3c908e427174227133c5b43d09c988"
+      }
+    ]
+  },
+  {
+    "task": "scissor_latch",
+    "parts": 48,
+    "poses": 107,
+    "sources": [
+      {
+        "path": "outputs/figures_work/frozen/scissor_latch.pkl",
+        "sha256": "bdc669434cd570ef36d0d463ddfbfc5284c0af846ef777f133c9d562e62c3fdc"
+      },
+      {
+        "path": "outputs/figures_work/frozen/scissor_latch_record.npz",
+        "sha256": "4ef6e01cc8802409de4929b7b03f29af098d2a07bfa98948cbd6208221298ae6"
+      }
+    ]
+  }
+]
