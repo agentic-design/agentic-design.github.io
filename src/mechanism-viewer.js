@@ -290,7 +290,7 @@ export async function startViewer(tasks) {
 
   tasks.forEach(task => $('#model-task').append(new Option(task.short, task.id)));
   stage.append(canvas);
-  try { await load('force_amplifier'); }
+  try { await load('scissor_latch'); }
   catch (error) { renderer.dispose(); controls.dispose(); canvas.remove(); $('#model-task').replaceChildren(); throw error; }
   controls.addEventListener('change', render);
   const resizeObserver = new ResizeObserver(resize); resizeObserver.observe(stage);
