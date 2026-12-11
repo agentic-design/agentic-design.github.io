@@ -1,0 +1,4 @@
+assets/videos/*.sha256
+node_modules/
+__pycache__/
+.DS_Store
