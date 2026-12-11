@@ -8,7 +8,7 @@ Static academic project page for **AGCCD: Agentic Gripper and Controller Co-Desi
 python3 -m http.server 8000
 ```
 
-Open http://localhost:8000. The checked-in site needs no installation or build step to serve. There are no analytics or third-party runtime requests. Inter is self-hosted under its included SIL Open Font License.
+Open http://localhost:8000. The checked-in site needs no installation or build step to serve. There are no analytics or third-party runtime requests. Inter and Patrick Hand are self-hosted under their included SIL Open Font Licenses.
 
 ## Publish
 
@@ -20,12 +20,21 @@ Push to `main`. `.github/workflows/pages.yml` uploads the static assets and depl
 - `assets/data.js`: six task explanations and the 28-mechanism catalogue.
 - `assets/app.js`: task and viewpoint selection, mechanism filtering, accessible keyboard navigation, citation copy, and playback management.
 - `assets/style.css`: responsive layout and locally served variable font.
+- `assets/method.js` and `assets/method.css`: interactive Figure 1, stage explanations, media selection, and responsive diagram styling.
 - `src/mechanism-viewer.js`: the interactive 3D viewer source; bundled locally with Three.js into `assets/mechanism-viewer.js`.
 - `assets/models/`: six GLB assemblies, recorded per-part poses, and source provenance.
 - `assets/paper/agccd.pdf`: supplied manuscript `_RSS_2027__Agentic_Design (16).pdf`.
 - `assets/media-manifest.json`: all 45 clips, source paths and SHA-256 hashes, rendering notes, sizes, and codec metadata.
 
 The publication layout uses a video-backed title treatment inspired by [ImPress](https://vr-impress.github.io/), with the supplied manuscript abstract and descriptive scientific section headings. Task selection also draws on [VABAR](https://berkeleyautomation.github.io/vabar-website/). Layout and code are original. The UC Berkeley wordmark is the unmodified official white SVG from [Berkeley’s brand site](https://brand.berkeley.edu/wp-content/themes/gallantry/dist/imgs/logo-uc-berkeley.svg).
+
+The authors appear directly below the title, followed by the affiliation and the unmodified [official AUTOLAB logo](https://autolab.berkeley.edu/assets/header/logo.svg). Figure 1’s hand-lettered labels, grouped stages, and forward/feedback arrows draw visual inspiration from [Agentic Robotics, Figure 2](https://berkeleyautomation.github.io/agentic-robotics/). Its diagram and code are original; its content adapts AGCCD manuscript version (16), Figure 1 and §IV.
+
+## Interactive method figure
+
+The eight selectable stages explain task inputs, the motion program, mechanism design, controller synthesis, the shared design harness, simulated execution, causal failure tracing, and the physical prototype. Selecting a stage updates the supporting explanation and an existing paper figure or recorded clip. The figure shares the site's lazy playback, pause, and reduced-motion handling. Tab / Enter and arrow keys work alongside pointer input. On smaller screens, the diagram becomes a two-column stage selector; selecting a stage opens its explanation, with a link back to the stages.
+
+The original paper figure remains linked below the interactive adaptation. The controller detail explicitly identifies the padlock graph as a different task example; the physical clip is labeled as a dry-tabletop demonstration. The website diagram illustrates the method and does not run the agent or physics simulation.
 
 ## Updating the paper for arXiv
 

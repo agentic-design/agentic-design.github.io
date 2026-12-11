@@ -25,6 +25,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/viewer.css">
+  <link rel="stylesheet" href="assets/method.css">
   <script type="module" src="assets/app.js"></script>
 </head>
 <body>
@@ -41,6 +42,10 @@
       <div class="hero-shade" aria-hidden="true"></div>
       <div class="hero-content">
         <h1 id="paper-title"><span class="paper-acronym">AGCCD<span class="sr-only">:</span></span><span class="paper-title">Agentic Gripper and Controller Co-Design<br> with Causal Failure Tracing</span></h1>
+        <div class="hero-authorship" aria-label="Authors and affiliation">
+          <p class="authors">Uksang Yoo, Anton Kourakin, Alvin Zhu, Kaiyuan Chen,<br class="author-break"> Shuangyu Xie, Cael Magner, and Ken Goldberg</p>
+          <div class="affiliation"><a class="autolab-brand" href="https://autolab.berkeley.edu/" aria-label="UC Berkeley AUTOLAB"><img src="assets/images/autolab.svg" width="295" height="90" alt="AUTOLAB"></a><p>University of California, Berkeley</p></div>
+        </div>
         <div class="resource-links">
           <a class="button" href="assets/paper/agccd.pdf">Paper PDF ↗</a>
           <a class="button" href="#tasks">Videos</a>
@@ -51,10 +56,6 @@
       <div class="hero-caption"><p>Recorded simulation rollouts · Source playback speeds retained</p><button class="text-button" id="motion-toggle" aria-pressed="false">Pause animations Ⅱ</button></div>
     </section>
 
-    <section class="author-section container" aria-label="Authors and affiliation">
-      <p class="authors">Uksang Yoo, Anton Kourakin, Alvin Zhu, Kaiyuan Chen,<br class="author-break"> Shuangyu Xie, Cael Magner, and Ken Goldberg</p>
-      <p class="affiliation">University of California, Berkeley</p>
-    </section>
 
     <section class="section abstract-section container" id="abstract" aria-labelledby="abstract-title">
       <h2 id="abstract-title">Abstract</h2>
@@ -63,8 +64,51 @@
 
     <section class="section container" id="method" aria-labelledby="method-title">
       <div class="section-heading"><h2 id="method-title">Method</h2><p>AGCCD jointly synthesizes an underactuated gripper mechanism and its closed-loop controller. Mechanical verification and simulated execution provide feedback for revisions to the design, controller, and manipulation strategy.</p></div>
-      <figure class="paper-figure"><a href="assets/images/overview.webp" target="_blank" rel="noopener"><img src="assets/images/overview.webp" width="1503" height="819" loading="lazy" alt="AGCCD pipeline from a water retrieval task through mechanism construction, controller revision, verification, and simulated and physical execution."></a><figcaption>From a task description to a mechanism and its controller. The agent can revise either side as it diagnoses failures. Figure 1 from the paper.</figcaption></figure>
-      <div class="failure-layout"><div><h3>Causal failure tracing</h3><p>The agent identifies the earliest failed interaction and tests candidate causes through targeted modifications and repeated simulation. The framework distinguishes four categories of limitations.</p><div class="failure-list"><div><b>Mechanical</b><span>Change geometry, topology, motion range, or force transmission.</span></div><div><b>Controller</b><span>Adjust robot motion, actuation, or observation-conditioned recovery.</span></div><div><b>Strategy</b><span>Revise the motion program and, when needed, both design and control.</span></div><div><b>Observability</b><span>Constrain uncertain states or make mechanical events detectable.</span></div></div></div><figure class="controller-figure"><a href="assets/images/controller.webp" target="_blank" rel="noopener"><img src="assets/images/controller.webp" width="1004" height="864" loading="lazy" alt="Padlock control graph with observation, insertion, turning, success checks, and retry branches."></a><figcaption>Closed-loop control for padlock unlocking. Checks and conditional branches let the robot retry after a failed interaction.</figcaption></figure></div>
+      <figure class="method-figure" id="method-figure" aria-labelledby="method-figure-title" aria-describedby="method-figure-caption">
+        <div class="method-figure-heading"><h3 id="method-figure-title">Gripper and controller co-design</h3><p>Select a stage to inspect its role and the retrieval example.</p></div>
+        <div class="method-diagram" aria-label="Interactive AGCCD pipeline">
+          <div class="method-region" aria-hidden="true"><span>AGCCD</span><small>Iterative co-design</small></div>
+          <svg class="method-connections" viewBox="0 0 1120 580" aria-hidden="true">
+            <defs>
+              <marker id="method-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker>
+            </defs>
+            <g class="method-edge" data-connects="task program"><path d="M180 295H205V155H246"/></g>
+            <g class="method-edge" data-connects="program design control"><path d="M405 190V210H321V235"/><path d="M405 210H487V235"/></g>
+            <g class="method-edge method-edge-design" data-connects="design simulation"><path d="M396 270H410V218H646V272H683"/><text x="615" y="205" text-anchor="middle">CAD</text></g>
+            <g class="method-edge method-edge-control" data-connects="control simulation"><path d="M562 350H683"/><text x="620" y="337" text-anchor="middle">code</text></g>
+            <g class="method-edge" data-connects="simulation physical"><path d="M853 310H937"/><text x="895" y="292" text-anchor="middle">fabricate</text></g>
+            <g class="method-edge" data-connects="simulation diagnosis"><path d="M768 405V450"/><text x="781" y="434">execution trace</text></g>
+            <g class="method-edge method-feedback" data-connects="diagnosis program design control"><path d="M855 495H890V45H405V112"/><text x="615" y="32" text-anchor="middle">revise mechanism, controller, or strategy</text></g>
+          </svg>
+          <button class="method-node node-task" data-method="task" aria-pressed="false" aria-controls="method-detail"><span class="method-number">1</span><span class="method-node-title">Task specification</span><img src="assets/posters/scissor_latch.webp" width="640" height="360" loading="lazy" alt=""><span class="method-node-note">Instruction + environment<br>+ success criteria</span></button>
+          <button class="method-node node-program" data-method="program" aria-pressed="false" aria-controls="method-detail"><span class="method-number">2</span><span class="method-node-title">Motion program</span><span class="method-node-note">Arm motion · gripper actuation · contact events</span></button>
+          <button class="method-node node-design" data-method="design" aria-pressed="true" aria-controls="method-detail"><span class="method-number">3</span><span class="method-node-title">Mechanism</span><img src="assets/images/scissor_latch.webp" width="1000" height="800" loading="lazy" alt=""><span class="method-node-note">Scissor · latch · jaws · spring</span></button>
+          <button class="method-node node-control" data-method="control" aria-pressed="false" aria-controls="method-detail"><span class="method-number">4</span><span class="method-node-title">Controller</span><span class="method-mini-graph" aria-hidden="true"><span>enter</span><b>→</b><span>catch</span><i>↓</i><span>deliver</span><b>←</b><span>raise</span></span><span class="method-node-note">Closed-loop control code</span></button>
+          <button class="method-node node-tools" data-method="tools" aria-pressed="false" aria-controls="method-detail"><span class="method-number">5</span><span class="method-node-title">Design harness</span><span class="method-node-note">28 mechanisms · CAD · mechanical verification</span></button>
+          <button class="method-node node-simulation" data-method="simulation" aria-pressed="false" aria-controls="method-detail"><span class="method-number">6</span><span class="method-node-title">Simulated execution</span><img src="assets/posters/scissor_latch-detail.webp" width="640" height="360" loading="lazy" alt=""><span class="method-node-note">Evaluate mechanism + code</span></button>
+          <button class="method-node node-diagnosis" data-method="diagnosis" aria-pressed="false" aria-controls="method-detail"><span class="method-number">7</span><span class="method-node-title">Causal failure tracing</span><span class="method-node-note">Locate the failed interaction<br>and test candidate causes</span></button>
+          <button class="method-node node-physical" data-method="physical" aria-pressed="false" aria-controls="method-detail"><span class="method-number">8</span><span class="method-node-title">Physical prototype</span><img src="assets/posters/hardware.webp" width="640" height="360" loading="lazy" alt=""><span class="method-node-note">Fabrication + robot execution</span></button>
+        </div>
+        <div class="method-key"><span><i class="method-key-forward"></i> Forward flow</span><span><i class="method-key-feedback"></i> Revision feedback</span><span class="method-key-note">Green: mechanism · Blue: controller</span></div>
+        <div class="method-detail" id="method-detail" role="region" aria-labelledby="method-detail-title">
+          <div class="method-detail-text" aria-live="polite" aria-atomic="true">
+            <p class="method-detail-label" id="method-detail-label">3 / 8 · Mechanical design</p>
+            <h4 id="method-detail-title">Synthesize the underactuated mechanism</h4>
+            <p id="method-detail-body">The agent composes parametric mechanisms and reusable CAD components to produce the motions, forces, and contacts specified by the motion program.</p>
+            <p class="method-example" id="method-detail-example"><strong>Retrieval example.</strong> A scissor linkage extends reach; a latch, jaws, and spring provide object capture and retention. The sequence shown illustrates the component assembly.</p>
+            <a id="method-detail-link" class="inline-link" href="#explore">Inspect the interactive CAD models <span aria-hidden="true">↗</span></a>
+            <a class="method-back" href="#method-figure">Back to the stages ↑</a>
+          </div>
+          <div class="method-detail-media">
+            <video id="method-video" data-src="assets/videos/assembly.mp4" controls muted loop playsinline preload="none" poster="assets/posters/assembly.webp" aria-label="Illustrated assembly of the retrieval mechanism"></video>
+            <img id="method-detail-image" src="assets/images/scissor_latch.webp" width="1000" height="800" alt="Retrieval mechanism CAD" hidden>
+            <p id="method-media-caption">Component assembly illustration</p>
+          </div>
+        </div>
+        <figcaption id="method-figure-caption"><strong>Figure 1.</strong> Interactive adaptation of the paper’s overview. The agent jointly revises the mechanism and its controller using mechanical verification and simulated execution. The physical prototype is demonstrated on a dry tabletop. <a href="assets/images/overview.webp" target="_blank" rel="noopener">View the original paper figure ↗</a></figcaption>
+        <noscript><p>Stage selection requires JavaScript. <a href="assets/images/overview.webp">Open the complete paper figure</a>.</p></noscript>
+      </figure>
+      <div class="failure-layout" id="failure-tracing"><div><h3>Causal failure tracing</h3><p>The agent identifies the earliest failed interaction and tests candidate causes through targeted modifications and repeated simulation. The framework distinguishes four categories of limitations.</p><div class="failure-list"><div><b>Mechanical</b><span>Change geometry, topology, motion range, or force transmission.</span></div><div><b>Controller</b><span>Adjust robot motion, actuation, or observation-conditioned recovery.</span></div><div><b>Strategy</b><span>Revise the motion program and, when needed, both design and control.</span></div><div><b>Observability</b><span>Constrain uncertain states or make mechanical events detectable.</span></div></div></div><figure class="controller-figure"><a href="assets/images/controller.webp" target="_blank" rel="noopener"><img src="assets/images/controller.webp" width="1004" height="864" loading="lazy" alt="Padlock control graph with observation, insertion, turning, success checks, and retry branches."></a><figcaption>Closed-loop control for padlock unlocking. Checks and conditional branches let the robot retry after a failed interaction.</figcaption></figure></div>
     </section>
 
     <section class="section task-section" id="tasks" aria-labelledby="tasks-title">
@@ -131,7 +175,7 @@
       <p class="results-note"><strong>Scope of these results.</strong> These are the paper’s preliminary simulation findings. The water-retrieval design remains 13% above PLA strength under jam loads. Broader co-design comparisons, failure-diagnosis ablations, and physical evaluation across the six tasks remain future work.</p>
     </div></section>
 
-    <section class="section container paper-section" id="paper" aria-labelledby="paper-section-title"><div><h2 id="paper-section-title">Paper and citation</h2><p>AGCCD: Agentic Gripper and Controller Co-Design<br> with Causal Failure Tracing</p><div class="resource-links"><a class="button primary" href="assets/paper/agccd.pdf">Paper PDF <span aria-hidden="true">↗</span></a><a class="button" href="assets/videos/overview.mp4" download>Video overview <span aria-hidden="true">↓</span></a></div><p class="release-note">arXiv submission forthcoming. Research code is not yet public.</p></div><div class="citation"><div class="citation-heading"><h3>Citation</h3><button class="text-button" id="copy-citation">Copy BibTeX</button></div><pre id="bibtex">@misc{yoo2026agccd,
+    <section class="section container paper-section" id="paper" aria-labelledby="paper-section-title"><div><h2 id="paper-section-title">Paper and citation</h2><p>AGCCD: Agentic Gripper and Controller Co-Design<br> with Causal Failure Tracing</p><div class="resource-links"><a class="button primary" href="assets/paper/agccd.pdf">Paper PDF <span aria-hidden="true">↗</span></a><a class="button" href="assets/videos/overview.mp4" download>Video overview <span aria-hidden="true">↓</span></a></div><p class="release-note">arXiv submission forthcoming. Research code is not yet public.</p></div><div class="citation"><div class="citation-heading"><h3>Citation</h3><button class="text-button" id="copy-citation">Copy BibTeX</button></div><pre id="bibtex" tabindex="0" role="region" aria-label="BibTeX citation">@misc{yoo2026agccd,
   title = {AGCCD: Agentic Gripper and Controller
            Co-Design with Causal Failure Tracing},
   author = {Yoo, Uksang and Kourakin, Anton and

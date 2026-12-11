@@ -54,7 +54,7 @@ h4 { font-size: 15px; font-weight: 600; }
 .berkeley-brand img { width: 225px; height: auto; }
 .nav-links { display: flex; align-items: center; gap: 27px; font-size: 13px; }
 .nav-links a { color: white; white-space: nowrap; }
-.hero { position: relative; isolation: isolate; min-height: 730px; height: min(100svh, 1050px); background: #152331; display: grid; align-items: center; overflow: hidden; }
+.hero { position: relative; isolation: isolate; min-height: 850px; height: min(100svh, 1050px); background: #152331; display: grid; align-items: center; overflow: hidden; }
 .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -3; }
 .hero-shade { position: absolute; inset: 0; z-index: -2; background: linear-gradient(180deg, rgba(7,18,30,.67), rgba(7,18,30,.56) 45%, rgba(7,18,30,.70)); }
 .hero-content { width: 100%; max-width: 1240px; padding: 130px 32px 105px; margin: auto; text-align: center; color: white; }
@@ -74,9 +74,12 @@ h4 { font-size: 15px; font-weight: 600; }
 .text-button { border: 0; background: none; padding: 4px 0; color: var(--blue); font-size: 12px; }
 .text-button:hover { text-decoration: underline; }
 .hero-caption .text-button { color: white; font-size: 12px; white-space: nowrap; }
-.author-section { text-align: center; padding-block: 43px 0; }
-.authors { color: #244f70; font-size: 18px; line-height: 1.95; }
-.affiliation { color: var(--text); font-size: 16px; margin-top: 14px; }
+.hero-authorship { margin-top: 22px; text-align: center; }
+.authors { color: white; font-size: 17px; line-height: 1.8; }
+.affiliation { color: white; font-size: 13px; margin-top: 16px; }
+.autolab-brand { display: inline-block; background: #fff; padding: 8px 12px; border-radius: 3px; }
+.autolab-brand img { width: 160px; height: auto; }
+.affiliation p { margin-top: 6px; }
 .abstract-section { max-width: 920px; padding-top: 48px; padding-bottom: 50px; }
 .abstract-section h2 { text-align: center; margin-bottom: 25px; }
 .abstract-text { font-size: 16px; line-height: 1.85; text-align: justify; }
@@ -190,7 +193,7 @@ figcaption, .media-caption { color: var(--muted); font-size: 13px; line-height: 
   .nav { padding: 23px 20px; flex-direction: column; gap: 13px; }
   .berkeley-brand { padding: 0; }
   .nav-links { justify-content: center; gap: 15px; font-size: 11px; width: 100%; }
-  .hero { min-height: 710px; height: 94svh; }
+  .hero { min-height: 900px; height: auto; }
   .hero-content { padding: 150px 22px 100px; }
   .paper-acronym { font-size: 66px; letter-spacing: -2px; margin-bottom: 23px; }
   .paper-title { font-size: 30px; letter-spacing: -.7px; line-height: 1.35; }
@@ -201,10 +204,11 @@ figcaption, .media-caption { color: var(--muted); font-size: 13px; line-height: 
   .hero-caption p { max-width: 200px; }
   .hero-caption .text-button { font-size: 10px; }
   .publication-status { font-size: 11px; }
-  .author-section { padding-top: 31px; }
+  .hero-authorship { margin-top: 22px; }
   .authors { font-size: 15px; line-height: 1.9; }
   .author-break { display: none; }
-  .affiliation { font-size: 14px; }
+  .affiliation { font-size: 12px; margin-top: 16px; }
+  .autolab-brand img { width: 140px; }
   .abstract-section { padding-top: 36px; padding-bottom: 30px; }
   .abstract-text { font-size: 15px; line-height: 1.85; text-align: left; }
   h2 { font-size: 28px; }
@@ -259,3 +263,4 @@ figcaption, .media-caption { color: var(--muted); font-size: 13px; line-height: 
   :root { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+.citation pre:focus-visible { outline: 3px solid #ca941f; outline-offset: -3px; }

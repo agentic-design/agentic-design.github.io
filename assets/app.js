@@ -1,4 +1,5 @@
 import { tasks, mechanisms } from './data.js';
+import { setupMethodFigure } from './method.js';
 
 // WebGL and CAD assets are loaded only after the reader asks to explore.
 document.querySelectorAll('[data-camera]').forEach(button => { button.disabled = true; });
@@ -109,6 +110,11 @@ function replaceVideo(video, id) {
   video.parentElement.querySelector('.video-error')?.remove();
   if (visible.has(video)) { hydrate(video); play(video); }
 }
+setupMethodFigure(id => {
+  const video = $('#method-video');
+  if (id) replaceVideo(video, id);
+  else stop(video);
+});
 function selectView(view) {
   currentView = view === 'below' && !currentTask.below ? 'wide' : view;
   document.querySelectorAll('[data-view]').forEach(button => {
