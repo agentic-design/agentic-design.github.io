@@ -1,7 +1,7 @@
 [
   {
     "task": "advil_cap",
-    "parts": 32,
+    "parts": 36,
     "poses": 30,
     "sources": [
       {
@@ -11,12 +11,20 @@
       {
         "path": "outputs/figures_work/frozen/advil_cap.npz",
         "sha256": "cdb5f83f808854828da8b231a66954d399b9bec5671df1d4bc064a071ab76eed"
+      },
+      {
+        "path": "outputs/figures_work/frozen/advil_cap_record.npz",
+        "sha256": "39fc951d86c999590ba71ec0ac623b62ded1d9b052884717c07045d0517ade6c"
+      },
+      {
+        "path": "dexdesigner/usecases/how_it_works.py",
+        "sha256": "98ee32085e4310fe505ac25763e54adc01ef145148a0e4e0fe79426172567869"
       }
     ]
   },
   {
     "task": "padlock_key",
-    "parts": 39,
+    "parts": 41,
     "poses": 44,
     "sources": [
       {
@@ -26,12 +34,20 @@
       {
         "path": "outputs/figures_work/frozen/padlock_key.npz",
         "sha256": "c6a9434974db1ee2ef93c964242dfde3363741a922a9bbbec71830427b989cc7"
+      },
+      {
+        "path": "outputs/figures_work/frozen/padlock_key_record.npz",
+        "sha256": "73ceb164eba299a5b07afef7426107cdf2a9e15e7f59925cc2428c044d6fa440"
+      },
+      {
+        "path": "dexdesigner/usecases/padlock_key/lock.py",
+        "sha256": "31055fef9a64c70ce3c039fbbf2b7c702bdcf9ef2225f10075bdd02c1cf6f8ea"
       }
     ]
   },
   {
     "task": "card_pickup",
-    "parts": 45,
+    "parts": 48,
     "poses": 27,
     "sources": [
       {
@@ -41,12 +57,20 @@
       {
         "path": "outputs/figures_work/frozen/card_pickup.npz",
         "sha256": "8d25b41330abc28bee7b729f1f9c4b9a75b6c32c4add09e675c8081efd2dfbd8"
+      },
+      {
+        "path": "outputs/figures_work/frozen/card_pickup_record.npz",
+        "sha256": "af3ecc53b9dbb6f3964ec8bfa6e9d82704629c54cf8dc05c297757ad5910f3bd"
+      },
+      {
+        "path": "dexdesigner/usecases/card_pickup/task.py",
+        "sha256": "0085bb94cd8b43ae5e4598751c307dd6e2e7e82ae28a5abfc0d93adc955b6763"
       }
     ]
   },
   {
     "task": "force_amplifier",
-    "parts": 31,
+    "parts": 32,
     "poses": 51,
     "sources": [
       {
@@ -56,12 +80,20 @@
       {
         "path": "outputs/figures_work/frozen/force_amplifier.npz",
         "sha256": "ade4ae185e0723d2b207d34e60d359ba92e88028513f2c9f42f6259cb9686337"
+      },
+      {
+        "path": "outputs/figures_work/frozen/force_amplifier_record.npz",
+        "sha256": "cbcdbe7cb7c4d1319fa4d72678500d7dea9c3767883244127b9def2096e27ad9"
+      },
+      {
+        "path": "dexdesigner/usecases/force_amplifier/task.py",
+        "sha256": "67cad68dea562b874004c248e113822b979c02754edab939180c9285f671db1a"
       }
     ]
   },
   {
     "task": "rj45_unplug",
-    "parts": 52,
+    "parts": 60,
     "poses": 88,
     "sources": [
       {
@@ -71,12 +103,20 @@
       {
         "path": "outputs/figures_work/frozen/rj45_unplug.npz",
         "sha256": "a8c717b8b4783ae6e35c78145ca71724fd3c908e427174227133c5b43d09c988"
+      },
+      {
+        "path": "outputs/figures_work/frozen/rj45_unplug_record.npz",
+        "sha256": "64267dcfa8807ce9e505326336fd86372087aa1830fc008dd91225728442a0ab"
+      },
+      {
+        "path": "dexdesigner/usecases/rj45_unplug/jack.py",
+        "sha256": "a6e9a8a331b6b5be0f1855fd36808033602902a030e52cbb5f59cb1a1836dbb7"
       }
     ]
   },
   {
     "task": "scissor_latch",
-    "parts": 48,
+    "parts": 51,
     "poses": 107,
     "sources": [
       {
@@ -86,6 +126,14 @@
       {
         "path": "outputs/figures_work/frozen/scissor_latch_record.npz",
         "sha256": "4ef6e01cc8802409de4929b7b03f29af098d2a07bfa98948cbd6208221298ae6"
+      },
+      {
+        "path": "docs/figures/src/tank.py",
+        "sha256": "ee44ecd9e8e485eba81c1bf2d4952d59f0efaf68049b7d2002d6ed7e51451005"
+      },
+      {
+        "path": "outputs/figures_work/frozen/scissor_latch_results.json",
+        "sha256": "b122b613cddf585c19db65231353ac66fc88994023948d872d5c90c3bc741433"
       }
     ]
   }

@@ -28,7 +28,7 @@ Push to `main`. `.github/workflows/pages.yml` uploads the static assets and depl
 
 The publication layout uses a video-backed title treatment inspired by [ImPress](https://vr-impress.github.io/), with the supplied manuscript abstract and descriptive scientific section headings. Task selection also draws on [VABAR](https://berkeleyautomation.github.io/vabar-website/). Layout and code are original. The UC Berkeley wordmark is the unmodified official white SVG from [Berkeley’s brand site](https://brand.berkeley.edu/wp-content/themes/gallantry/dist/imgs/logo-uc-berkeley.svg).
 
-The authors appear directly below the title, followed by the affiliation and the unmodified [official AUTOLAB logo](https://autolab.berkeley.edu/assets/header/logo.svg). Figure 1’s hand-lettered labels, grouped stages, and forward/feedback arrows draw visual inspiration from [Agentic Robotics, Figure 2](https://berkeleyautomation.github.io/agentic-robotics/). Its diagram and code are original; its content adapts AGCCD manuscript version (16), Figure 1 and §IV.
+The authors appear directly below the title, followed by the Berkeley wordmark and the unmodified [official AUTOLAB logo](https://autolab.berkeley.edu/assets/header/logo.svg) side by side. Figure 1’s hand-lettered labels, grouped stages, and forward/feedback arrows draw visual inspiration from [Agentic Robotics, Figure 2](https://berkeleyautomation.github.io/agentic-robotics/). Its diagram and code are original; its content adapts AGCCD manuscript version (16), Figure 1 and §IV.
 
 ## Interactive method figure
 
@@ -59,7 +59,11 @@ Videos load as their section enters view, pause offscreen and in background tabs
 
 ## Interactive mechanism viewer
 
-The **Interactive mechanism models** section lets readers orbit, zoom, choose front/side/underside cameras, scrub recorded poses, jump between phases, spread parts apart, fade supports, hide fasteners, and click or select individual parts to identify or isolate them. All six mechanisms use the frozen CAD and matching recordings from the paper's render pipeline. It is a geometry/pose explorer, not a browser physics simulation. The retrieval spring follows the recorded barrel and rod seats, with its visible length changing between them. Other springs and flexible-finger bending remain rigid approximations; exploded offsets are solely a viewing aid. The surrounding robot and task objects are omitted.
+The **Interactive mechanism models** section lets readers orbit, zoom, choose front/side/underside cameras, scrub recorded poses, jump between phases, spread parts apart, fade supports, hide fasteners, and click or select individual parts to identify or isolate them. All six mechanisms use the frozen CAD and matching recordings from the paper's render pipeline. It is a geometry/pose explorer, not a browser physics simulation. The retrieval spring follows the recorded barrel and rod seats, with its visible length changing between them. Other springs and flexible-finger bending remain rigid approximations; exploded offsets are solely a viewing aid. The robot arm is omitted.
+
+Task objects are visible by default: the bottle and cap, padlock, card and holder, hazelnut, Ethernet plug and neighboring ports, and retrieval cube with tank outline and water level. **Show task objects** and **See through task objects** control their visibility. Objects can be selected and isolated; they never receive exploded offsets. The camera follows the current mechanism/object bounds while preserving the reader's orbit direction and relative zoom. Context fixtures are excluded from camera fitting so they do not shrink the mechanism unnecessarily.
+
+`scripts/task_objects.py` exports simplified geometry using task-model dimensions and the frozen scene recordings. Object poses are interpolated at the mechanism snapshot steps (clamped to the first/last recording when needed) and transformed into the gripper frame. Static fixtures remain fixed in world coordinates. Cap and bottle poses are independent, so removal leaves the bottle behind. The nut follows the simulation's radius change at its cracking threshold; shell fracture is not rendered. The short Ethernet cable is a rigid illustration attached to the recorded plug. Geometry/recording source hashes are included in the model manifest.
 
 Three.js and the selected model load only after **Load 3D model** is clicked. Rendering happens on interaction instead of continuously. Keyboard controls and a part dropdown provide alternatives to pointer selection; videos remain available if WebGL cannot initialize.
 
@@ -77,6 +81,7 @@ To re-export the 3D assets using the research Python environment (NumPy, SciPy, 
 ```sh
 python scripts/export_models.py --source /path/to/dexdesigner-dev
 python scripts/check_spring.py --source /path/to/dexdesigner-dev
+python scripts/check_objects.py --source /path/to/dexdesigner-dev
 ```
 
 The exporter reads trusted local `outputs/figures_work/frozen/` files. It keeps CAD and poses from the same frozen version, emits only chronological task snapshots (not appended peak-summary states), and records source hashes in `assets/models/manifest.json`.

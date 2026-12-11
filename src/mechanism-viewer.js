@@ -3,13 +3,14 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const $ = selector => document.querySelector(selector);
-const COLORS = { input: 0x2676b8, output: 0xde9138, transmission: 0x9fb7c8, support: 0xb8bfc5, hardware: 0x919aa4 };
+const COLORS = { input: 0x2676b8, output: 0xde9138, transmission: 0x9fb7c8, support: 0xb8bfc5, hardware: 0x919aa4, object: 0xc78b44 };
 const ROLES = {
   input: 'Input: couples the gripper’s actuation into the mechanism.',
   output: 'Output: acts on the task object or directly controls its motion.',
   transmission: 'Transmission: carries motion or force between the input and output.',
   support: 'Support: locates and constrains the moving components.',
   hardware: 'Hardware: a fastener, bearing, guide, spring, or other assembly component.',
+  object: 'Task object: simplified geometry following the recorded scene motion. It stays in place in exploded views.',
 };
 const PHASES = {
   placed: 'Positioned', descend: 'Approach', approach: 'Approach', settle: 'Settle', lower: 'Lower',
@@ -45,7 +46,7 @@ export async function startViewer(tasks) {
   controls.zoomSpeed = .8;
   const loader = new GLTFLoader();
   const raycaster = new THREE.Raycaster();
-  let root, data, meshes = [], selected = '', span = 200, center = new THREE.Vector3();
+  let root, data, meshes = [], selected = '', span = 200, mechanismSpan = 200, center = new THREE.Vector3();
   let request = 0, visible = true, renderQueued = false;
 
   function render() {
@@ -98,11 +99,13 @@ export async function startViewer(tasks) {
     const fade = $('#model-fade').checked;
     const hardware = $('#model-hardware').checked;
     const isolate = $('#model-isolate').checked && Boolean(selected);
+    const objects = $('#model-objects').checked;
+    const objectFade = $('#model-object-fade').checked;
     for (const mesh of meshes) {
       const p = mesh.userData.part;
       const chosen = mesh.name === selected;
-      mesh.visible = (!isolate || chosen) && (hardware || p.role !== 'hardware' || chosen);
-      const opacity = chosen ? 1 : fade && p.support ? .12 : selected && !isolate ? .38 : 1;
+      mesh.visible = (!isolate || chosen) && (hardware || p.role !== 'hardware' || chosen) && (!p.taskObject || objects);
+      const opacity = chosen ? 1 : p.taskObject ? (objectFade ? Math.min(.22, p.opacity ?? 1) : p.opacity ?? 1) : fade && p.support ? .12 : selected && !isolate ? .38 : 1;
       mesh.material.opacity = opacity;
       mesh.material.transparent = opacity < 1;
       mesh.material.depthWrite = opacity === 1;
@@ -110,6 +113,8 @@ export async function startViewer(tasks) {
       mesh.material.emissiveIntensity = chosen ? .2 : 0;
       mesh.children.forEach(edge => { edge.material.opacity = opacity * .25; });
     }
+    canvas.dataset.objects = String(objects);
+    canvas.dataset.objectFade = String(objectFade);
     render();
   }
   function selectPart(node) {
@@ -123,7 +128,30 @@ export async function startViewer(tasks) {
     canvas.dataset.selected = node;
     appearance();
   }
-  function pose() {
+  function frameBounds(follow = false) {
+    // Fit the current interaction, rather than all locations visited by the arm.
+    // Keep the reader's orbit direction and relative zoom when scrubbing.
+    const bounds = new THREE.Box3();
+    for (const mesh of meshes) {
+      const p = mesh.userData.part;
+      if (p.context || (p.taskObject && !$('#model-objects').checked)) continue;
+      mesh.updateMatrixWorld(true);
+      bounds.union(mesh.geometry.boundingBox.clone().applyMatrix4(mesh.matrixWorld));
+    }
+    const nextCenter = bounds.getCenter(new THREE.Vector3());
+    const nextSpan = bounds.getSize(new THREE.Vector3()).length();
+    if (follow) {
+      const offset = camera.position.clone().sub(controls.target).multiplyScalar(nextSpan / span);
+      camera.position.copy(nextCenter).add(offset);
+      controls.target.copy(nextCenter);
+    }
+    center.copy(nextCenter); span = nextSpan;
+    controls.minDistance = span * .08; controls.maxDistance = span * 12;
+    camera.near = Math.max(.01, span / 1000); camera.far = span * 100;
+    camera.updateProjectionMatrix();
+    if (follow) controls.update();
+  }
+  function pose(follow = true) {
     if (!data) return;
     const index = Number($('#model-pose').value);
     const frame = data.frames[index];
@@ -132,8 +160,9 @@ export async function startViewer(tasks) {
       const transform = frame.transforms[i];
       mesh.position.fromArray(transform);
       mesh.quaternion.fromArray(transform, 3);
-      mesh.scale.set(1, 1, frame.scales?.[mesh.name] ?? 1);
-      mesh.position.addScaledVector(mesh.userData.explode, explode * span * .23);
+      const scale = frame.objectScales?.[mesh.name] ?? 1;
+      mesh.scale.set(scale, scale, frame.scales?.[mesh.name] ?? scale);
+      if (!mesh.userData.part.taskObject) mesh.position.addScaledVector(mesh.userData.explode, explode * mechanismSpan * .23);
     });
     $('#model-pose-count').textContent = `${index + 1} / ${data.frames.length}`;
     $('#model-phase').textContent = phaseLabel(frame.phase);
@@ -145,6 +174,7 @@ export async function startViewer(tasks) {
     document.querySelectorAll('#model-phases button').forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.frame) === phaseStart)));
     canvas.dataset.pose = String(index);
     canvas.dataset.explode = String(explode);
+    frameBounds(follow === true);
     render();
   }
   function disposeModel(model) {
@@ -175,7 +205,7 @@ export async function startViewer(tasks) {
         const mesh = root.getObjectByName(p.node);
         if (!mesh?.isMesh) throw new Error(`Missing CAD part: ${p.node}`);
         mesh.material.dispose();
-        mesh.material = new THREE.MeshStandardMaterial({ color: COLORS[p.role], roughness: .65, metalness: p.role === 'hardware' ? .45 : .06, flatShading: true, side: THREE.DoubleSide });
+        mesh.material = new THREE.MeshStandardMaterial({ color: p.color || COLORS[p.role], roughness: .65, metalness: p.role === 'hardware' ? .45 : .06, flatShading: true, side: THREE.DoubleSide });
         mesh.userData.part = p;
         mesh.userData.explode = new THREE.Vector3();
         if (p.role !== 'hardware') {
@@ -190,13 +220,15 @@ export async function startViewer(tasks) {
       data.frames.forEach(frame => meshes.forEach((mesh, i) => {
         mesh.position.fromArray(frame.transforms[i]);
         mesh.quaternion.fromArray(frame.transforms[i], 3);
-        mesh.scale.set(1, 1, frame.scales?.[mesh.name] ?? 1);
+        const scale = frame.objectScales?.[mesh.name] ?? 1;
+        mesh.scale.set(scale, scale, frame.scales?.[mesh.name] ?? scale);
         mesh.updateMatrixWorld(true);
         mesh.geometry.computeBoundingBox();
-        bounds.union(mesh.geometry.boundingBox.clone().applyMatrix4(mesh.matrixWorld));
+        if (!mesh.userData.part.taskObject) bounds.union(mesh.geometry.boundingBox.clone().applyMatrix4(mesh.matrixWorld));
       }));
       center = bounds.getCenter(new THREE.Vector3());
       span = bounds.getSize(new THREE.Vector3()).length();
+      mechanismSpan = span;
       meshes.forEach((mesh, i) => {
         const direction = new THREE.Vector3(...data.parts[i].center).sub(center);
         if (direction.length() < span * .03) direction.set(Math.cos(i * 2.4), Math.sin(i * 2.4), .4);
@@ -205,7 +237,8 @@ export async function startViewer(tasks) {
       $('#model-task').value = task;
       $('#model-pose').max = String(data.frames.length - 1);
       // Show the long retrieval mechanism extended on first inspection.
-      const initial = task === 'scissor_latch' ? Math.max(0, data.frames.findIndex(frame => frame.phase === 'latched')) : 0;
+      const firstPhase = { scissor_latch: 'latched', card_pickup: 'close', advil_cap: 'close1', rj45_unplug: 'insert' }[task];
+      const initial = Math.max(0, data.frames.findIndex(frame => frame.phase === firstPhase));
       $('#model-pose').value = String(initial); $('#model-explode').value = '0';
       $('#model-isolate').checked = false; $('#model-isolate').disabled = true;
       const empty = new Option('Click a part or choose one', '');
@@ -220,14 +253,17 @@ export async function startViewer(tasks) {
         $('#model-phases').append(button);
       });
       const label = tasks.find(item => item.id === task).short;
-      $('#model-title').textContent = `${label} · ${data.parts.length} CAD parts`;
-      canvas.setAttribute('aria-label', `${label} mechanism: rotatable 3D CAD with ${data.parts.length} selectable parts.`);
+      const partCount = data.parts.filter(p => !p.taskObject).length;
+      $('#model-title').textContent = `${label} · mechanism and task objects`;
+      $('#model-object-note').textContent = data.objectNote;
+      canvas.setAttribute('aria-label', `${label} mechanism and task objects: rotatable 3D CAD with ${partCount} mechanism parts.`);
+      canvas.dataset.objectCount = String(data.parts.filter(p => p.taskObject).length);
       canvas.dataset.model = task;
       $('#model-video-link').href = `#task-${task}`;
       placeholder.hidden = true;
       fieldset.disabled = false;
       document.querySelectorAll('[data-camera]').forEach(button => { button.disabled = false; });
-      pose(); selectPart(''); resize(); view();
+      pose(false); selectPart(''); resize(); view();
     } catch (error) {
       $('#model-title').textContent = 'Could not load this mechanism';
       if (root) fieldset.disabled = false;
@@ -246,9 +282,14 @@ export async function startViewer(tasks) {
   $('#model-task').addEventListener('change', event => {
     load(event.target.value).catch(() => { $('#model-part-info').textContent = 'Could not load this mechanism. Choose another task or try again.'; });
   });
-  $('#model-pose').addEventListener('input', pose);
-  $('#model-explode').addEventListener('input', pose);
+  $('#model-pose').addEventListener('input', () => pose());
+  $('#model-explode').addEventListener('input', () => pose());
   ['#model-fade', '#model-hardware', '#model-isolate'].forEach(id => $(id).addEventListener('change', appearance));
+  $('#model-objects').addEventListener('change', () => {
+    if (!$('#model-objects').checked && data.parts.find(p => p.node === selected)?.taskObject) selectPart('');
+    appearance(); frameBounds(true); render();
+  });
+  $('#model-object-fade').addEventListener('change', appearance);
   $('#model-part').addEventListener('change', event => selectPart(event.target.value));
   document.querySelectorAll('[data-camera]').forEach(button => button.addEventListener('click', () => view(button.dataset.camera)));
   let pointerStart;

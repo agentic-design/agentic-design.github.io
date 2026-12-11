@@ -15,6 +15,7 @@ from pathlib import Path
 import numpy as np
 import trimesh
 from scipy.spatial.transform import Rotation
+from task_objects import RecordedObjects
 
 TASKS = ('advil_cap', 'padlock_key', 'card_pickup', 'force_amplifier', 'rj45_unplug', 'scissor_latch')
 OUTPUTS = {
@@ -180,7 +181,25 @@ def main():
             frames.append(dict(phase=phase, step=step, transforms=transforms))
             if scales:
                 frames[-1]['scales'] = scales
+        objects = RecordedObjects(source, task)
+        for obj in objects.objects:
+            mesh = obj['mesh'].copy()
+            obj['center'] = mesh.bounds.mean(axis=0)
+            mesh.vertices -= obj['center']
+            node = f'object_{len(info):03d}'
+            scene.add_geometry(mesh, node_name=node, geom_name=node)
+            info.append(dict(node=node, name=obj['name'], label=obj['name'], body=obj['body'],
+                             kind='task object', role='object', taskObject=True, context=obj['context'],
+                             color=obj['color'], opacity=obj['opacity'], center=obj['center'].tolist(), support=False))
+            for frame in frames:
+                transform, scale = objects.transform(obj, frame['step'])
+                frame['transforms'].append(transform)
+                if scale != 1:
+                    frame.setdefault('objectScales', {})[node] = scale
         data = dict(task=task, units='mm', parts=info, frames=frames,
+                    objectNote=('The nut shrinks to the modeled kernel at the cracking threshold; shell fracture is not simulated.' if task == 'force_amplifier' else
+                                'The cable is a rigid illustration attached to the recorded plug; the port row is translucent.' if task == 'rj45_unplug' else
+                                'Task objects use simplified geometry and their own recorded scene poses.'),
                     note='Frozen CAD used for paper renders, in recorded rigid-body poses. '
                          'The retrieval spring follows its two recorded attachment seats; other springs and flexible jaws are rigid approximations. '
                          'Exploded spacing is a viewing aid, not a simulated configuration.')
@@ -188,7 +207,8 @@ def main():
         (out / f'{task}.json').write_text(json.dumps(data, separators=(',', ':')) + '\n')
         manifest.append(dict(task=task, parts=len(info), poses=len(frames),
                              sources=[dict(path=str(p.relative_to(source)), sha256=hashlib.sha256(p.read_bytes()).hexdigest())
-                                      for p in (mesh_source, pose_source)]))
+                                      for p in dict.fromkeys((mesh_source, pose_source, objects.path,
+                                                             *(source / p for p in objects.geometry_sources)))]))
         print(task, len(info), 'parts,', len(frames), 'recorded poses', flush=True)
     (out / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
 

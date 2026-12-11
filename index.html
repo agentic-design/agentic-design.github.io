@@ -32,7 +32,6 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <nav class="nav" aria-label="Main navigation">
-      <a class="berkeley-brand" href="https://www.berkeley.edu/" aria-label="University of California, Berkeley"><img src="assets/images/berkeley.svg" width="225" height="42" alt="UC Berkeley"></a>
       <div class="nav-links"><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#tasks">Videos</a><a href="#explore">3D models</a><a href="#results">Results</a><a href="assets/paper/agccd.pdf">Paper ↗</a></div>
     </nav>
   </header>
@@ -44,7 +43,7 @@
         <h1 id="paper-title"><span class="paper-acronym">AGCCD<span class="sr-only">:</span></span><span class="paper-title">Agentic Gripper and Controller Co-Design<br> with Causal Failure Tracing</span></h1>
         <div class="hero-authorship" aria-label="Authors and affiliation">
           <p class="authors">Uksang Yoo, Anton Kourakin, Alvin Zhu, Kaiyuan Chen,<br class="author-break"> Shuangyu Xie, Cael Magner, and Ken Goldberg</p>
-          <div class="affiliation"><a class="autolab-brand" href="https://autolab.berkeley.edu/" aria-label="UC Berkeley AUTOLAB"><img src="assets/images/autolab.svg" width="295" height="90" alt="AUTOLAB"></a><p>University of California, Berkeley</p></div>
+          <div class="affiliation"><div class="affiliation-logos"><a class="berkeley-brand" href="https://www.berkeley.edu/" aria-label="University of California, Berkeley"><img src="assets/images/berkeley.svg" width="225" height="42" alt="UC Berkeley"></a><a class="autolab-brand" href="https://autolab.berkeley.edu/" aria-label="UC Berkeley AUTOLAB"><img src="assets/images/autolab.svg" width="295" height="90" alt="AUTOLAB"></a></div><p>University of California, Berkeley</p></div>
         </div>
         <div class="resource-links">
           <a class="button" href="assets/paper/agccd.pdf">Paper PDF ↗</a>
@@ -127,7 +126,7 @@
     </section>
 
     <section class="section container" id="explore" aria-labelledby="explore-title">
-      <div class="section-heading"><h2 id="explore-title">Interactive mechanism models</h2><p>Inspect the CAD assemblies and recorded configurations. The viewer supports rotation, part selection, transparency, and exploded views.</p></div>
+      <div class="section-heading"><h2 id="explore-title">Interactive mechanism models</h2><p>Inspect each mechanism together with the object it manipulates. Scrub the recorded motion to see how the parts engage, move, and release the object.</p></div>
       <div class="explorer" id="explorer">
         <div class="explorer-visual">
           <div class="explorer-toolbar"><span id="model-title">Nut cracking mechanism</span><div role="group" aria-label="Camera views"><button data-camera="home" title="Reset camera">Reset</button><button data-camera="front">Front</button><button data-camera="side">Side</button><button data-camera="below">Under</button></div></div>
@@ -135,7 +134,7 @@
             <div class="model-placeholder" id="model-placeholder"><img src="assets/images/force_amplifier.webp" width="1000" height="800" loading="lazy" alt="CAD preview of the nut-cracking mechanism"><button class="button primary" id="start-viewer">Load 3D model</button><p id="model-loading" role="status">Drag to rotate · Scroll or pinch to zoom</p></div>
             <span id="part-callout" class="part-callout" hidden></span>
           </div>
-          <div class="model-legend"><span><i class="role-input"></i>Input</span><span><i class="role-transmission"></i>Transmission</span><span><i class="role-output"></i>Output</span><span><i class="role-support"></i>Support / hardware</span></div>
+          <div class="model-legend"><span><i class="role-input"></i>Input</span><span><i class="role-transmission"></i>Transmission</span><span><i class="role-output"></i>Output</span><span><i class="role-support"></i>Support / hardware</span><span><i class="role-object"></i>Task objects</span></div>
           <p class="model-help" id="model-help">Drag to orbit · Pinch or scroll to zoom · Click a part to identify it.<br> Keyboard: focus the model, use arrow keys to orbit and + / − to zoom.</p>
         </div>
         <fieldset class="explorer-controls" id="explorer-controls" disabled>
@@ -145,10 +144,13 @@
           <input id="model-pose" type="range" min="0" max="1" value="0" step="1" aria-describedby="model-pose-note">
           <p id="model-phase" class="model-phase" aria-live="polite">Starting pose</p>
           <div id="model-phases" class="model-phases" role="group" aria-label="Jump to a recorded phase"></div>
-          <p id="model-pose-note" class="control-note">Scrub the recorded states. The robot arm is held out of view so the mechanism’s motion is easier to see.</p>
+          <p id="model-pose-note" class="control-note">Scrub the recorded states to follow the interaction. The camera follows the mechanism and target object; the robot arm is omitted.</p>
           <div class="model-control-heading"><label for="model-explode">Exploded view</label><output id="model-explode-value" for="model-explode">0%</output></div>
           <input id="model-explode" type="range" min="0" max="100" value="0" step="1">
           <p class="control-note" id="model-explode-note">Assembled configuration</p>
+          <label class="model-check"><input type="checkbox" id="model-objects" checked> Show task objects</label>
+          <label class="model-check"><input type="checkbox" id="model-object-fade"> See through task objects</label>
+          <p id="model-object-note" class="control-note"></p>
           <label class="model-check"><input type="checkbox" id="model-fade" checked> See through supports</label>
           <label class="model-check"><input type="checkbox" id="model-hardware" checked> Show fasteners and springs</label>
           <label for="model-part" class="part-select-label">Inspect a part</label><select id="model-part"><option value="">Click a part or choose one</option></select>
@@ -157,7 +159,7 @@
           <a class="inline-link" id="model-video-link" href="#task-force_amplifier">View the corresponding task video <span aria-hidden="true">↗</span></a>
         </fieldset>
       </div>
-      <p class="media-caption">CAD assemblies from the paper’s rendering assets, shown at recorded poses. The retrieval spring follows its two moving attachment points; other springs and flexible fingers are displayed as rigid geometry. Exploded views illustrate the assembly and do not represent physical motion.</p>
+      <p class="media-caption">CAD assemblies from the paper’s rendering assets, with simplified task objects following their recorded scene poses. The retrieval spring follows its two moving attachment points; other springs and flexible fingers are displayed as rigid geometry. Exploded views separate the mechanism parts; task objects stay at their recorded positions.</p>
       <noscript><p><a href="#tasks">Watch the mechanism close-up videos</a> to inspect the moving parts without the 3D viewer.</p></noscript>
     </section>
 
