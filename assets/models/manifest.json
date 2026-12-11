@@ -70,20 +70,20 @@
   },
   {
     "task": "force_amplifier",
-    "parts": 32,
-    "poses": 51,
+    "parts": 33,
+    "poses": 137,
     "sources": [
       {
-        "path": "outputs/figures_work/frozen/force_amplifier.pkl",
-        "sha256": "00ec9576dfe76185d3ddd657a997b57e8c85ceba4eb94f4cfd29c399b4cecf43"
+        "path": "outputs/website_model_revisions/nut_tip/force_amplifier.pkl",
+        "sha256": "9fe06255a2a6acd0ca86140fd5d676ba90141cf57c72451451b9942ec99b1471"
       },
       {
-        "path": "outputs/figures_work/frozen/force_amplifier.npz",
-        "sha256": "ade4ae185e0723d2b207d34e60d359ba92e88028513f2c9f42f6259cb9686337"
+        "path": "outputs/website_model_revisions/nut_tip/force_amplifier.npz",
+        "sha256": "f69bd21e6a5fa754810ca511f90784c421514351e60373b845e181cf68c5719c"
       },
       {
-        "path": "outputs/figures_work/frozen/force_amplifier_record.npz",
-        "sha256": "cbcdbe7cb7c4d1319fa4d72678500d7dea9c3767883244127b9def2096e27ad9"
+        "path": "outputs/website_model_revisions/nut_tip/force_amplifier_record.npz",
+        "sha256": "7d8899a7b53c25955663e6fdc1c2b4d832f868928084296d26fbbe4112038f02"
       },
       {
         "path": "dexdesigner/usecases/force_amplifier/task.py",

@@ -14,9 +14,9 @@ from scipy.spatial.transform import Rotation, Slerp
 
 
 class RecordedObjects:
-    def __init__(self, source, task):
+    def __init__(self, source, task, record_dir=None):
         self.source, self.task = source, task
-        self.path = source / 'outputs/figures_work/frozen' / f'{task}_record.npz'
+        self.path = (record_dir or source / 'outputs/figures_work/frozen') / f'{task}_record.npz'
         self.record = np.load(self.path, allow_pickle=False)
         self.names = [str(n).split('/')[-1] for n in self.record['body_labels']]
         self.steps = self.record['step'].astype(float)
@@ -110,7 +110,14 @@ class RecordedObjects:
             self.add('Pickup mat', self.box((390, -380, 750), (710, -60, 752)), 'world', '#7b8990', context=True, opacity=.14)
             self.geometry_sources = ['dexdesigner/usecases/card_pickup/task.py']
         elif task == 'force_amplifier':
-            self.add('Hazelnut', trimesh.creation.icosphere(3, 10.5), 'nut', '#a86532')
+            self.add('Intact hazelnut', trimesh.creation.icosphere(3, 10.5), 'nut', '#a86532')
+            self.objects[-1]['state'] = 'intact'
+            self.add('Hazelnut kernel', trimesh.creation.icosphere(3, 7), 'nut', '#e1bd82')
+            self.objects[-1]['state'] = 'cracked'
+            for sign in (-1, 1):
+                self.add(f'Broken shell {1 if sign < 0 else 2} · illustration', self.shell_half(sign), 'nut', '#a86532')
+                self.objects[-1].update(state='cracked', fragment=sign)
+            self.crack_step = float(self.steps[np.flatnonzero(self.record['r_cracked'] > .5)[0]])
             self.geometry_sources = ['dexdesigner/usecases/force_amplifier/task.py']
         elif task == 'rj45_unplug':
             self.add('Target Ethernet plug', self.box((-9, -5.84, -3.3), (13.5, 5.84, 3.3)), 'rj45_plug', '#f1c35f')
@@ -151,14 +158,52 @@ class RecordedObjects:
         for obj in self.objects:
             assert obj['body'] == 'world' or obj['body'] in self.names, obj['body']
 
+    @staticmethod
+    def shell_half(sign):
+        # Hollow shell, with a matching jagged fracture rim. Separation is an
+        # illustration of the recorded threshold, not a fracture simulation.
+        rings, sectors = 14, 64
+        vertices, faces = [], []
+        for radius in (10.5, 8.1):
+            for i in range(rings + 1):
+                for j in range(sectors):
+                    a = 2 * np.pi * j / sectors
+                    rim = np.pi / 2 + sign * (.07 * np.sin(11*a) + .035 * np.sin(23*a))
+                    t = i / rings * rim
+                    vertices.append([radius*np.sin(t)*np.cos(a), sign*radius*np.cos(t), radius*np.sin(t)*np.sin(a)])
+        layer = (rings+1)*sectors
+        for k in (0, 1):
+            for i in range(rings):
+                for j in range(sectors):
+                    a=k*layer+i*sectors+j; b=k*layer+i*sectors+(j+1)%sectors
+                    for tri in ((a,b,b+sectors),(a,b+sectors,a+sectors)):
+                        faces.append(tri if k == 0 else tri[::-1])
+        for j in range(sectors):
+            a=rings*sectors+j; b=rings*sectors+(j+1)%sectors
+            faces.extend(((a,a+layer,b+layer),(a,b+layer,b)))
+        m=trimesh.Trimesh(vertices,faces,process=True)
+        m.fix_normals()
+        return m
+
+    def is_cracked(self, step):
+        i = int(np.clip(np.searchsorted(self.steps, step, side='right')-1, 0, len(self.steps)-1))
+        return bool(self.record['r_cracked'][i] > .5)
+
+    def visible(self, obj, step):
+        return 'state' not in obj or self.is_cracked(step) == (obj['state'] == 'cracked')
+
     def transform(self, obj, step):
         rg, tg = self.body('right_gripper', step)
         rb, tb = self.body(obj['body'], step)
         center = obj['center']
         r = rg.T @ rb
         scale = 1.0
-        if self.task == 'force_amplifier':
-            i = int(np.argmin(abs(self.steps - step)))
-            scale = 7 / 10.5 if self.record['r_cracked'][i] else 1.0
+        if obj.get('fragment') and self.is_cracked(step):
+            rb, tb = self.body('nut', self.crack_step)
+            amount = min(1., .25 + max(0., step-self.crack_step)/25)
+            sign = obj['fragment']
+            rb = rb @ Rotation.from_euler('x', sign * amount * 70, degrees=True).as_matrix()
+            tb = tb + np.array([sign * 14 * amount, sign * 18 * amount, -5 * amount])
+            r = rg.T @ rb
         t = rg.T @ (rb @ (center * scale) + tb - tg)
         return np.round(np.r_[t, Rotation.from_matrix(r).as_quat()], 6).tolist(), scale

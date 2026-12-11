@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export the paper's frozen CAD and recorded poses; never rebuild or change a design.
+"""Export research CAD and recorded poses, including the revised narrow-tip nutcracker.
 
 Run with the research environment's numpy, scipy, and trimesh:
   python scripts/export_models.py --source /path/to/dexdesigner-dev
@@ -22,7 +22,7 @@ OUTPUTS = {
     'advil_cap': {'socket', 'presser0', 'presser1', 'pawl'},
     'padlock_key': {'drum', 'holder', 'collar', 'key_blank'},
     'card_pickup': {'nail', 'shim_nail'},
-    'force_amplifier': {'ram'},
+    'force_amplifier': {'ram', 'jaw_tip'},
     'rj45_unplug': {'blade_left', 'blade_right', 'foot_left', 'foot_right'},
     'scissor_latch': {'jaw_lever_left', 'jaw_lever_right', 'jaw_finger_left', 'jaw_finger_right'},
 }
@@ -34,7 +34,7 @@ NAMES = {
     'hood': 'Centering hood', 'float': 'Alignment carriage', 'drum': 'Helical drum',
     'holder': 'Key holder', 'key_blank': 'Key', 'ram': 'Output ram', 'nail': 'Lifting wedge',
     'shim_nail': 'Thin pickup shim', 'rocker': 'Rocker linkage', 'rod': 'Connecting rod',
-    'frame': 'Support frame', 'frame_bottom': 'Lower support frame',
+    'jaw_tip': 'Tapered steel contact tip · 2 × 2 mm land', 'frame': 'Support frame', 'frame_bottom': 'Lower support frame',
     'upper_left': 'Upper toggle link · left', 'upper_right': 'Upper toggle link · right',
     'lower_left': 'Lower toggle link · left', 'lower_right': 'Lower toggle link · right',
     'shoe_left': 'Input shoe · left', 'shoe_right': 'Input shoe · right',
@@ -107,6 +107,7 @@ def spring_binding(parts):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source', type=Path, required=True)
+    parser.add_argument('--nut-revision', type=Path, default=Path('outputs/website_model_revisions/nut_tip'))
     args = parser.parse_args()
     source = args.source.resolve()
     frozen = source / 'outputs/figures_work/frozen'
@@ -114,11 +115,12 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     manifest = []
     for task in TASKS:
-        mesh_source = frozen / f'{task}.pkl'
+        task_source = (source / args.nut_revision).resolve() if task == 'force_amplifier' else frozen
+        mesh_source = task_source / f'{task}.pkl'
         with mesh_source.open('rb') as f:
             raw = pickle.load(f)
         parts = raw.get('parts', raw)
-        pose_source = frozen / f'{task}.npz'
+        pose_source = task_source / f'{task}.npz'
         if task == 'scissor_latch':
             pose_source = frozen / f'{task}_record.npz'
             poses = tank_poses(raw, pose_source)
@@ -181,7 +183,7 @@ def main():
             frames.append(dict(phase=phase, step=step, transforms=transforms))
             if scales:
                 frames[-1]['scales'] = scales
-        objects = RecordedObjects(source, task)
+        objects = RecordedObjects(source, task, task_source)
         for obj in objects.objects:
             mesh = obj['mesh'].copy()
             obj['center'] = mesh.bounds.mean(axis=0)
@@ -191,16 +193,23 @@ def main():
             info.append(dict(node=node, name=obj['name'], label=obj['name'], body=obj['body'],
                              kind='task object', role='object', taskObject=True, context=obj['context'],
                              color=obj['color'], opacity=obj['opacity'], center=obj['center'].tolist(), support=False))
+            if 'state' in obj:
+                info[-1]['state'] = obj['state']
+            if obj.get('fragment'):
+                info[-1]['illustration'] = True
             for frame in frames:
+                if 'state' in obj:
+                    frame.setdefault('objectVisibility', {})[node] = objects.visible(obj, frame['step'])
+                    frame['cracked'] = objects.is_cracked(frame['step'])
                 transform, scale = objects.transform(obj, frame['step'])
                 frame['transforms'].append(transform)
                 if scale != 1:
                     frame.setdefault('objectScales', {})[node] = scale
         data = dict(task=task, units='mm', parts=info, frames=frames,
-                    objectNote=('The nut shrinks to the modeled kernel at the cracking threshold; shell fracture is not simulated.' if task == 'force_amplifier' else
+                    objectNote=('Revised narrow-tip research CAD. The nut splits at the recorded failure threshold; shell separation is illustrative, not simulated fracture. This revision is separate from the paper’s reported evaluation.' if task == 'force_amplifier' else
                                 'The cable is a rigid illustration attached to the recorded plug; the port row is translucent.' if task == 'rj45_unplug' else
                                 'Task objects use simplified geometry and their own recorded scene poses.'),
-                    note='Frozen CAD used for paper renders, in recorded rigid-body poses. '
+                    note=('Revised narrow-tip CAD in newly recorded rigid-body poses. ' if task == 'force_amplifier' else 'Frozen CAD used for paper renders, in recorded rigid-body poses. ') +
                          'The retrieval spring follows its two recorded attachment seats; other springs and flexible jaws are rigid approximations. '
                          'Exploded spacing is a viewing aid, not a simulated configuration.')
         (out / f'{task}.glb').write_bytes(scene.export(file_type='glb'))

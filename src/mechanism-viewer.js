@@ -47,7 +47,7 @@ export async function startViewer(tasks) {
   const loader = new GLTFLoader();
   const raycaster = new THREE.Raycaster();
   let root, data, meshes = [], selected = '', span = 200, mechanismSpan = 200, center = new THREE.Vector3();
-  let request = 0, visible = true, renderQueued = false;
+  let request = 0, visible = true, renderQueued = false, contactView = false;
 
   function render() {
     if (renderQueued || !visible || document.hidden) return;
@@ -77,8 +77,15 @@ export async function startViewer(tasks) {
   }
   function view(name = 'home') {
     if (!data) return;
+    contactView = name === 'contact';
+    if (contactView) {
+      const nut = meshes.find(m => m.userData.part.name === 'Hazelnut kernel');
+      controls.target.copy(nut.position);
+      camera.position.copy(nut.position).add(new THREE.Vector3(35, -110, 30).divideScalar(Math.min(1, camera.aspect)));
+      controls.minDistance = 12; controls.update(); appearance(); render(); return;
+    }
     const direction = {
-      home: new THREE.Vector3(1.5, -1, .7), front: new THREE.Vector3(1, 0, .03),
+      home: data.task === 'force_amplifier' ? new THREE.Vector3(-.15, -1, .24) : new THREE.Vector3(1.5, -1, .7), front: new THREE.Vector3(1, 0, .03),
       side: new THREE.Vector3(0, -1, .03), below: new THREE.Vector3(.02, -.02, -1),
     }[name];
     // Fit the bounding sphere in the narrower viewport dimension, including mobile.
@@ -93,7 +100,7 @@ export async function startViewer(tasks) {
     controls.minDistance = span * .08;
     controls.maxDistance = span * 12;
     controls.update();
-    render();
+    appearance(); render();
   }
   function appearance() {
     const fade = $('#model-fade').checked;
@@ -104,8 +111,8 @@ export async function startViewer(tasks) {
     for (const mesh of meshes) {
       const p = mesh.userData.part;
       const chosen = mesh.name === selected;
-      mesh.visible = (!isolate || chosen) && (hardware || p.role !== 'hardware' || chosen) && (!p.taskObject || objects);
-      const opacity = chosen ? 1 : p.taskObject ? (objectFade ? Math.min(.22, p.opacity ?? 1) : p.opacity ?? 1) : fade && p.support ? .12 : selected && !isolate ? .38 : 1;
+      mesh.visible = mesh.userData.stateVisible !== false && (!isolate || chosen) && (hardware || p.role !== 'hardware' || chosen) && (!p.taskObject || objects);
+      const opacity = chosen ? 1 : contactView && (p.name === 'ram' || p.role === 'hardware') ? .13 : p.taskObject ? (objectFade ? Math.min(.22, p.opacity ?? 1) : p.opacity ?? 1) : fade && p.support ? .12 : selected && !isolate ? .38 : 1;
       mesh.material.opacity = opacity;
       mesh.material.transparent = opacity < 1;
       mesh.material.depthWrite = opacity === 1;
@@ -134,14 +141,18 @@ export async function startViewer(tasks) {
     const bounds = new THREE.Box3();
     for (const mesh of meshes) {
       const p = mesh.userData.part;
-      if (p.context || (p.taskObject && !$('#model-objects').checked)) continue;
+      if (mesh.userData.stateVisible === false || p.context || (p.taskObject && !$('#model-objects').checked)) continue;
       mesh.updateMatrixWorld(true);
       bounds.union(mesh.geometry.boundingBox.clone().applyMatrix4(mesh.matrixWorld));
     }
     const nextCenter = bounds.getCenter(new THREE.Vector3());
     const nextSpan = bounds.getSize(new THREE.Vector3()).length();
+    if (contactView) {
+      const nut = meshes.find(m => m.userData.part.name === 'Hazelnut kernel');
+      nextCenter.copy(nut.position);
+    }
     if (follow) {
-      const offset = camera.position.clone().sub(controls.target).multiplyScalar(nextSpan / span);
+      const offset = camera.position.clone().sub(controls.target).multiplyScalar(contactView ? 1 : nextSpan / span);
       camera.position.copy(nextCenter).add(offset);
       controls.target.copy(nextCenter);
     }
@@ -157,6 +168,7 @@ export async function startViewer(tasks) {
     const frame = data.frames[index];
     const explode = Number($('#model-explode').value) / 100;
     meshes.forEach((mesh, i) => {
+      mesh.userData.stateVisible = frame.objectVisibility?.[mesh.name] ?? true;
       const transform = frame.transforms[i];
       mesh.position.fromArray(transform);
       mesh.quaternion.fromArray(transform, 3);
@@ -164,6 +176,10 @@ export async function startViewer(tasks) {
       mesh.scale.set(scale, scale, frame.scales?.[mesh.name] ?? scale);
       if (!mesh.userData.part.taskObject) mesh.position.addScaledVector(mesh.userData.explode, explode * mechanismSpan * .23);
     });
+    if (selected && meshes.find(m => m.name === selected)?.userData.stateVisible === false) selectPart('');
+    appearance();
+    canvas.dataset.cracked = String(frame.cracked ?? false);
+    canvas.dataset.visibleObjects = String(meshes.filter(m => m.userData.part.taskObject && m.visible).length);
     $('#model-pose-count').textContent = `${index + 1} / ${data.frames.length}`;
     $('#model-phase').textContent = phaseLabel(frame.phase);
     $('#model-pose').setAttribute('aria-valuetext', `Pose ${index + 1} of ${data.frames.length}: ${phaseLabel(frame.phase)}`);
@@ -200,7 +216,8 @@ export async function startViewer(tasks) {
       ]);
       if (token !== request) { disposeModel(model.scene); return; }
       if (root) { scene.remove(root); disposeModel(root); }
-      root = model.scene; data = json; selected = '';
+      root = model.scene; data = json; selected = ''; contactView = false;
+      $('[data-camera=contact]').hidden = task !== 'force_amplifier';
       meshes = data.parts.map(p => {
         const mesh = root.getObjectByName(p.node);
         if (!mesh?.isMesh) throw new Error(`Missing CAD part: ${p.node}`);

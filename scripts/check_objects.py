@@ -9,13 +9,15 @@ from scipy.spatial.transform import Rotation, Slerp
 
 p = argparse.ArgumentParser(description=__doc__)
 p.add_argument('--source', type=Path, required=True)
+p.add_argument('--nut-revision', type=Path, default=Path('outputs/website_model_revisions/nut_tip'))
 args = p.parse_args()
 models = Path(__file__).resolve().parents[1] / 'assets/models'
 for filename in sorted(models.glob('*.json')):
     if filename.name == 'manifest.json':
         continue
     data = json.loads(filename.read_text())
-    z = np.load(args.source / 'outputs/figures_work/frozen' / f'{filename.stem}_record.npz', allow_pickle=False)
+    record_dir = args.source / (args.nut_revision if filename.stem == 'force_amplifier' else Path('outputs/figures_work/frozen'))
+    z = np.load(record_dir / f'{filename.stem}_record.npz', allow_pickle=False)
     names = [str(n).split('/')[-1] for n in z['body_labels']]
     times = np.clip([f['step'] for f in data['frames']], z['step'][0], z['step'][-1])
     objects = [(i, part) for i, part in enumerate(data['parts']) if part.get('taskObject')]
@@ -31,6 +33,8 @@ for filename in sorted(models.glob('*.json')):
     rg, tg = poses['right_gripper']
     worst = 0
     for i, part in objects:
+        if part.get('illustration'):
+            continue
         rb, tb = poses[part['body']]
         for k, frame in enumerate(data['frames']):
             transform = frame['transforms'][i]
@@ -44,5 +48,8 @@ for filename in sorted(models.glob('*.json')):
             worst = max(worst, error)
             if filename.stem == 'force_amplifier':
                 index = int(np.argmin(abs(z['step'] - frame['step'])))
-                assert scale == (7 / 10.5 if z['r_cracked'][index] else 1)
+                assert scale == 1
+                cracked = bool(z['r_cracked'][index] > .5)
+                assert frame['cracked'] == cracked
+                assert frame['objectVisibility'][part['node']] == (cracked == (part['state'] == 'cracked'))
     print(f'PASS {filename.stem}: {len(objects)} objects × {len(times)} poses; max world-space center error {worst:.8f} mm')
