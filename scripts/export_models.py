@@ -79,6 +79,30 @@ def role(task, name, part):
     return 'hardware'
 
 
+def spring_binding(parts):
+    """Same spring-seat construction as the paper renderer, docs/figures/src/tank.py.
+
+    This coil spans two moving bodies; it must not use the identity transform
+    merely because its CAD record has body=None.
+    """
+    vertices = np.asarray(parts['toggle_spring']['v'])
+    c = vertices.mean(axis=0)
+    axis = np.linalg.svd(vertices - c, full_matrices=False)[2][0]
+    along = (vertices - c) @ axis
+    ends = [c + axis * along.min(), c + axis * along.max()]
+    barrel = np.asarray(parts['strut_barrel']['v']).mean(axis=0)
+    if np.linalg.norm(ends[1] - barrel) < np.linalg.norm(ends[0] - barrel):
+        ends.reverse()
+    z = (ends[1] - ends[0]) / np.linalg.norm(ends[1] - ends[0])
+    x = np.cross(z, [1, 0, 0])
+    if np.linalg.norm(x) < .1:
+        x = np.cross(z, [0, 1, 0])
+    x /= np.linalg.norm(x)
+    basis = np.column_stack((x, np.cross(z, x), z))
+    return dict(ends=[e.tolist() for e in ends], bodies=['strut_barrel', 'strut_rod'],
+                length=float(np.linalg.norm(ends[1] - ends[0])), basis=basis.tolist())
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source', type=Path, required=True)
@@ -118,23 +142,47 @@ def main():
                 continue
             vertices = np.asarray(p['v'])
             center = (vertices.min(axis=0) + vertices.max(axis=0)) / 2
+            spring = spring_binding(parts) if task == 'scissor_latch' and name == 'toggle_spring' else None
+            if spring:
+                center = np.mean(spring['ends'], axis=0)
+                local_vertices = (vertices - center) @ np.asarray(spring['basis'])
+            else:
+                local_vertices = vertices - center
             node = f'part_{len(info):03d}'
-            mesh = trimesh.Trimesh(vertices=vertices-center, faces=p['f'], process=False)
+            mesh = trimesh.Trimesh(vertices=local_vertices, faces=p['f'], process=False)
             scene.add_geometry(mesh, node_name=node, geom_name=node)
             info.append(dict(node=node, name=name, label=NAMES.get(name, name.replace('_', ' ').capitalize()),
                              body=p['body'], kind=p['kind'], role=role(task, name, p), center=center.tolist(),
                              support=name.startswith(('adapter_', 'frame')) or name == 'hood'))
+            if spring:
+                info[-1]['spring'] = spring
         frames = []
         for phase, bodies, step in poses:
             transforms = []
+            scales = {}
             for p in info:
+                if 'spring' in p:
+                    spring = p['spring']
+                    ends = [bodies[body][0] @ endpoint + bodies[body][1]
+                            for body, endpoint in zip(spring['bodies'], spring['ends'])]
+                    z = (ends[1] - ends[0]) / np.linalg.norm(ends[1] - ends[0])
+                    x = bodies[spring['bodies'][0]][0] @ np.asarray(spring['basis'])[:, 0]
+                    x -= z * (x @ z)
+                    x /= np.linalg.norm(x)
+                    a = np.column_stack((x, np.cross(z, x), z))
+                    position = np.mean(ends, axis=0)
+                    scales[p['node']] = round(float(np.linalg.norm(ends[1] - ends[0]) / spring['length']), 8)
+                    transforms.append(np.round(np.r_[position, Rotation.from_matrix(a).as_quat()], 6).tolist())
+                    continue
                 a, t = bodies.get(p['body'], (np.eye(3), np.zeros(3)))
                 position = a @ p['center'] + t
                 transforms.append(np.round(np.r_[position, Rotation.from_matrix(a).as_quat()], 6).tolist())
             frames.append(dict(phase=phase, step=step, transforms=transforms))
+            if scales:
+                frames[-1]['scales'] = scales
         data = dict(task=task, units='mm', parts=info, frames=frames,
                     note='Frozen CAD used for paper renders, in recorded rigid-body poses. '
-                         'Spring deformation and flexible jaw bending are not reproduced. '
+                         'The retrieval spring follows its two recorded attachment seats; other springs and flexible jaws are rigid approximations. '
                          'Exploded spacing is a viewing aid, not a simulated configuration.')
         (out / f'{task}.glb').write_bytes(scene.export(file_type='glb'))
         (out / f'{task}.json').write_text(json.dumps(data, separators=(',', ':')) + '\n')

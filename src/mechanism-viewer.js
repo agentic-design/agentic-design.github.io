@@ -132,6 +132,7 @@ export async function startViewer(tasks) {
       const transform = frame.transforms[i];
       mesh.position.fromArray(transform);
       mesh.quaternion.fromArray(transform, 3);
+      mesh.scale.set(1, 1, frame.scales?.[mesh.name] ?? 1);
       mesh.position.addScaledVector(mesh.userData.explode, explode * span * .23);
     });
     $('#model-pose-count').textContent = `${index + 1} / ${data.frames.length}`;
@@ -189,6 +190,7 @@ export async function startViewer(tasks) {
       data.frames.forEach(frame => meshes.forEach((mesh, i) => {
         mesh.position.fromArray(frame.transforms[i]);
         mesh.quaternion.fromArray(frame.transforms[i], 3);
+        mesh.scale.set(1, 1, frame.scales?.[mesh.name] ?? 1);
         mesh.updateMatrixWorld(true);
         mesh.geometry.computeBoundingBox();
         bounds.union(mesh.geometry.boundingBox.clone().applyMatrix4(mesh.matrixWorld));

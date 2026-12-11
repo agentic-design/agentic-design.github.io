@@ -1,0 +1,36 @@
+{
+  "file": "assets/videos/hero.mp4",
+  "clips": [
+    {
+      "file": "assets/videos/advil_cap.mp4",
+      "start_seconds": 2,
+      "duration_seconds": 4
+    },
+    {
+      "file": "assets/videos/padlock_key.mp4",
+      "start_seconds": 2,
+      "duration_seconds": 4
+    },
+    {
+      "file": "assets/videos/card_pickup.mp4",
+      "start_seconds": 2,
+      "duration_seconds": 4
+    },
+    {
+      "file": "assets/videos/force_amplifier.mp4",
+      "start_seconds": 2,
+      "duration_seconds": 4
+    },
+    {
+      "file": "assets/videos/rj45_unplug.mp4",
+      "start_seconds": 2,
+      "duration_seconds": 4
+    },
+    {
+      "file": "assets/videos/scissor_latch.mp4",
+      "start_seconds": 2,
+      "duration_seconds": 4
+    }
+  ],
+  "note": "Background montage of recorded simulations; original source playback speeds retained. Not a continuous trial."
+}

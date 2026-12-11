@@ -7,7 +7,7 @@
   <title>AGCCD — Agentic Gripper and Controller Co-Design</title>
   <meta name="description" content="AGCCD co-designs underactuated robot grippers and closed-loop controllers through causal failure tracing. Six manipulation tasks, 28 mechanisms, and a physical prototype. UC Berkeley.">
   <meta property="og:title" content="AGCCD: Agentic Gripper and Controller Co-Design with Causal Failure Tracing">
-  <meta property="og:description" content="One gripper actuator. Six manipulation tasks. Agents design the mechanism and the control code together.">
+  <meta property="og:description" content="Agentic gripper and controller co-design with causal failure tracing. Research from UC Berkeley.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://agentic-design.github.io/">
   <meta property="og:image" content="https://agentic-design.github.io/assets/images/social.jpg">
@@ -30,43 +30,46 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
-    <nav class="nav container" aria-label="Main navigation">
-      <a class="wordmark" href="#"><svg aria-hidden="true" viewBox="0 0 30 32"><path d="M4 3h22M8 3v9l14 12v5M22 3v9L8 24v5M8 12l14 12M22 12 8 24"/></svg>AGCCD<span class="nav-divider">/</span><span class="nav-affiliation">Berkeley</span></a>
-      <div class="nav-links"><a href="#tasks">Tasks</a><a href="#explore">Explore in 3D</a><a href="#method">Method</a><a href="#library">Mechanisms</a><a href="#results">Results</a><a class="nav-paper" href="assets/paper/agccd.pdf">Paper <span aria-hidden="true">↗</span></a></div>
+    <nav class="nav" aria-label="Main navigation">
+      <a class="berkeley-brand" href="https://www.berkeley.edu/" aria-label="University of California, Berkeley"><img src="assets/images/berkeley.svg" width="225" height="42" alt="UC Berkeley"></a>
+      <div class="nav-links"><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#tasks">Videos</a><a href="#explore">3D models</a><a href="#results">Results</a><a href="assets/paper/agccd.pdf">Paper ↗</a></div>
     </nav>
   </header>
   <main id="main">
-    <section class="hero container" aria-labelledby="paper-title">
-      <p class="eyebrow">University of California, Berkeley</p>
-      <div class="project-name" aria-hidden="true">AGCCD<span class="title-dot">.</span></div>
-      <h1 id="paper-title"><span class="sr-only">AGCCD: </span>Agentic Gripper and Controller Co-Design<br class="desktop-break"> <span>with Causal Failure Tracing</span></h1>
-      <p class="authors">Uksang Yoo<span>·</span>Anton Kourakin<span>·</span>Alvin Zhu<span>·</span>Kaiyuan Chen<span>·</span><br class="author-break">Shuangyu Xie<span>·</span>Cael Magner<span>·</span>Ken Goldberg</p>
-      <div class="resource-links">
-        <a class="button primary" href="assets/paper/agccd.pdf"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2h7l4 4v12H5zM12 2v5h4M8 11h5M8 14h5"/></svg>Read the paper</a>
-        <a class="button" href="#tasks"><span aria-hidden="true">▷</span> Explore the videos</a>
-        <span class="resource-pending">arXiv forthcoming</span>
+    <section class="hero" aria-labelledby="paper-title">
+      <video class="hero-video" muted loop playsinline preload="none" poster="assets/posters/hero.webp" data-src="assets/videos/hero.mp4" aria-hidden="true" tabindex="-1"></video>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-content">
+        <h1 id="paper-title"><span class="paper-acronym">AGCCD<span class="sr-only">:</span></span><span class="paper-title">Agentic Gripper and Controller Co-Design<br> with Causal Failure Tracing</span></h1>
+        <div class="resource-links">
+          <a class="button" href="assets/paper/agccd.pdf">Paper PDF ↗</a>
+          <a class="button" href="#tasks">Videos</a>
+          <a class="button" href="#explore">Interactive models</a>
+        </div>
+        <p class="publication-status">arXiv submission forthcoming</p>
       </div>
-      <div class="showcase-heading"><p>One gripper actuator. <strong>Six different capabilities.</strong></p><button class="text-button" id="motion-toggle" aria-pressed="false">Pause animations <span aria-hidden="true">Ⅱ</span></button></div>
-      <div class="showcase" id="showcase">
-        <a class="showcase-tile" href="#task-advil_cap" data-task="advil_cap"><video muted loop playsinline preload="none" poster="assets/posters/advil_cap.webp" data-src="assets/videos/advil_cap.mp4" aria-label="Medicine cap opening simulation"></video><span><b>01</b> Medicine cap <i>↗</i></span></a>
-        <a class="showcase-tile" href="#task-padlock_key" data-task="padlock_key"><video muted loop playsinline preload="none" poster="assets/posters/padlock_key.webp" data-src="assets/videos/padlock_key.mp4" aria-label="Padlock unlocking simulation"></video><span><b>02</b> Padlock <i>↗</i></span></a>
-        <a class="showcase-tile" href="#task-card_pickup" data-task="card_pickup"><video muted loop playsinline preload="none" poster="assets/posters/card_pickup.webp" data-src="assets/videos/card_pickup.mp4" aria-label="Card lifting simulation"></video><span><b>03</b> Card <i>↗</i></span></a>
-        <a class="showcase-tile" href="#task-force_amplifier" data-task="force_amplifier"><video muted loop playsinline preload="none" poster="assets/posters/force_amplifier.webp" data-src="assets/videos/force_amplifier.mp4" aria-label="Nut cracking simulation"></video><span><b>04</b> Nut <i>↗</i></span></a>
-        <a class="showcase-tile" href="#task-rj45_unplug" data-task="rj45_unplug"><video muted loop playsinline preload="none" poster="assets/posters/rj45_unplug.webp" data-src="assets/videos/rj45_unplug.mp4" aria-label="Ethernet unplugging simulation"></video><span><b>05</b> Ethernet cable <i>↗</i></span></a>
-        <a class="showcase-tile" href="#task-scissor_latch" data-task="scissor_latch"><video muted loop playsinline preload="none" poster="assets/posters/scissor_latch.webp" data-src="assets/videos/scissor_latch.mp4" aria-label="Water retrieval simulation"></video><span><b>06</b> Water retrieval <i>↗</i></span></a>
-      </div>
-      <p class="media-caption">Simulated task rollouts · Select a task to see how its mechanism works · Playback speeds are marked in the videos.</p>
-      <noscript><p>Interactive views require JavaScript. <a href="assets/videos/overview.mp4">Watch the six-task overview</a> or <a href="assets/paper/agccd.pdf">read the paper</a>.</p></noscript>
+      <div class="hero-caption"><p>Recorded simulation rollouts · Source playback speeds retained</p><button class="text-button" id="motion-toggle" aria-pressed="false">Pause animations Ⅱ</button></div>
     </section>
 
-    <section class="intro container section" aria-labelledby="idea-title">
-      <div><p class="eyebrow">The idea</p><h2 id="idea-title">Design the gripper.<br> Design how it moves.<br> <em>Improve them together.</em></h2></div>
-      <div class="intro-copy"><p>A robot’s capabilities depend on both its hardware and its controller. AGCCD gives an AI agent the tools to design both.</p><p>Starting with a task description and environment models, the agent builds a multi-part mechanism around a single-actuator gripper, writes the control code, and tests them in simulation. When execution fails, it traces the cause and revises the mechanism, controller, or manipulation strategy.</p><a class="inline-link" href="#method">Inside the co-design loop <span aria-hidden="true">↓</span></a></div>
+    <section class="author-section container" aria-label="Authors and affiliation">
+      <p class="authors">Uksang Yoo, Anton Kourakin, Alvin Zhu, Kaiyuan Chen,<br class="author-break"> Shuangyu Xie, Cael Magner, and Ken Goldberg</p>
+      <p class="affiliation">University of California, Berkeley</p>
+    </section>
+
+    <section class="section abstract-section container" id="abstract" aria-labelledby="abstract-title">
+      <h2 id="abstract-title">Abstract</h2>
+      <p class="abstract-text">The manipulation capabilities of a robot depend jointly on its gripper design and controller. Task-level performance provides limited information about how to revise either. We propose AGCCD, an agentic AI framework that designs both a gripper and its controller, synthesizing a multi-part underactuated mechanism for a single-actuator parallel-jaw gripper together with the closed-loop control code that operates it. Given a natural language task description, models of the objects and environment, and success criteria, AGCCD uses a design harness comprising a library of 28 parametric mechanisms, reusable CAD components, physics simulation, and mechanical verification tools. Agents specify the desired mechanism motions, forces, and contact events with respect to gripper actuation as a motion program, synthesize mechanisms and executable control code, trace failures in simulated execution to their causes, and iteratively revise the mechanical design and controller. We evaluate AGCCD on six manipulation tasks that require mechanical sequencing, alignment, force amplification, and reach extension. In preliminary simulation experiments, AGCCD completes all six tasks, whereas stock gripper fingers succeed only on Ethernet cable unplugging, for which AGCCD improves throughput by 446%. Revisions guided by finite-element feedback reduce peak stress by a median of 91%. We also demonstrate a synthesized mechanism on a physical robot.</p>
+    </section>
+
+    <section class="section container" id="method" aria-labelledby="method-title">
+      <div class="section-heading"><h2 id="method-title">Method</h2><p>AGCCD jointly synthesizes an underactuated gripper mechanism and its closed-loop controller. Mechanical verification and simulated execution provide feedback for revisions to the design, controller, and manipulation strategy.</p></div>
+      <figure class="paper-figure"><a href="assets/images/overview.webp" target="_blank" rel="noopener"><img src="assets/images/overview.webp" width="1503" height="819" loading="lazy" alt="AGCCD pipeline from a water retrieval task through mechanism construction, controller revision, verification, and simulated and physical execution."></a><figcaption>From a task description to a mechanism and its controller. The agent can revise either side as it diagnoses failures. Figure 1 from the paper.</figcaption></figure>
+      <div class="failure-layout"><div><h3>Causal failure tracing</h3><p>The agent identifies the earliest failed interaction and tests candidate causes through targeted modifications and repeated simulation. The framework distinguishes four categories of limitations.</p><div class="failure-list"><div><b>Mechanical</b><span>Change geometry, topology, motion range, or force transmission.</span></div><div><b>Controller</b><span>Adjust robot motion, actuation, or observation-conditioned recovery.</span></div><div><b>Strategy</b><span>Revise the motion program and, when needed, both design and control.</span></div><div><b>Observability</b><span>Constrain uncertain states or make mechanical events detectable.</span></div></div></div><figure class="controller-figure"><a href="assets/images/controller.webp" target="_blank" rel="noopener"><img src="assets/images/controller.webp" width="1004" height="864" loading="lazy" alt="Padlock control graph with observation, insertion, turning, success checks, and retry branches."></a><figcaption>Closed-loop control for padlock unlocking. Checks and conditional branches let the robot retry after a failed interaction.</figcaption></figure></div>
     </section>
 
     <section class="section task-section" id="tasks" aria-labelledby="tasks-title">
       <div class="container">
-        <div class="section-heading"><div><p class="eyebrow">01 / See it in motion</p><h2 id="tasks-title">A squeeze becomes a skill.</h2></div><p>Explore the task. Look inside the mechanism.<br> Follow what a single actuator makes possible.</p></div>
+        <div class="section-heading"><h2 id="tasks-title">Task demonstrations</h2><p>Six manipulation tasks evaluated in simulation. Select a task, then switch between the full rollout and a close-up of its mechanism.</p></div>
         <div class="task-tabs" id="task-tabs" role="tablist" aria-label="Manipulation tasks"></div>
         <div class="task-panel" id="task-panel" role="tabpanel" aria-labelledby="tab-advil_cap">
           <div class="task-media"><div class="view-toolbar"><div class="view-switch" role="group" aria-label="Video view"><button data-view="wide" aria-pressed="true">Full task</button><button data-view="detail" aria-pressed="false">Mechanism close-up</button><button data-view="below" aria-pressed="false" hidden>Underside</button></div><span class="simulation-label">Simulation</span></div>
@@ -80,12 +83,12 @@
     </section>
 
     <section class="section container" id="explore" aria-labelledby="explore-title">
-      <div class="section-heading"><div><p class="eyebrow">Hands-on / Interactive 3D</p><h2 id="explore-title">Take the mechanism apart.</h2></div><p>Rotate the actual CAD. Reveal the hidden links.<br> Move through the mechanism’s recorded poses.</p></div>
+      <div class="section-heading"><h2 id="explore-title">Interactive mechanism models</h2><p>Inspect the CAD assemblies and recorded configurations. The viewer supports rotation, part selection, transparency, and exploded views.</p></div>
       <div class="explorer" id="explorer">
         <div class="explorer-visual">
           <div class="explorer-toolbar"><span id="model-title">Nut cracking mechanism</span><div role="group" aria-label="Camera views"><button data-camera="home" title="Reset camera">Reset</button><button data-camera="front">Front</button><button data-camera="side">Side</button><button data-camera="below">Under</button></div></div>
           <div class="model-stage" id="model-stage" aria-busy="false">
-            <div class="model-placeholder" id="model-placeholder"><img src="assets/images/force_amplifier.webp" width="1000" height="800" loading="lazy" alt="CAD preview of the nut-cracking mechanism"><button class="button primary" id="start-viewer">Explore the mechanism in 3D <span aria-hidden="true">↗</span></button><p id="model-loading" role="status">Drag to rotate · Scroll or pinch to zoom</p></div>
+            <div class="model-placeholder" id="model-placeholder"><img src="assets/images/force_amplifier.webp" width="1000" height="800" loading="lazy" alt="CAD preview of the nut-cracking mechanism"><button class="button primary" id="start-viewer">Load 3D model</button><p id="model-loading" role="status">Drag to rotate · Scroll or pinch to zoom</p></div>
             <span id="part-callout" class="part-callout" hidden></span>
           </div>
           <div class="model-legend"><span><i class="role-input"></i>Input</span><span><i class="role-transmission"></i>Transmission</span><span><i class="role-output"></i>Output</span><span><i class="role-support"></i>Support / hardware</span></div>
@@ -99,7 +102,7 @@
           <p id="model-phase" class="model-phase" aria-live="polite">Starting pose</p>
           <div id="model-phases" class="model-phases" role="group" aria-label="Jump to a recorded phase"></div>
           <p id="model-pose-note" class="control-note">Scrub the recorded states. The robot arm is held out of view so the mechanism’s motion is easier to see.</p>
-          <div class="model-control-heading"><label for="model-explode">Spread parts apart</label><output id="model-explode-value" for="model-explode">0%</output></div>
+          <div class="model-control-heading"><label for="model-explode">Exploded view</label><output id="model-explode-value" for="model-explode">0%</output></div>
           <input id="model-explode" type="range" min="0" max="100" value="0" step="1">
           <p class="control-note" id="model-explode-note">Assembled configuration</p>
           <label class="model-check"><input type="checkbox" id="model-fade" checked> See through supports</label>
@@ -107,41 +110,28 @@
           <label for="model-part" class="part-select-label">Inspect a part</label><select id="model-part"><option value="">Click a part or choose one</option></select>
           <label class="model-check"><input type="checkbox" id="model-isolate" disabled> Isolate selected part</label>
           <p class="selected-part-info" id="model-part-info" aria-live="polite">Select a part to highlight it and see its role.</p>
-          <a class="inline-link" id="model-video-link" href="#task-force_amplifier">Watch this mechanism do the task <span aria-hidden="true">↗</span></a>
+          <a class="inline-link" id="model-video-link" href="#task-force_amplifier">View the corresponding task video <span aria-hidden="true">↗</span></a>
         </fieldset>
       </div>
-      <p class="media-caption">Actual CAD from the paper’s frozen rendering assets, shown at recorded rigid-body poses. Springs and flexible fingers are displayed as rigid CAD geometry. Exploded spacing is an illustration of the parts, not a simulated assembly or a new physics experiment.</p>
+      <p class="media-caption">CAD assemblies from the paper’s rendering assets, shown at recorded poses. The retrieval spring follows its two moving attachment points; other springs and flexible fingers are displayed as rigid geometry. Exploded views illustrate the assembly and do not represent physical motion.</p>
       <noscript><p><a href="#tasks">Watch the mechanism close-up videos</a> to inspect the moving parts without the 3D viewer.</p></noscript>
     </section>
 
-    <section class="section container" id="method" aria-labelledby="method-title">
-      <div class="section-heading"><div><p class="eyebrow">02 / The method</p><h2 id="method-title">Trace the failure.<br> Revise the right part.</h2></div><p>A shared design harness connects mechanical knowledge,<br> executable control code, and simulation feedback.</p></div>
-      <div class="method-flow" aria-label="Co-design process">
-        <article><span class="step-number">01</span><h3>Specify the interaction</h3><p>Express the required motions, forces, and contact events as a motion program.</p><span class="flow-label">Task + environment</span></article>
-        <article><span class="step-number">02</span><h3>Build both sides</h3><p>Compose a gripper from parametric mechanisms and synthesize its closed-loop controller.</p><span class="flow-label">Mechanism + control code</span></article>
-        <article><span class="step-number">03</span><h3>Verify and simulate</h3><p>Check joints, collisions, assembly, and strength. Execute the task and inspect the trace.</p><span class="flow-label">Physical checks + execution</span></article>
-        <article><span class="step-number">04</span><h3>Find the cause</h3><p>Identify the earliest failed interaction. Test a targeted revision, then verify the pair again.</p><span class="flow-label loop-label">↶ Revise and repeat</span></article>
-      </div>
-      <figure class="paper-figure"><a href="assets/images/overview.webp" target="_blank" rel="noopener"><img src="assets/images/overview.webp" width="1503" height="819" loading="lazy" alt="AGCCD pipeline from a water retrieval task through mechanism construction, controller revision, verification, and simulated and physical execution."></a><figcaption>From a task description to a mechanism and its controller. The agent can revise either side as it diagnoses failures. Figure 1 from the paper.</figcaption></figure>
-      <div class="failure-layout"><div><p class="eyebrow">Causal failure tracing</p><h3>What actually needs to change?</h3><p>A failed task is only the starting point. The framework distinguishes four kinds of limitations and directs revisions accordingly.</p><div class="failure-list"><div><b>Mechanical</b><span>Change geometry, topology, motion range, or force transmission.</span></div><div><b>Controller</b><span>Adjust robot motion, actuation, or observation-conditioned recovery.</span></div><div><b>Strategy</b><span>Revise the motion program and, when needed, both design and control.</span></div><div><b>Observability</b><span>Constrain uncertain states or make mechanical events detectable.</span></div></div></div><figure class="controller-figure"><a href="assets/images/controller.webp" target="_blank" rel="noopener"><img src="assets/images/controller.webp" width="1004" height="864" loading="lazy" alt="Padlock control graph with observation, insertion, turning, success checks, and retry branches."></a><figcaption>Closed-loop control for padlock unlocking. Checks and conditional branches let the robot retry after a failed interaction.</figcaption></figure></div>
-    </section>
-
     <section class="section library-section" id="library" aria-labelledby="library-title"><div class="container">
-      <div class="section-heading"><div><p class="eyebrow">03 / Mechanical building blocks</p><h2 id="library-title">28 mechanisms.<br> A vocabulary for motion.</h2></div><p>Parametric building blocks transform a gripper’s input<br> into rotation, force, sequencing, and adaptive contact.</p></div>
+      <div class="section-heading"><h2 id="library-title">Parametric mechanism library</h2><p>The design harness includes 28 mechanisms for motion transmission, force amplification, sequencing, state retention, and adaptive contact.</p></div>
       <div class="library-layout"><div class="library-browser"><label for="mechanism-filter">Find a mechanical function</label><select id="mechanism-filter"><option value="all">All mechanisms (28)</option></select><div id="mechanism-list" class="mechanism-list" role="group" aria-label="Choose a mechanism"></div></div><div class="library-player"><div class="library-player-title"><h3 id="mechanism-name">Toggle linkage</h3><span class="tag" id="mechanism-category">Amplify force</span></div><video id="mechanism-video" controls muted loop playsinline preload="none" poster="assets/posters/library-toggle.webp" aria-label="Annotated toggle mechanism animation"></video><p class="media-caption"><span class="legend-dot input-dot"></span> Blue: input <span class="legend-dot output-dot"></span> Orange: output <span class="library-caption-separator">·</span> Annotated mechanism simulation</p></div></div>
     </div></section>
 
-    <section class="section container" id="hardware" aria-labelledby="hardware-title"><div class="section-heading"><div><p class="eyebrow">04 / From design to hardware</p><h2 id="hardware-title">Printed parts.<br> Physical motion.</h2></div><p>The retrieval mechanism is fabricated and mounted on<br> the physical robot to demonstrate its operation.</p></div>
-      <div class="hardware-grid"><figure><div class="figure-label"><span>01 / The mechanism</span><span>Assembly illustration</span></div><video data-src="assets/videos/assembly.mp4" controls muted loop playsinline preload="none" poster="assets/posters/assembly.webp" aria-label="Illustrated assembly of the scissor linkage, latch, jaws, and spring"></video><figcaption>A scissor linkage, latch, jaws, and spring turn gripper actuation into reach and object retention.</figcaption></figure><figure><div class="figure-label"><span>02 / The prototype</span><span>Physical robot · 2× speed</span></div><video data-src="assets/videos/hardware.mp4" controls muted loop playsinline preload="none" poster="assets/posters/hardware.webp" aria-label="Fabricated retrieval mechanism operating on a dry tabletop"></video><figcaption>The printed mechanism operates on a dry tabletop. This clip demonstrates physical motion and object handling; it is not an underwater trial.</figcaption></figure></div>
+    <section class="section container" id="hardware" aria-labelledby="hardware-title"><div class="section-heading"><h2 id="hardware-title">Physical prototype</h2><p>The retrieval mechanism is fabricated and mounted on the physical robot. The following videos show the component assembly and a dry-tabletop demonstration.</p></div>
+      <div class="hardware-grid"><figure><div class="figure-label"><span>Component assembly</span><span>Assembly illustration</span></div><video data-src="assets/videos/assembly.mp4" controls muted loop playsinline preload="none" poster="assets/posters/assembly.webp" aria-label="Illustrated assembly of the scissor linkage, latch, jaws, and spring"></video><figcaption>A scissor linkage, latch, jaws, and spring turn gripper actuation into reach and object retention.</figcaption></figure><figure><div class="figure-label"><span>Physical demonstration</span><span>Physical robot · 2× speed</span></div><video data-src="assets/videos/hardware.mp4" controls muted loop playsinline preload="none" poster="assets/posters/hardware.webp" aria-label="Fabricated retrieval mechanism operating on a dry tabletop"></video><figcaption>The printed mechanism operates on a dry tabletop. This clip demonstrates physical motion and object handling; it is not an underwater trial.</figcaption></figure></div>
     </section>
 
-    <section class="section results-section" id="results" aria-labelledby="results-title"><div class="container"><div class="section-heading"><div><p class="eyebrow">05 / Preliminary simulation results</p><h2 id="results-title">More capability.<br> Measured in execution.</h2></div><p>Evaluated across six tasks, with throughput measured<br> over 40 held-out placements per task.</p></div>
-      <div class="metrics"><div><strong>6<span>/6</span></strong><p>Tasks with successful executions</p><small>83% average success rate</small></div><div><strong>+446<span>%</span></strong><p>Ethernet unplugging throughput</p><small>Compared with stock gripper fingers</small></div><div><strong>91<span>%</span></strong><p>Median peak-stress reduction</p><small>After finite-element feedback</small></div></div>
-      <div class="results-figures"><figure><h3>Successful executions per hour</h3><a href="assets/images/throughput.webp" target="_blank" rel="noopener"><img src="assets/images/throughput.webp" width="1130" height="730" loading="lazy" alt="Paper chart comparing stock fingers and AGCCD on six tasks. Stock fingers succeed only on Ethernet unplugging. AGCCD succeeds on all six; error bars are 95% confidence intervals."></a><figcaption>Higher is better. Same task specifications; 40 held-out placements per task, with 95% confidence intervals.</figcaption></figure><figure><h3>Revising designs with stress feedback</h3><a href="assets/images/stress.webp" target="_blank" rel="noopener"><img src="assets/images/stress.webp" width="1130" height="710" loading="lazy" alt="Paper chart showing lower peak stress after finite-element feedback for all six grippers. Tank retrieval remains above the PLA strength threshold."></a><figcaption>Lower is better. Peak stress falls by 56–96%. The dotted line marks the strength of PLA.</figcaption></figure></div>
+    <section class="section results-section" id="results" aria-labelledby="results-title"><div class="container"><div class="section-heading"><h2 id="results-title">Preliminary simulation results</h2><p>Throughput is measured over 40 held-out placements per task. AGCCD achieves an average success rate of 83% across the six tasks. Stock gripper fingers succeed only on Ethernet cable unplugging, where AGCCD improves throughput by 446%.</p></div>
+      <div class="results-figures"><figure><h3>Successful executions per hour</h3><a href="assets/images/throughput.webp" target="_blank" rel="noopener"><img src="assets/images/throughput.webp" width="1130" height="730" loading="lazy" alt="Paper chart comparing stock fingers and AGCCD on six tasks. Stock fingers succeed only on Ethernet unplugging. AGCCD succeeds on all six; error bars are 95% confidence intervals."></a><figcaption>Higher is better. Same task specifications; 40 held-out placements per task, with 95% confidence intervals.</figcaption></figure><figure><h3>Peak stress before and after FEM feedback</h3><a href="assets/images/stress.webp" target="_blank" rel="noopener"><img src="assets/images/stress.webp" width="1130" height="710" loading="lazy" alt="Paper chart showing lower peak stress after finite-element feedback for all six grippers. Tank retrieval remains above the PLA strength threshold."></a><figcaption>Lower is better. Peak stress falls by 56–96%. The dotted line marks the strength of PLA.</figcaption></figure></div>
       <p class="results-note"><strong>Scope of these results.</strong> These are the paper’s preliminary simulation findings. The water-retrieval design remains 13% above PLA strength under jam loads. Broader co-design comparisons, failure-diagnosis ablations, and physical evaluation across the six tasks remain future work.</p>
     </div></section>
 
-    <section class="section container paper-section" id="paper" aria-labelledby="paper-section-title"><div><p class="eyebrow">Read more</p><h2 id="paper-section-title">The paper &amp; resources.</h2><p>AGCCD: Agentic Gripper and Controller Co-Design<br> with Causal Failure Tracing</p><div class="resource-links"><a class="button primary" href="assets/paper/agccd.pdf">Paper PDF <span aria-hidden="true">↗</span></a><a class="button" href="assets/videos/overview.mp4" download>Video overview <span aria-hidden="true">↓</span></a></div><p class="release-note">arXiv submission forthcoming. Research code is not yet public.</p></div><div class="citation"><div class="citation-heading"><h3>Citation</h3><button class="text-button" id="copy-citation">Copy BibTeX</button></div><pre id="bibtex">@misc{yoo2026agccd,
+    <section class="section container paper-section" id="paper" aria-labelledby="paper-section-title"><div><h2 id="paper-section-title">Paper and citation</h2><p>AGCCD: Agentic Gripper and Controller Co-Design<br> with Causal Failure Tracing</p><div class="resource-links"><a class="button primary" href="assets/paper/agccd.pdf">Paper PDF <span aria-hidden="true">↗</span></a><a class="button" href="assets/videos/overview.mp4" download>Video overview <span aria-hidden="true">↓</span></a></div><p class="release-note">arXiv submission forthcoming. Research code is not yet public.</p></div><div class="citation"><div class="citation-heading"><h3>Citation</h3><button class="text-button" id="copy-citation">Copy BibTeX</button></div><pre id="bibtex">@misc{yoo2026agccd,
   title = {AGCCD: Agentic Gripper and Controller
            Co-Design with Causal Failure Tracing},
   author = {Yoo, Uksang and Kourakin, Anton and
@@ -151,8 +141,8 @@
   year = {2026},
   note = {Preprint},
   url = {https://agentic-design.github.io/}
-}</pre><p class="citation-note">Preprint citation; will be updated with the arXiv identifier.</p><span id="copy-status" class="sr-only" role="status"></span></div></section>
+}</pre><p class="citation-note">Preprint citation. The arXiv identifier will be added after submission.</p><span id="copy-status" class="sr-only" role="status"></span></div></section>
   </main>
-  <footer class="container"><a class="wordmark" href="#">AGCCD<span class="title-dot">.</span></a><p>University of California, Berkeley</p><div><a href="https://github.com/agentic-design/agentic-design.github.io">Website source ↗</a><a href="assets/media-manifest.json">Media provenance ↗</a></div></footer>
+  <footer class="site-footer"><div class="container footer-content"><a href="https://www.berkeley.edu/"><img src="assets/images/berkeley.svg" width="225" height="42" alt="UC Berkeley"></a><div><p>AGCCD · University of California, Berkeley</p><a href="https://github.com/agentic-design/agentic-design.github.io">Website source</a><span aria-hidden="true"> · </span><a href="assets/media-manifest.json">Media provenance</a></div></div></footer>
 </body>
 </html>

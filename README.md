@@ -12,7 +12,7 @@ Open http://localhost:8000. The checked-in site needs no installation or build s
 
 ## Publish
 
-Push to `main`. `.github/workflows/pages.yml` uploads the static assets and deploys to GitHub Pages. A repository administrator must first select **Settings → Pages → Build and deployment → Source → GitHub Actions**. The repository was private when the site was created; private-repository Pages requires a supported GitHub plan. Publishing via Pages may make the site public even while the repository remains private. The website is intended for public release.
+Push to `main`. `.github/workflows/pages.yml` uploads the static assets and deploys to GitHub Pages. This public repository uses **Settings → Pages → Build and deployment → Source → GitHub Actions**.
 
 ## Content
 
@@ -25,7 +25,7 @@ Push to `main`. `.github/workflows/pages.yml` uploads the static assets and depl
 - `assets/paper/agccd.pdf`: supplied manuscript `_RSS_2027__Agentic_Design (16).pdf`.
 - `assets/media-manifest.json`: all 45 clips, source paths and SHA-256 hashes, rendering notes, sizes, and codec metadata.
 
-The page adapts the task-selection pattern of [VABAR](https://berkeleyautomation.github.io/vabar-website/) and the video-rich research narrative of [Robometer](https://robometer.github.io/), using original layout and code.
+The publication layout uses a video-backed title treatment inspired by [ImPress](https://vr-impress.github.io/), with the supplied manuscript abstract and descriptive scientific section headings. Task selection also draws on [VABAR](https://berkeleyautomation.github.io/vabar-website/). Layout and code are original. The UC Berkeley wordmark is the unmodified official white SVG from [Berkeley’s brand site](https://brand.berkeley.edu/wp-content/themes/gallantry/dist/imgs/logo-uc-berkeley.svg).
 
 ## Updating the paper for arXiv
 
@@ -50,9 +50,9 @@ Videos load as their section enters view, pause offscreen and in background tabs
 
 ## Interactive mechanism viewer
 
-The **Explore in 3D** section lets readers orbit, zoom, choose front/side/underside cameras, scrub recorded poses, jump between phases, spread parts apart, fade supports, hide fasteners, and click or select individual parts to identify or isolate them. All six mechanisms use the frozen CAD and matching recordings from the paper's render pipeline. It is a geometry/pose explorer, not a browser physics simulation. Spring deformation and flexible-finger bending are not reproduced; exploded offsets are solely a viewing aid. The surrounding robot and task objects are omitted.
+The **Interactive mechanism models** section lets readers orbit, zoom, choose front/side/underside cameras, scrub recorded poses, jump between phases, spread parts apart, fade supports, hide fasteners, and click or select individual parts to identify or isolate them. All six mechanisms use the frozen CAD and matching recordings from the paper's render pipeline. It is a geometry/pose explorer, not a browser physics simulation. The retrieval spring follows the recorded barrel and rod seats, with its visible length changing between them. Other springs and flexible-finger bending remain rigid approximations; exploded offsets are solely a viewing aid. The surrounding robot and task objects are omitted.
 
-Three.js and the selected model load only after **Explore the mechanism in 3D** is clicked. Rendering happens on interaction instead of continuously. Keyboard controls and a part dropdown provide alternatives to pointer selection; videos remain available if WebGL cannot initialize.
+Three.js and the selected model load only after **Load 3D model** is clicked. Rendering happens on interaction instead of continuously. Keyboard controls and a part dropdown provide alternatives to pointer selection; videos remain available if WebGL cannot initialize.
 
 To change and rebuild the viewer:
 
@@ -67,6 +67,7 @@ To re-export the 3D assets using the research Python environment (NumPy, SciPy, 
 
 ```sh
 python scripts/export_models.py --source /path/to/dexdesigner-dev
+python scripts/check_spring.py --source /path/to/dexdesigner-dev
 ```
 
 The exporter reads trusted local `outputs/figures_work/frozen/` files. It keeps CAD and poses from the same frozen version, emits only chronological task snapshots (not appended peak-summary states), and records source hashes in `assets/models/manifest.json`.
@@ -82,3 +83,7 @@ The exporter reads trusted local `outputs/figures_work/frozen/` files. It keeps 
 - Figures and numerical results come from the supplied manuscript. Results remain labeled preliminary; the tank design's 13% overload under jam conditions is stated.
 
 Research assets are provided as project supplementary material. This repository does not declare a new license over the paper or media.
+
+## Header video
+
+Run `python scripts/build_hero.py` to rebuild the 24-second, silent title-background montage from the six existing task videos. Source cut points are in `assets/hero-manifest.json`. The background has a static poster and respects the global animation control and reduced-motion preference.
