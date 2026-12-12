@@ -1,0 +1,202 @@
+{
+  "check": "strength",
+  "example": "Card pickup",
+  "description": "Use recorded task and jam loads to evaluate stress, print-direction strength, and deflection.",
+  "metrics": [],
+  "notes": [
+    "Field: task load, lift step 619 (deformation \u00d7596).",
+    "Bars: task vs. jam; jam actuators limited to 31.5 N per carriage."
+  ],
+  "limitation": "Archived FEM example. Current CAD has changed; the saved strength gate is stale. This is not a current-design pass.",
+  "source_reports": [
+    {
+      "path": "examples/usecases/card_pickup/cad/buildcheck.json",
+      "sha256": "7db842874972036c3152abac11adfa3faeed7b48a58630c6308a15ce4459abbc"
+    },
+    {
+      "path": "examples/usecases/card_pickup/cad/fem.json",
+      "sha256": "3bfedb268fc6cc72da93c87bc4719e8df5eaea7757a2c869ce25402c24fe4b7c"
+    },
+    {
+      "path": "examples/usecases/card_pickup/cad/fem_float_left.png",
+      "sha256": "d8616e86038e48180bfef6be50fcad37b0da42f5cf26baeaff5c30d2cf27ddd9"
+    },
+    {
+      "path": "outputs/verification_visuals/card_pickup.pkl",
+      "sha256": "b53186c583cdf05646074976b9d17d405bb489f45db3b5f7dfc6a4ebbf060489"
+    }
+  ],
+  "task_case": {
+    "case": {
+      "step": 618,
+      "label": "lift step 619",
+      "reason": "peak total load 17 N",
+      "duty": "cyclic",
+      "source": "task"
+    },
+    "support": "inertia relief (free body), 3-2-1 hold",
+    "applied_N": 17.4,
+    "residual_force_pct": 0.0,
+    "residual_moment_pct": 0.0,
+    "unrouted": [],
+    "notes": [
+      "stop: damper share 0.16 N: joint damping on a printed joint has no physical seat: a model artefact (remove it or model it as frictionloss); bounded with the joint's friction",
+      "rocker: -1.7 N mm about the axis carried by friction in the bore (bound 1.7 N mm = 0.3 x r 1.3 mm x load)",
+      "stack-offset couple 2 N mm carried by the bores"
+    ],
+    "peaks_MPa": {
+      "von_mises": 17.11,
+      "principal": 12.26,
+      "across_layers": 3.09
+    },
+    "where": {
+      "von_mises": "(-69.1, -30.0, -144.1) mm",
+      "principal": "(-69.0, -30.0, -144.0) mm",
+      "across_layers": "(-69.3, -31.3, -146.1) mm"
+    },
+    "layer_normal": [
+      -1.0,
+      0.0,
+      0.0
+    ],
+    "peak_part": {
+      "von_mises": "float_left",
+      "principal": "float_left",
+      "across_layers": "float_left",
+      "across_dir": "float_left"
+    },
+    "support_band_peak_MPa": null,
+    "raw_nodal_peak_MPa": {
+      "von_mises": 23.86,
+      "principal": 18.49
+    },
+    "deflection_mm": {
+      "max": 0.022,
+      "functional": {
+        "contact world": 0.013
+      }
+    },
+    "sf": {
+      "in_plane": 2.63,
+      "across_layers": 5.83,
+      "min": 2.63,
+      "governing": "in_plane"
+    },
+    "required_sf": 2.5,
+    "balance": {
+      "imbalance_pct": 0.0,
+      "how": "inertia-relief force/moment beyond the body's own inertia",
+      "limit_pct": 5.0
+    },
+    "mapping": {
+      "peak_traction_MPa": 12.79,
+      "gross_N": 322.9,
+      "artefact": []
+    },
+    "valid": true,
+    "invalid_reason": null,
+    "dropped_couplings": [],
+    "pass": true
+  },
+  "jam_case": {
+    "case": {
+      "step": 65,
+      "label": "stall hold t=0.05 s, carriage forces [31.5, 31.5] N",
+      "reason": "peak total load 19 N; peak moment 0 N mm; peak joint adapter_left: 9 N; peak joint rocker: 7 N; peak joint stop: 2 N",
+      "duty": "static",
+      "source": "stall"
+    },
+    "support": "inertia relief (free body), 3-2-1 hold",
+    "applied_N": 18.9,
+    "residual_force_pct": 0.0,
+    "residual_moment_pct": 0.0,
+    "unrouted": [],
+    "notes": [
+      "stack-offset couple 0 N mm carried by the bores"
+    ],
+    "peaks_MPa": {
+      "von_mises": 18.7,
+      "principal": 13.55,
+      "across_layers": 3.42
+    },
+    "where": {
+      "von_mises": "(-69.1, -30.9, -145.9) mm",
+      "principal": "(-69.0, -30.8, -146.1) mm",
+      "across_layers": "(-69.5, -30.9, -146.0) mm"
+    },
+    "layer_normal": [
+      -1.0,
+      0.0,
+      0.0
+    ],
+    "peak_part": {
+      "von_mises": "float_left",
+      "principal": "float_left",
+      "across_layers": "float_left",
+      "across_dir": "float_left"
+    },
+    "support_band_peak_MPa": null,
+    "raw_nodal_peak_MPa": {
+      "von_mises": 26.51,
+      "principal": 19.96
+    },
+    "deflection_mm": {
+      "max": 0.024,
+      "functional": {}
+    },
+    "sf": {
+      "in_plane": 2.41,
+      "across_layers": 5.26,
+      "min": 2.41,
+      "governing": "in_plane"
+    },
+    "required_sf": 2.0,
+    "balance": {
+      "imbalance_pct": 0.0,
+      "how": "inertia-relief force/moment beyond the body's own inertia",
+      "limit_pct": 5.0
+    },
+    "mapping": {
+      "peak_traction_MPa": 14.57,
+      "gross_N": 313.5,
+      "artefact": []
+    },
+    "valid": true,
+    "invalid_reason": null,
+    "dropped_couplings": [],
+    "pass": true
+  },
+  "plotted_data": {
+    "columns": [
+      "criterion",
+      "task_MPa",
+      "jam_MPa"
+    ],
+    "rows": [
+      [
+        "von_mises",
+        17.11,
+        18.7
+      ],
+      [
+        "principal",
+        12.26,
+        13.55
+      ],
+      [
+        "across_layers",
+        3.09,
+        3.42
+      ]
+    ]
+  },
+  "saved_stage": {
+    "ok": false,
+    "failures": [
+      {
+        "why": "stale: fem.json is older than ['card_pickup.step', 'adapter_left.stl', 'adapter_right.stl', 'float_left.stl', 'float_right.stl', 'nail.stl', 'plug_C.stl', 'rocker.stl'] ...: re-run fem.run('card_pickup')"
+      }
+    ],
+    "material": "PLA"
+  }
+}

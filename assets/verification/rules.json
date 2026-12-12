@@ -1,0 +1,86 @@
+{
+  "check": "rules",
+  "example": "Ethernet unplugging",
+  "description": "Check spring seats and stiffness against the simulated spring; audit physical couplings and retention.",
+  "metrics": [
+    [
+      "Physical spring pair",
+      "991.34 N/m"
+    ],
+    [
+      "Simulated stiffness",
+      "1000 N/m"
+    ],
+    [
+      "Relative difference",
+      "0.87%"
+    ]
+  ],
+  "notes": [
+    "Blue: opposing blade springs",
+    "Seats and guides matter: a spring alone does not constrain a floating component."
+  ],
+  "limitation": "Saved check measurements; CAD view illustrates the tested features.",
+  "source_reports": [
+    {
+      "path": "examples/usecases/rj45_unplug/cad/buildcheck.json",
+      "sha256": "d6ae3c8a0c263f419cf866ae481913ea87de0ba42a9988a25ee79934f0e74182"
+    },
+    {
+      "path": "outputs/verification_visuals/rj45_unplug.pkl",
+      "sha256": "0a99153ec7c440d313bff98392d401f1c7fc7dfe278cfcff272bb06f6c0ea351"
+    }
+  ],
+  "saved_stage": {
+    "ok": true,
+    "failures": [],
+    "virtual": [],
+    "keyed": {},
+    "springs": {
+      "float_left": {
+        "springs": [
+          "float_spring_left"
+        ],
+        "rate_N_per_m": 298.84,
+        "simulated": 300.0
+      },
+      "blade_left": {
+        "springs": [
+          "grip_spring_in_left",
+          "grip_spring_out_left"
+        ],
+        "rate_N_per_m": 991.34,
+        "simulated": 1000.0
+      },
+      "foot_left": {
+        "springs": [
+          "foot_spring_left"
+        ],
+        "rate_N_per_m": 495.63,
+        "simulated": 500.0
+      },
+      "float_right": {
+        "springs": [
+          "float_spring_right"
+        ],
+        "rate_N_per_m": 298.84,
+        "simulated": 300.0
+      },
+      "blade_right": {
+        "springs": [
+          "grip_spring_in_right",
+          "grip_spring_out_right"
+        ],
+        "rate_N_per_m": 991.34,
+        "simulated": 1000.0
+      },
+      "foot_right": {
+        "springs": [
+          "foot_spring_right"
+        ],
+        "rate_N_per_m": 495.63,
+        "simulated": 500.0
+      }
+    }
+  }
+}

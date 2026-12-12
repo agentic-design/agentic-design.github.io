@@ -1,0 +1,800 @@
+{
+  "check": "joint_audit",
+  "example": "Ethernet unplugging",
+  "description": "Perturb the posed CAD to check unintended motion, stops, and guide engagement.",
+  "metrics": [
+    [
+      "Guide at lower limit",
+      "16.64 mm"
+    ],
+    [
+      "Guide at upper limit",
+      "16.55 mm"
+    ],
+    [
+      "Blocked transverse sides",
+      "4 / 4"
+    ],
+    [
+      "Probed tilt",
+      "0.25\u00b0"
+    ]
+  ],
+  "notes": [
+    "Gold: permitted slide direction",
+    "The audit also tests unwanted translations, tilt and the physical stops at both travel limits."
+  ],
+  "limitation": "Saved check measurements; CAD view illustrates the tested features.",
+  "source_reports": [
+    {
+      "path": "examples/usecases/rj45_unplug/cad/buildcheck.json",
+      "sha256": "d6ae3c8a0c263f419cf866ae481913ea87de0ba42a9988a25ee79934f0e74182"
+    },
+    {
+      "path": "outputs/verification_visuals/rj45_unplug.pkl",
+      "sha256": "0a99153ec7c440d313bff98392d401f1c7fc7dfe278cfcff272bb06f6c0ea351"
+    }
+  ],
+  "saved_stage": {
+    "ok": true,
+    "failures": [],
+    "joints": {
+      "float_left": {
+        "kind": "slide",
+        "child": "float_left",
+        "parent": "adapter_left",
+        "coord_range": [
+          -1.5542003116194891,
+          8.18418839224882
+        ],
+        "range": [
+          -0.008,
+          0.008
+        ],
+        "loose_dofs": {},
+        "loose_held_by_others": null,
+        "stops": {
+          "lower": {
+            "at": -8.0,
+            "unit": "mm",
+            "past_free": 0.312,
+            "by": [
+              "float_left",
+              "adapter_left"
+            ],
+            "clash_at_limit_mm3": 0.0,
+            "reached_in_run": false
+          },
+          "upper": {
+            "at": 8.0,
+            "unit": "mm",
+            "past_free": 0.312,
+            "by": [
+              "float_left",
+              "adapter_left"
+            ],
+            "clash_at_limit_mm3": 0.0,
+            "reached_in_run": true
+          }
+        },
+        "max_gap_mm": {
+          "gap": 0.075,
+          "pose": "free closing 40.0 mm",
+          "pair": [
+            "float_left",
+            "float_rod_b_left"
+          ]
+        },
+        "error": null,
+        "reach_mm": 60.7,
+        "coverage": {
+          "span": 9.7384,
+          "distinct": 23,
+          "task_span": 9.6156,
+          "of_range": 0.609
+        },
+        "engaged_at_limits": {
+          "lower": {
+            "at_mm": -8.0,
+            "engaged_mm": 16.64,
+            "sides": 4
+          },
+          "upper": {
+            "at_mm": 8.0,
+            "engaged_mm": 16.55,
+            "sides": 4
+          }
+        },
+        "wobble": {
+          "mm": 0.26,
+          "dof": "Ru",
+          "pose": "reference",
+          "tilt_deg": 0.25,
+          "reach_mm": 60.7
+        },
+        "poses_probed": 9,
+        "engaged_mm": [
+          16.37,
+          16.37,
+          16.54,
+          16.37,
+          16.37,
+          16.37,
+          16.37,
+          16.55,
+          16.55
+        ]
+      },
+      "blade_left": {
+        "kind": "slide",
+        "child": "blade_left",
+        "parent": "float_left",
+        "coord_range": [
+          -2.3686324297500505e-05,
+          4.255653702569752
+        ],
+        "range": [
+          -0.0012,
+          0.004
+        ],
+        "loose_dofs": {},
+        "loose_held_by_others": null,
+        "stops": {
+          "lower": {
+            "at": -1.2,
+            "unit": "mm",
+            "past_free": 0.508,
+            "by": [
+              "carrier_left",
+              "float_left"
+            ],
+            "clash_at_limit_mm3": 0.0,
+            "reached_in_run": false
+          },
+          "upper": {
+            "at": 4.0,
+            "unit": "mm",
+            "past_free": 0.312,
+            "by": [
+              "carrier_left",
+              "float_left"
+            ],
+            "clash_at_limit_mm3": 0.0,
+            "reached_in_run": true
+          }
+        },
+        "max_gap_mm": {
+          "gap": 0.0,
+          "pose": "free closing 47.5 mm",
+          "pair": [
+            "bushing_a_left",
+            "grip_rod_a_left"
+          ]
+        },
+        "error": null,
+        "reach_mm": 37.2,
+        "coverage": {
+          "span": 4.2557,
+          "distinct": 34,
+          "task_span": 3.9951,
+          "of_range": 0.818
+        },
+        "engaged_at_limits": {
+          "lower": {
+            "at_mm": -1.2,
+            "engaged_mm": 19.83,
+            "sides": 4
+          },
+          "upper": {
+            "at_mm": 4.0,
+            "engaged_mm": 27.32,
+            "sides": 4
+          }
+        },
+        "wobble": {
+          "mm": 0.01,
+          "dof": "Ru",
+          "pose": "reference",
+          "tilt_deg": 0.01,
+          "reach_mm": 37.2
+        },
+        "poses_probed": 9,
+        "engaged_mm": [
+          21.0,
+          21.0,
+          27.54,
+          21.0,
+          21.0,
+          21.51,
+          22.35,
+          27.32,
+          27.38
+        ]
+      },
+      "presser_left": {
+        "kind": "slide",
+        "child": "presser_left",
+        "parent": "blade_left",
+        "coord_range": [
+          -5.532349813336538,
+          3.084102164052638e-05
+        ],
+        "range": [
+          -0.006200000000000001,
+          0.00206
+        ],
+        "loose_dofs": {},
+        "loose_held_by_others": null,
+        "stops": {
+          "lower": {
+            "at": -6.2,
+            "unit": "mm",
+            "past_free": 0.117,
+            "by": [
+              "slot_pin_left",
+              "carrier_left"
+            ],
+            "clash_at_limit_mm3": 0.0,
+            "reached_in_run": false
+          },
+          "upper": {
+            "at": 2.06,
+            "unit": "mm",
+            "past_free": 0.26,
+            "by": [
+              "slot_pin_left",
+              "carrier_left"
+            ],
+            "clash_at_limit_mm3": 0.0,
+            "reached_in_run": false
+          }
+        },
+        "max_gap_mm": {
+          "gap": 0.05,
+          "pose": "free closing 47.5 mm",
+          "pair": [
+            "cross_pin_left",
+            "carrier_left"
+          ]
+        },
+        "error": null,
+        "reach_mm": 27.9,
+        "coverage": {
+          "span": 5.5324,
+          "distinct": 36,
+          "task_span": 5.1652,
+          "of_range": 0.67
+        },
+        "engaged_at_limits": {
+          "lower": {
+            "at_mm": -6.2,
+            "engaged_mm": 11.1,
+            "sides": 4
+          },
+          "upper": {
+            "at_mm": 2.06,
+            "engaged_mm": 11.1,
+            "sides": 4
+          }
+        },
+        "wobble": {
+          "mm": 0.55,
+          "dof": "Rv",
+          "pose": "reference",
+          "tilt_deg": 1.14,
+          "reach_mm": 27.9
+        },
+        "poses_probed": 9,
+        "engaged_mm": [
+          11.1,
+          11.1,
+          11.1,
+          11.1,
+          11.1,
+          11.1,
+          11.1,
+          11.1,
+          11.1
+        ]
+      },
+      "foot_left": {
+        "kind": "slide",
+        "child": "foot_left",
+        "parent": "presser_left",
+        "coord_range": [
+          -0.15132885454613643,
+          0.7777972556130095
+        ],
+        "range": [
+          0.0,
+          0.005
+        ],
+        "loose_dofs": {},
+        "loose_held_by_others": null,
+        "stops": {
+          "lower": {
+            "at": 0.0,
+            "unit": "mm",
+            "past_free": 0.43,
+            "by": [
+              "foot_left",
+              "cross_pin_left"
+            ],
+            "clash_at_limit_mm3": 0.0,
+            "reached_in_run": true
+          },
+          "upper": {
+            "at": 5.0,
+            "unit": "mm",
+            "past_free": 0.013,
+            "by": [
+              "foot_left",
+              "presser_left"
+            ],
+            "clash_at_limit_mm3": 0.0,
+            "reached_in_run": false
+          }
+        },
+        "max_gap_mm": {
+          "gap": 0.1,
+          "pose": "free closing 47.5 mm",
+          "pair": [
+            "foot_left",
+            "presser_left"
+          ]
+        },
+        "error": null,
+        "reach_mm": 18.4,
+        "coverage": {
+          "span": 0.9291,
+          "distinct": 26,
+          "task_span": 0.9291,
+          "of_range": 0.186
+        },
+        "engaged_at_limits": {
+          "lower": {
+            "at_mm": 0.0,
+            "engaged_mm": 10.6,
+            "sides": 4
+          },
+          "upper": {
+            "at_mm": 5.0,
+            "engaged_mm": 11.45,
+            "sides": 4
+          }
+        },
+        "wobble": {
+          "mm": 0.18,
+          "dof": "Rv",
+          "pose": "task squeeze step 468",
+          "tilt_deg": 0.57,
+          "reach_mm": 18.4
+        },
+        "poses_probed": 9,
+        "engaged_mm": [
+          10.6,
+          10.5,
+          11.43,
+          10.5,
+          10.5,
+          10.5,
+          10.5,
+          10.52,
+          11.18
+        ]
+      },
+      "float_right": {
+        "kind": "slide",
+        "child": "float_right",
+        "parent": "adapter_right",
+        "coord_range": [
+          -1.5586631536635949,
+          8.18418839224882
+        ],
+        "range": [
+          -0.008,
+          0.008
+        ],
+        "loose_dofs": {},
+        "loose_held_by_others": null,
+        "stops": {
+          "lower": {
+            "at": -8.0,
+            "unit": "mm",
+            "past_free": 0.312,
+            "by": [
+              "float_right",
+              "adapter_right"
+            ],
+            "clash_at_limit_mm3": 0.0,
+            "reached_in_run": false
+          },
+          "upper": {
+            "at": 8.0,
+            "unit": "mm",
+            "past_free": 0.312,
+            "by": [
+              "float_right",
+              "adapter_right"
+            ],
+            "clash_at_limit_mm3": 0.0,
+            "reached_in_run": true
+          }
+        },
+        "max_gap_mm": {
+          "gap": 0.075,
+          "pose": "free opening 47.5 mm",
+          "pair": [
+            "float_right",
+            "float_rod_b_right"
+          ]
+        },
+        "error": null,
+        "reach_mm": 60.7,
+        "coverage": {
+          "span": 9.7429,
+          "distinct": 23,
+          "task_span": 9.621,
+          "of_range": 0.609
+        },
+        "engaged_at_limits": {
+          "lower": {
+            "at_mm": -8.0,
+            "engaged_mm": 17.0,
+            "sides": 4
+          },
+          "upper": {
+            "at_mm": 8.0,
+            "engaged_mm": 17.0,
+            "sides": 4
+          }
+        },
+        "wobble": {
+          "mm": 0.26,
+          "dof": "Ru",
+          "pose": "reference",
+          "tilt_deg": 0.25,
+          "reach_mm": 60.7
+        },
+        "poses_probed": 9,
+        "engaged_mm": [
+          17.0,
+          17.0,
+          17.0,
+          17.0,
+          17.0,
+          17.0,
+          17.0,
+          17.0,
+          17.0
+        ]
+      },
+      "blade_right": {
+        "kind": "slide",
+        "child": "blade_right",
+        "parent": "float_right",
+        "coord_range": [
+          -2.368631756155537e-05,
+          4.255653702569756
+        ],
+        "range": [
+          -0.0012,
+          0.004
+        ],
+        "loose_dofs": {},
+        "loose_held_by_others": null,
+        "stops": {
+          "lower": {
+            "at": -1.2,
+            "unit": "mm",
+            "past_free": 0.508,
+            "by": [
+              "carrier_right",
+              "float_right"
+            ],
+            "clash_at_limit_mm3": 0.0,
+            "reached_in_run": false
+          },
+          "upper": {
+            "at": 4.0,
+            "unit": "mm",
+            "past_free": 0.312,
+            "by": [
+              "carrier_right",
+              "float_right"
+            ],
+            "clash_at_limit_mm3": 0.0,
+            "reached_in_run": true
+          }
+        },
+        "max_gap_mm": {
+          "gap": 0.0,
+          "pose": "free closing 47.5 mm",
+          "pair": [
+            "bushing_a_right",
+            "grip_rod_a_right"
+          ]
+        },
+        "error": null,
+        "reach_mm": 37.2,
+        "coverage": {
+          "span": 4.2557,
+          "distinct": 35,
+          "task_span": 4.0088,
+          "of_range": 0.818
+        },
+        "engaged_at_limits": {
+          "lower": {
+            "at_mm": -1.2,
+            "engaged_mm": 20.5,
+            "sides": 4
+          },
+          "upper": {
+            "at_mm": 4.0,
+            "engaged_mm": 26.76,
+            "sides": 4
+          }
+        },
+        "wobble": {
+          "mm": 0.01,
+          "dof": "Ru",
+          "pose": "reference",
+          "tilt_deg": 0.01,
+          "reach_mm": 37.2
+        },
+        "poses_probed": 9,
+        "engaged_mm": [
+          21.76,
+          21.76,
+          26.77,
+          21.8,
+          21.8,
+          22.55,
+          23.18,
+          26.76,
+          26.76
+        ]
+      },
+      "presser_right": {
+        "kind": "slide",
+        "child": "presser_right",
+        "parent": "blade_right",
+        "coord_range": [
+          -5.532349813336538,
+          3.0841012858218164e-05
+        ],
+        "range": [
+          -0.006200000000000001,
+          0.00206
+        ],
+        "loose_dofs": {},
+        "loose_held_by_others": null,
+        "stops": {
+          "lower": {
+            "at": -6.2,
+            "unit": "mm",
+            "past_free": 0.117,
+            "by": [
+              "slot_pin_right",
+              "carrier_right"
+            ],
+            "clash_at_limit_mm3": 0.0,
+            "reached_in_run": false
+          },
+          "upper": {
+            "at": 2.06,
+            "unit": "mm",
+            "past_free": 0.26,
+            "by": [
+              "slot_pin_right",
+              "carrier_right"
+            ],
+            "clash_at_limit_mm3": 0.0,
+            "reached_in_run": false
+          }
+        },
+        "max_gap_mm": {
+          "gap": 0.05,
+          "pose": "free closing 47.5 mm",
+          "pair": [
+            "cross_pin_right",
+            "carrier_right"
+          ]
+        },
+        "error": null,
+        "reach_mm": 27.9,
+        "coverage": {
+          "span": 5.5324,
+          "distinct": 36,
+          "task_span": 5.1831,
+          "of_range": 0.67
+        },
+        "engaged_at_limits": {
+          "lower": {
+            "at_mm": -6.2,
+            "engaged_mm": 11.1,
+            "sides": 4
+          },
+          "upper": {
+            "at_mm": 2.06,
+            "engaged_mm": 11.1,
+            "sides": 4
+          }
+        },
+        "wobble": {
+          "mm": 0.55,
+          "dof": "Rv",
+          "pose": "reference",
+          "tilt_deg": 1.14,
+          "reach_mm": 27.9
+        },
+        "poses_probed": 9,
+        "engaged_mm": [
+          11.1,
+          11.1,
+          11.1,
+          11.1,
+          11.1,
+          11.1,
+          11.1,
+          11.1,
+          11.1
+        ]
+      },
+      "foot_right": {
+        "kind": "slide",
+        "child": "foot_right",
+        "parent": "presser_right",
+        "coord_range": [
+          -0.15132759157981468,
+          0.7782530122148472
+        ],
+        "range": [
+          0.0,
+          0.005
+        ],
+        "loose_dofs": {},
+        "loose_held_by_others": null,
+        "stops": {
+          "lower": {
+            "at": 0.0,
+            "unit": "mm",
+            "past_free": 0.43,
+            "by": [
+              "foot_right",
+              "cross_pin_right"
+            ],
+            "clash_at_limit_mm3": 0.0,
+            "reached_in_run": true
+          },
+          "upper": {
+            "at": 5.0,
+            "unit": "mm",
+            "past_free": 0.013,
+            "by": [
+              "foot_right",
+              "presser_right"
+            ],
+            "clash_at_limit_mm3": 0.0,
+            "reached_in_run": false
+          }
+        },
+        "max_gap_mm": {
+          "gap": 0.1,
+          "pose": "free closing 47.5 mm",
+          "pair": [
+            "foot_right",
+            "presser_right"
+          ]
+        },
+        "error": null,
+        "reach_mm": 18.4,
+        "coverage": {
+          "span": 0.9296,
+          "distinct": 25,
+          "task_span": 0.9296,
+          "of_range": 0.186
+        },
+        "engaged_at_limits": {
+          "lower": {
+            "at_mm": 0.0,
+            "engaged_mm": 10.65,
+            "sides": 4
+          },
+          "upper": {
+            "at_mm": 5.0,
+            "engaged_mm": 11.47,
+            "sides": 4
+          }
+        },
+        "wobble": {
+          "mm": 0.18,
+          "dof": "Rv",
+          "pose": "task squeeze step 468",
+          "tilt_deg": 0.57,
+          "reach_mm": 18.4
+        },
+        "poses_probed": 9,
+        "engaged_mm": [
+          10.65,
+          10.48,
+          11.42,
+          10.48,
+          10.48,
+          10.48,
+          10.48,
+          10.5,
+          11.18
+        ]
+      },
+      "slot_cam_left": {
+        "kind": "coupling",
+        "child": "presser_left",
+        "parent": "blade_left",
+        "coord_range": [
+          -5.532349813336538,
+          3.084102164052638e-05
+        ],
+        "range": null,
+        "loose_dofs": {},
+        "loose_held_by_others": null,
+        "stops": null,
+        "max_gap_mm": {
+          "gap": 0.05,
+          "pose": "free closing 47.5 mm",
+          "pair": [
+            "cross_pin_left",
+            "carrier_left"
+          ]
+        },
+        "error": null,
+        "reach_mm": 27.2,
+        "coverage": {
+          "span": 5.5324,
+          "distinct": 36,
+          "task_span": 5.1652
+        },
+        "engaged_at_limits": null,
+        "wobble": null,
+        "poses_probed": 102,
+        "engaged_mm": []
+      },
+      "slot_cam_right": {
+        "kind": "coupling",
+        "child": "presser_right",
+        "parent": "blade_right",
+        "coord_range": [
+          -5.532349813336538,
+          3.0841012858218164e-05
+        ],
+        "range": null,
+        "loose_dofs": {},
+        "loose_held_by_others": null,
+        "stops": null,
+        "max_gap_mm": {
+          "gap": 0.05,
+          "pose": "free closing 47.5 mm",
+          "pair": [
+            "cross_pin_right",
+            "carrier_right"
+          ]
+        },
+        "error": null,
+        "reach_mm": 27.2,
+        "coverage": {
+          "span": 5.5324,
+          "distinct": 36,
+          "task_span": 5.1831
+        },
+        "engaged_at_limits": null,
+        "wobble": null,
+        "poses_probed": 102,
+        "engaged_mm": []
+      }
+    },
+    "couplings_from_mjcf": [
+      "slot_cam_left",
+      "slot_cam_right"
+    ]
+  }
+}

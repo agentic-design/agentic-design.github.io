@@ -1,0 +1,47 @@
+{
+  "check": "interference",
+  "example": "Narrow-tip nutcracker",
+  "description": "Check part intersections through a free sweep and recorded task configurations.",
+  "metrics": [
+    [
+      "Free-sweep poses",
+      "13"
+    ],
+    [
+      "Task poses",
+      "137"
+    ],
+    [
+      "Part-pair checks",
+      "8,180"
+    ],
+    [
+      "Clashing pairs",
+      "0"
+    ]
+  ],
+  "notes": [
+    "Recorded cracking configuration",
+    "Interference means overlap above the gate\u2019s 1 mm\u00b3 threshold. This is a sampled check."
+  ],
+  "limitation": "New narrow-tip revision: no clashes in the checked free and task snapshots.",
+  "source_reports": [
+    {
+      "path": "outputs/website_model_revisions/nut_tip/geometry_check.json",
+      "sha256": "ecef8455cd0c43aa31624ba8201b8ce7472830bc07d88895e672cda2b2a94bdc"
+    },
+    {
+      "path": "outputs/website_model_revisions/nut_tip/force_amplifier.pkl",
+      "sha256": "9fe06255a2a6acd0ca86140fd5d676ba90141cf57c72451451b9942ec99b1471"
+    }
+  ],
+  "saved_stage": {
+    "ok": true,
+    "failures": [],
+    "snapshots_free": 13,
+    "snapshots_task": 137,
+    "pairs_checked": 8180,
+    "clashing_pairs": 0,
+    "spring_lengths_mm": {}
+  }
+}

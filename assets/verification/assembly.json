@@ -1,0 +1,155 @@
+{
+  "check": "assembly",
+  "example": "Padlock unlocking",
+  "description": "Check insertion directions and tool access after the preceding parts are installed.",
+  "metrics": [
+    [
+      "Axle insertion",
+      "\u2212axis clear"
+    ],
+    [
+      "Opposite direction",
+      "Blocked"
+    ],
+    [
+      "Clamp screw / tool",
+      "Clear / clear"
+    ]
+  ],
+  "notes": [
+    "Gold: candidate insertion direction",
+    "The saved check finds the holder, key and clamp screw obstruct the opposite direction."
+  ],
+  "limitation": "Saved check measurements; CAD view illustrates the tested features.",
+  "source_reports": [
+    {
+      "path": "examples/usecases/padlock_key/cad/buildcheck.json",
+      "sha256": "1e4782461d0c7a8404b41a694df84953c75d9b4e6d1d7131ddd481829084caab"
+    },
+    {
+      "path": "outputs/verification_visuals/padlock_key.pkl",
+      "sha256": "edabeeaebf72bc34cca458c8e29d7fbc9404f61d89bce11d00ba2e087ae4965d"
+    }
+  ],
+  "saved_stage": {
+    "ok": true,
+    "failures": [],
+    "steps": 3,
+    "fasteners": {
+      "screw_left_a": {
+        "step": 1,
+        "insertion": "clear",
+        "driver": "clear",
+        "key_r_mm": 1.85
+      },
+      "screw_left_b": {
+        "step": 1,
+        "insertion": "clear",
+        "driver": "clear",
+        "key_r_mm": 1.85
+      },
+      "screw_right_a": {
+        "step": 1,
+        "insertion": "clear",
+        "driver": "clear",
+        "key_r_mm": 1.85
+      },
+      "screw_right_b": {
+        "step": 1,
+        "insertion": "clear",
+        "driver": "clear",
+        "key_r_mm": 1.85
+      },
+      "shoulder_a": {
+        "step": 3,
+        "insertion": {
+          "+axis": {
+            "adapter_left": 276.7,
+            "float": 314.0,
+            "carrier": 538.2,
+            "drum": 200.4,
+            "insert_a": 97.6,
+            "float_spring": 275.2
+          },
+          "-axis": "clear"
+        }
+      },
+      "shoulder_b": {
+        "step": 3,
+        "insertion": {
+          "+axis": "clear",
+          "-axis": {
+            "adapter_left": 276.7,
+            "float": 314.0,
+            "carrier": 538.2,
+            "drum": 200.4,
+            "insert_b": 97.6
+          }
+        }
+      },
+      "pin_p": {
+        "step": 2,
+        "insertion": {
+          "+axis": "clear",
+          "-axis": {
+            "drum": 32.3,
+            "axle": 17.0
+          }
+        }
+      },
+      "pin_n": {
+        "step": 2,
+        "insertion": {
+          "+axis": {
+            "drum": 32.3,
+            "pin_p": 105.4,
+            "axle": 17.0
+          },
+          "-axis": "clear"
+        }
+      },
+      "rod": {
+        "step": 2,
+        "insertion": {
+          "+axis": "clear",
+          "-axis": "clear"
+        }
+      },
+      "hood_shaft_p": {
+        "step": 2,
+        "insertion": {
+          "+axis": {
+            "hood": 115.0
+          },
+          "-axis": "clear"
+        }
+      },
+      "hood_shaft_n": {
+        "step": 2,
+        "insertion": {
+          "+axis": "clear",
+          "-axis": {
+            "hood": 115.0
+          }
+        }
+      },
+      "axle": {
+        "step": 2,
+        "insertion": {
+          "+axis": {
+            "holder": 11.4,
+            "key_blank": 223.6,
+            "clamp_screw": 17.0
+          },
+          "-axis": "clear"
+        }
+      },
+      "clamp_screw": {
+        "step": 2,
+        "insertion": "clear",
+        "driver": "clear",
+        "key_r_mm": 1.5
+      }
+    }
+  }
+}

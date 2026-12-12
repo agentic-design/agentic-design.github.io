@@ -26,13 +26,14 @@
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/viewer.css">
   <link rel="stylesheet" href="assets/method.css">
+  <link rel="stylesheet" href="assets/verification.css">
   <script type="module" src="assets/app.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <nav class="nav" aria-label="Main navigation">
-      <div class="nav-links"><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#tasks">Videos</a><a href="#explore">3D models</a><a href="#results">Results</a><a href="assets/paper/agccd.pdf">Paper ↗</a></div>
+      <div class="nav-links"><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#verification">Verification</a><a href="#tasks">Videos</a><a href="#explore">3D models</a><a href="#results">Results</a><a href="assets/paper/agccd.pdf">Paper ↗</a></div>
     </nav>
   </header>
   <main id="main">
@@ -108,6 +109,32 @@
         <noscript><p>Stage selection requires JavaScript. <a href="assets/images/overview.webp">Open the complete paper figure</a>.</p></noscript>
       </figure>
       <div class="failure-layout" id="failure-tracing"><div><h3>Causal failure tracing</h3><p>The agent identifies the earliest failed interaction and tests candidate causes through targeted modifications and repeated simulation. The framework distinguishes four categories of limitations.</p><div class="failure-list"><div><b>Mechanical</b><span>Change geometry, topology, motion range, or force transmission.</span></div><div><b>Controller</b><span>Adjust robot motion, actuation, or observation-conditioned recovery.</span></div><div><b>Strategy</b><span>Revise the motion program and, when needed, both design and control.</span></div><div><b>Observability</b><span>Constrain uncertain states or make mechanical events detectable.</span></div></div></div><figure class="controller-figure"><a href="assets/images/controller.webp" target="_blank" rel="noopener"><img src="assets/images/controller.webp" width="1004" height="864" loading="lazy" alt="Padlock control graph with observation, insertion, turning, success checks, and retry branches."></a><figcaption>Closed-loop control for padlock unlocking. Checks and conditional branches let the robot retry after a failed interaction.</figcaption></figure></div>
+    </section>
+
+    <section class="section container" id="verification" aria-labelledby="verification-title">
+      <div class="section-heading"><h2 id="verification-title">Mechanical verification</h2><p>Verification combines geometric probes, assembly planning, and structural analysis. Select a check to inspect an example from our CAD assemblies and its recorded measurements.</p></div>
+      <div class="verification-checks" role="group" aria-label="Verification steps"><button type="button" data-check="parts" aria-pressed="true" aria-controls="verification-figure"><span>01</span>Solid geometry</button>
+<button type="button" data-check="coverage" aria-pressed="false" aria-controls="verification-figure"><span>02</span>Simulation → CAD</button>
+<button type="button" data-check="joints" aria-pressed="false" aria-controls="verification-figure"><span>03</span>Pins, bores & guides</button>
+<button type="button" data-check="connectivity" aria-pressed="false" aria-controls="verification-figure"><span>04</span>Mechanical connectivity</button>
+<button type="button" data-check="hardware" aria-pressed="false" aria-controls="verification-figure"><span>05</span>Hardware dimensions</button>
+<button type="button" data-check="interference" aria-pressed="false" aria-controls="verification-figure"><span>06</span>Collision checks</button>
+<button type="button" data-check="assembly" aria-pressed="false" aria-controls="verification-figure"><span>07</span>Fastener access</button>
+<button type="button" data-check="masses" aria-pressed="false" aria-controls="verification-figure"><span>08</span>CAD–simulation masses</button>
+<button type="button" data-check="assemble" aria-pressed="false" aria-controls="verification-figure"><span>09</span>Assembly sequence</button>
+<button type="button" data-check="rules" aria-pressed="false" aria-controls="verification-figure"><span>10</span>Spring realization</button>
+<button type="button" data-check="joint_audit" aria-pressed="false" aria-controls="verification-figure"><span>11</span>Motion constraints</button>
+<button type="button" data-check="strength" aria-pressed="false" aria-controls="verification-figure"><span>12</span>Task & jam strength</button>
+<button type="button" data-check="kinematics" aria-pressed="false" aria-controls="verification-figure"><span>13</span>Input–output motion</button>
+<button type="button" data-check="execution" aria-pressed="false" aria-controls="verification-figure"><span>14</span>Task execution</button></div>
+      <div class="verification-toolbar"><label class="sr-only" for="verification-select">Choose a verification step</label><select id="verification-select"><option value="parts">01 · Solid geometry</option><option value="coverage">02 · Simulation → CAD</option><option value="joints">03 · Pins, bores & guides</option><option value="connectivity">04 · Mechanical connectivity</option><option value="hardware">05 · Hardware dimensions</option><option value="interference">06 · Collision checks</option><option value="assembly">07 · Fastener access</option><option value="masses">08 · CAD–simulation masses</option><option value="assemble">09 · Assembly sequence</option><option value="rules">10 · Spring realization</option><option value="joint_audit">11 · Motion constraints</option><option value="strength">12 · Task & jam strength</option><option value="kinematics">13 · Input–output motion</option><option value="execution">14 · Task execution</option></select><div class="verification-nav"><button type="button" data-verification-prev aria-label="Previous verification figure">←</button><button type="button" data-verification-next aria-label="Next verification figure">→</button></div></div>
+      <p class="sr-only" id="verification-status" role="status">1 of 14: Solid geometry</p>
+      <figure class="verification-figure" id="verification-figure">
+        <a id="verification-full" href="assets/verification/parts.png" target="_blank" rel="noopener" aria-label="Open verification figure at full resolution"><img id="verification-image" src="assets/verification/parts.webp" width="2380" height="1360" loading="lazy" alt="Solid geometry check on the medicine-cap opener yoke, with measured walls, bores and envelope."></a>
+        <figcaption><strong id="verification-example">Medicine-cap opener</strong><p id="verification-caption">A printable part must be one closed solid, fit the build volume, and meet feature-size checks.</p><p id="verification-note">Saved check measurements; CAD view illustrates the tested features.</p><div class="verification-downloads"><a href="assets/verification/parts.pdf" data-format="pdf" download>PDF ↓</a><a href="assets/verification/parts.svg" data-format="svg" download>SVG ↓</a><a href="assets/verification/parts.png" data-format="png" download>PNG ↓</a><a href="assets/verification/parts.json" data-format="json" download>Measurements &amp; sources ↓</a></div></figcaption>
+      </figure>
+      <p class="verification-all"><a href="assets/verification/verification-figures.zip" download>Download all 14 figures and their source records ↓</a></p>
+      <noscript><p>Use the complete figure download to browse every verification example without JavaScript.</p></noscript>
     </section>
 
     <section class="section task-section" id="tasks" aria-labelledby="tasks-title">

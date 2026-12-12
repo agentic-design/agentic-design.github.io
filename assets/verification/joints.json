@@ -1,0 +1,139 @@
+{
+  "check": "joints",
+  "example": "Padlock unlocking",
+  "description": "Probe the actual shaft and bearing surfaces that realize a simulated joint.",
+  "metrics": [
+    [
+      "Shaft at bearing",
+      "3.00 mm"
+    ],
+    [
+      "Carrier bore",
+      "3.20 mm"
+    ],
+    [
+      "Bearing length",
+      "6.0 mm"
+    ],
+    [
+      "Bore wrap",
+      "360\u00b0"
+    ]
+  ],
+  "notes": [
+    "Exploded drum / key-holder assembly",
+    "Spacing is illustrative. Dimensions are the saved bore-probe results."
+  ],
+  "limitation": "Saved check measurements; CAD view illustrates the tested features.",
+  "source_reports": [
+    {
+      "path": "examples/usecases/padlock_key/cad/buildcheck.json",
+      "sha256": "1e4782461d0c7a8404b41a694df84953c75d9b4e6d1d7131ddd481829084caab"
+    },
+    {
+      "path": "outputs/verification_visuals/padlock_key.pkl",
+      "sha256": "edabeeaebf72bc34cca458c8e29d7fbc9404f61d89bce11d00ba2e087ae4965d"
+    }
+  ],
+  "saved_stage": {
+    "ok": true,
+    "failures": [],
+    "built": 6,
+    "recorded": 6,
+    "joints": {
+      "float": {
+        "kind": "slide",
+        "max_gap_over_snapshots_mm": 0.097,
+        "blocked_across_axis": "4/4",
+        "ok": true
+      },
+      "carrier": {
+        "kind": "slide",
+        "max_gap_over_snapshots_mm": 0.05,
+        "blocked_across_axis": "4/4",
+        "ok": true
+      },
+      "helix": {
+        "kind": "cam",
+        "gap_ref_mm": 0.1,
+        "max_gap_mm": 0.1,
+        "min_gap_mm": 0.1,
+        "ok": true
+      },
+      "hood": {
+        "kind": "slide",
+        "max_gap_over_snapshots_mm": 0.1,
+        "blocked_across_axis": "4/4",
+        "ok": true
+      },
+      "drum": {
+        "kind": "hinge",
+        "parts_on_axis": {
+          "carrier": {
+            "bore_d_mm": 3.2,
+            "wrap_deg": 360,
+            "bearing_mm": 6.0,
+            "pin_d_here_mm": 3.0
+          },
+          "drum": {
+            "bore_d_mm": 3.2,
+            "wrap_deg": 360,
+            "bearing_mm": 53.6,
+            "pin_d_here_mm": 3.0
+          }
+        },
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "point_mm": [
+          0.0,
+          -118.92,
+          -148.3
+        ],
+        "pin": "axle",
+        "pin_d_mm": 2.3,
+        "pin_span_mm": [
+          -14.77,
+          56.98
+        ],
+        "ok": true
+      },
+      "key": {
+        "kind": "hinge",
+        "parts_on_axis": {
+          "drum": {
+            "bore_d_mm": 3.2,
+            "wrap_deg": 360,
+            "bearing_mm": 53.6,
+            "pin_d_here_mm": 3.0
+          },
+          "holder": {
+            "bore_d_mm": 3.1,
+            "wrap_deg": 360,
+            "bearing_mm": 7.97,
+            "pin_d_here_mm": 3.0
+          }
+        },
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "point_mm": [
+          0.0,
+          -76.72,
+          -148.3
+        ],
+        "pin": "axle",
+        "pin_d_mm": 2.3,
+        "pin_span_mm": [
+          -56.97,
+          14.78
+        ],
+        "ok": true
+      }
+    }
+  }
+}

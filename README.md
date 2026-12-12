@@ -103,3 +103,20 @@ Research assets are provided as project supplementary material. This repository 
 Run `python scripts/build_hero.py` to rebuild the 24-second, silent title-background montage from the six existing task videos. Source cut points are in `assets/hero-manifest.json`. The background has a static poster and respects the global animation control and reduced-motion preference.
 
 The narrow-tip revision reached 400.19 N in its nominal run, with a 35 N servo cap, no post-crack kernel squeeze, and the kernel remaining on the table. This is a single simulated run, separate from the paper’s reported evaluation; revised FEM and physical validation are not included. Parts, coverage, connectivity, hardware, free/task collision checks, assembly, and masses passed; this is not a full strength gate. The **Contact detail** camera fades surrounding mechanism parts to reveal the tip and shell. The research CAD exports are in `outputs/website_model_revisions/nut_tip/cad/`.
+
+## Verification figures
+
+The **Mechanical verification** gallery includes all 12 `buildcheck` stages, plus an input–output motion comparison and a recorded water-retrieval example. Figures use current CAD caches, saved geometric checks, the new narrow-tip recording, and an archived card-pickup FEM field. Captions distinguish historical measurements from newly rerun checks. The FEM figure is an archived task/jam example, not validation of the revised CAD.
+
+`assets/verification/` contains 2380 × 1360 PNGs, WebP previews, PDFs, SVGs with editable labels, per-figure source records, and CSV data for the four plots. SVG/PDF CAD renders are embedded raster images; chart geometry and labels remain vector elements. The ZIP bundles the figures, measurements, provenance, and plot data. No generated or hypothetical stress fields are used.
+
+Reproduce from the research repository root:
+
+```bash
+PYTHONPATH=. .venv/bin/python website/scripts/prepare_verification.py
+PYTHONPATH=. .venv/bin/python website/scripts/render_verification.py prepare
+~/.cache/dexdesigner/venv-bpy/bin/python docs/figures/src/render_bpy.py outputs/verification_visuals/jobs 96
+PYTHONPATH=. .venv/bin/python website/scripts/render_verification.py compose
+```
+
+The CAD preparation step caches trusted local meshes under `outputs/verification_visuals/`. Remove an individual case cache to regenerate it after changing CAD. Blender Cycles renders the actual mesh geometry; Matplotlib composes the labels, measurements and plots. Each figure's JSON records the exact input file hashes. Existing research reports and paper assets are not overwritten.

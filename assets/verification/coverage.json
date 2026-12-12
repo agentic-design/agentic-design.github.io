@@ -1,0 +1,41 @@
+{
+  "check": "coverage",
+  "example": "Card pickup",
+  "description": "Every simulated joint needs a physical realization; every moving body needs corresponding parts.",
+  "metrics": [
+    [
+      "Physical joint records",
+      "7"
+    ],
+    [
+      "Simulated joints required",
+      "7"
+    ],
+    [
+      "Virtual tool joints",
+      "0"
+    ]
+  ],
+  "notes": [
+    "Blue: rocker, connecting rod, lifting wedge",
+    "Joint kinds and connected bodies must match the simulation graph."
+  ],
+  "limitation": "Saved check measurements; CAD view illustrates the tested features.",
+  "source_reports": [
+    {
+      "path": "examples/usecases/card_pickup/cad/buildcheck.json",
+      "sha256": "7db842874972036c3152abac11adfa3faeed7b48a58630c6308a15ce4459abbc"
+    },
+    {
+      "path": "outputs/verification_visuals/card_pickup.pkl",
+      "sha256": "b53186c583cdf05646074976b9d17d405bb489f45db3b5f7dfc6a4ebbf060489"
+    }
+  ],
+  "saved_stage": {
+    "ok": true,
+    "failures": [],
+    "joints_needed": 7,
+    "joints_recorded": 7,
+    "virtual": {}
+  }
+}

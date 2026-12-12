@@ -33,7 +33,7 @@ const stages = {
     body: 'The design harness provides 28 parametric mechanisms and reusable CAD components. Verification checks kinematics, joint realization, geometric interference, assembly feasibility, and structural strength under task and jam loads.',
     example: 'The scissor linkage, latch, jaws, and spring must be physically realizable as an assembly. The paper reports that the retrieval design still exceeds PLA strength by 13% under jam loads.',
     image: 'assets/images/stress.webp', alt: 'Peak stress before and after finite-element feedback for the six mechanisms', caption: 'Structural feedback across the six tasks · paper results',
-    href: '#library', link: 'Explore the parametric mechanism library',
+    href: '#verification', link: 'Inspect the verification examples',
   },
   simulation: {
     label: '6 / 8 · Joint evaluation', title: 'Execute the mechanism and controller together',

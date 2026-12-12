@@ -1,0 +1,280 @@
+{
+  "check": "assemble",
+  "example": "Padlock unlocking",
+  "description": "Check candidate insertion paths, assembly order, and support of partially assembled groups.",
+  "metrics": [
+    [
+      "Top-level assembly steps",
+      "3"
+    ],
+    [
+      "Subassembly insertion",
+      "103.3 mm along +y"
+    ],
+    [
+      "Unheld groups reported",
+      "0"
+    ]
+  ],
+  "notes": [
+    "Subassembly at the candidate path\u2019s start",
+    "The saved plan tests insertion past installed components and limits manual support to two groups."
+  ],
+  "limitation": "Saved check measurements; CAD view illustrates the tested features.",
+  "source_reports": [
+    {
+      "path": "examples/usecases/padlock_key/cad/buildcheck.json",
+      "sha256": "1e4782461d0c7a8404b41a694df84953c75d9b4e6d1d7131ddd481829084caab"
+    },
+    {
+      "path": "outputs/verification_visuals/padlock_key.pkl",
+      "sha256": "edabeeaebf72bc34cca458c8e29d7fbc9404f61d89bce11d00ba2e087ae4965d"
+    }
+  ],
+  "saved_stage": {
+    "ok": true,
+    "failures": [],
+    "steps": 3,
+    "max_hands": 0,
+    "seconds": 152.7,
+    "plan": [
+      {
+        "step": 1,
+        "ok": true,
+        "hands": 0,
+        "items": [
+          {
+            "parts": [
+              "adapter_left"
+            ],
+            "ok": true,
+            "pose": "reference",
+            "path": [
+              {
+                "direction": [
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "travel_mm": 0.9
+              }
+            ],
+            "min_clearance_mm": null,
+            "springs_compressed": [],
+            "blocked_by": null
+          },
+          {
+            "parts": [
+              "screw_left_a"
+            ],
+            "ok": true,
+            "pose": "reference",
+            "path": [
+              {
+                "direction": [
+                  0.0,
+                  -0.0,
+                  1.0
+                ],
+                "travel_mm": 28.9
+              }
+            ],
+            "min_clearance_mm": null,
+            "springs_compressed": [],
+            "blocked_by": null
+          },
+          {
+            "parts": [
+              "screw_left_b"
+            ],
+            "ok": true,
+            "pose": "reference",
+            "path": [
+              {
+                "direction": [
+                  0.0,
+                  -0.0,
+                  1.0
+                ],
+                "travel_mm": 28.9
+              }
+            ],
+            "min_clearance_mm": null,
+            "springs_compressed": [],
+            "blocked_by": null
+          },
+          {
+            "parts": [
+              "adapter_right"
+            ],
+            "ok": true,
+            "pose": "reference",
+            "path": [
+              {
+                "direction": [
+                  -0.0,
+                  -0.0,
+                  1.0
+                ],
+                "travel_mm": 28.9
+              }
+            ],
+            "min_clearance_mm": null,
+            "springs_compressed": [],
+            "blocked_by": null
+          },
+          {
+            "parts": [
+              "screw_right_a"
+            ],
+            "ok": true,
+            "pose": "reference",
+            "path": [
+              {
+                "direction": [
+                  -0.0,
+                  0.0,
+                  1.0
+                ],
+                "travel_mm": 76.6
+              }
+            ],
+            "min_clearance_mm": null,
+            "springs_compressed": [],
+            "blocked_by": null
+          },
+          {
+            "parts": [
+              "screw_right_b"
+            ],
+            "ok": true,
+            "pose": "reference",
+            "path": [
+              {
+                "direction": [
+                  0.0,
+                  -0.0,
+                  1.0
+                ],
+                "travel_mm": 76.6
+              }
+            ],
+            "min_clearance_mm": null,
+            "springs_compressed": [],
+            "blocked_by": null
+          }
+        ]
+      },
+      {
+        "step": 2,
+        "ok": true,
+        "hands": 0,
+        "items": [
+          {
+            "parts": [
+              "drum",
+              "collet_spring_a",
+              "collet_spring_b",
+              "carrier",
+              "holder",
+              "key_blank",
+              "clamp_nut",
+              "clamp_screw",
+              "axle",
+              "key_clip",
+              "collar",
+              "carrier_spring",
+              "bearing_cam_p",
+              "shim_p",
+              "bearing_guide_p",
+              "bearing_cam_n",
+              "shim_n",
+              "bearing_guide_n",
+              "float",
+              "collar_pin_p",
+              "collar_pin_n",
+              "pin_p",
+              "pin_n",
+              "rod",
+              "rod_clip",
+              "insert_a",
+              "insert_b",
+              "float_spring",
+              "hood_spring_p",
+              "hood_spring_n",
+              "hood_tcollar_p",
+              "hood_tcollar_n",
+              "hood",
+              "hood_shaft_p",
+              "hood_shaft_n",
+              "hood_collar_p",
+              "hood_collar_n"
+            ],
+            "ok": true,
+            "pose": "reference",
+            "path": [
+              {
+                "direction": [
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                "travel_mm": 103.3
+              }
+            ],
+            "min_clearance_mm": null,
+            "springs_compressed": [],
+            "blocked_by": null
+          }
+        ]
+      },
+      {
+        "step": 3,
+        "ok": true,
+        "hands": 0,
+        "items": [
+          {
+            "parts": [
+              "shoulder_a"
+            ],
+            "ok": true,
+            "pose": "reference",
+            "path": [
+              {
+                "direction": [
+                  -0.0,
+                  -0.0,
+                  -1.0
+                ],
+                "travel_mm": 133.8
+              }
+            ],
+            "min_clearance_mm": null,
+            "springs_compressed": [],
+            "blocked_by": null
+          },
+          {
+            "parts": [
+              "shoulder_b"
+            ],
+            "ok": true,
+            "pose": "reference",
+            "path": [
+              {
+                "direction": [
+                  -0.0,
+                  -0.0,
+                  -1.0
+                ],
+                "travel_mm": 133.8
+              }
+            ],
+            "min_clearance_mm": null,
+            "springs_compressed": [],
+            "blocked_by": null
+          }
+        ]
+      }
+    ]
+  }
+}

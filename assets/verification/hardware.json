@@ -1,0 +1,293 @@
+{
+  "check": "hardware",
+  "example": "Ethernet unplugging",
+  "description": "Compare purchased hardware geometry with its declared specification.",
+  "metrics": [
+    [
+      "Cross pin",
+      "ISO 8734 2 x 8 dowel pin"
+    ],
+    [
+      "Measured diameter",
+      "2.0 mm"
+    ],
+    [
+      "Measured length",
+      "8.0 mm"
+    ]
+  ],
+  "notes": [
+    "Exploded pin, blade and retention hardware",
+    "The hardware check compares the solid with its declared standard and dimensions."
+  ],
+  "limitation": "Saved check measurements; CAD view illustrates the tested features.",
+  "source_reports": [
+    {
+      "path": "examples/usecases/rj45_unplug/cad/buildcheck.json",
+      "sha256": "d6ae3c8a0c263f419cf866ae481913ea87de0ba42a9988a25ee79934f0e74182"
+    },
+    {
+      "path": "outputs/verification_visuals/rj45_unplug.pkl",
+      "sha256": "0a99153ec7c440d313bff98392d401f1c7fc7dfe278cfcff272bb06f6c0ea351"
+    }
+  ],
+  "saved_stage": {
+    "ok": true,
+    "failures": [],
+    "hardware": {
+      "float_rod_a_left": {
+        "kind": "shaft",
+        "spec": "4 mm ground steel rod h6, cut to 51 mm",
+        "length_mm": 51.0,
+        "d_mm": 4.0
+      },
+      "float_collar_a_left": {
+        "kind": "bought",
+        "spec": "set collar 4 mm bore, 8 mm OD x 5 mm (DIN 705 A 4 / Misumi SCS4-type), M3 grub screw",
+        "length_mm": 5.0,
+        "d_mm": 8.0
+      },
+      "float_rod_b_left": {
+        "kind": "shaft",
+        "spec": "4 mm ground steel rod h6, cut to 51 mm",
+        "length_mm": 51.0,
+        "d_mm": 4.0
+      },
+      "float_collar_b_left": {
+        "kind": "bought",
+        "spec": "set collar 4 mm bore, 8 mm OD x 5 mm (DIN 705 A 4 / Misumi SCS4-type), M3 grub screw",
+        "length_mm": 5.0,
+        "d_mm": 8.0
+      },
+      "grip_rod_a_left": {
+        "kind": "pin",
+        "spec": "ISO 8734 4 x 32 dowel pin",
+        "length_mm": 32.0,
+        "d_mm": 4.0
+      },
+      "grip_collar_a_left": {
+        "kind": "bought",
+        "spec": "set collar 4 mm bore, 8 mm OD x 5 mm (DIN 705 A 4 / Misumi SCS4-type), M3 grub screw",
+        "length_mm": 5.0,
+        "d_mm": 8.0
+      },
+      "grip_rod_b_left": {
+        "kind": "pin",
+        "spec": "ISO 8734 4 x 32 dowel pin",
+        "length_mm": 32.0,
+        "d_mm": 4.0
+      },
+      "grip_collar_b_left": {
+        "kind": "bought",
+        "spec": "set collar 4 mm bore, 8 mm OD x 5 mm (DIN 705 A 4 / Misumi SCS4-type), M3 grub screw",
+        "length_mm": 5.0,
+        "d_mm": 8.0
+      },
+      "bushing_a_left": {
+        "kind": "bought",
+        "spec": "LM4UU linear ball bushing 4 x 8 x 12",
+        "length_mm": 12.0,
+        "d_mm": 8.0
+      },
+      "bushing_b_left": {
+        "kind": "bought",
+        "spec": "LM4UU linear ball bushing 4 x 8 x 12",
+        "length_mm": 12.0,
+        "d_mm": 8.0
+      },
+      "blade_left": {
+        "kind": "bought",
+        "spec": "laser-cut 0.8 mm 301 stainless, 1/2 hard (yield >= 760 MPa), 5.75 x 21.8 mm, a 3.85 mm wide tang with a 2.2 mm hole; 0.2 mm PU tape (e.g. 3M 8671) on the gripping face",
+        "length_mm": 21.8,
+        "d_mm": 3.17
+      },
+      "blade_screw_left": {
+        "kind": "screw",
+        "spec": "ISO 4762 M2x6",
+        "length_mm": 8.0,
+        "d_mm": 3.8
+      },
+      "blade_nut_left": {
+        "kind": "nut",
+        "spec": "ISO 4032 M2 hex nut (4 AF x 1.6)",
+        "length_mm": 1.6,
+        "d_mm": 4.62
+      },
+      "cross_pin_left": {
+        "kind": "pin",
+        "spec": "ISO 8734 2 x 8 dowel pin",
+        "length_mm": 8.0,
+        "d_mm": 2.0
+      },
+      "slot_pin_left": {
+        "kind": "shaft",
+        "spec": "3 mm ground steel shaft h6 with a DIN 6799 groove, cut to 11.1 mm",
+        "length_mm": 11.1,
+        "d_mm": 3.0
+      },
+      "slot_clip_left": {
+        "kind": "washer",
+        "spec": "DIN 6799 e-clip 2.3 (shaft 3 mm)",
+        "length_mm": 0.6,
+        "d_mm": 6.86
+      },
+      "screw_left_a": {
+        "kind": "screw",
+        "spec": "stock M4 SHCS finger screw (reused)",
+        "length_mm": 9.0,
+        "d_mm": 7.0
+      },
+      "screw_left_b": {
+        "kind": "screw",
+        "spec": "stock M4 SHCS finger screw (reused)",
+        "length_mm": 9.0,
+        "d_mm": 7.0
+      },
+      "grip_spring_in_left": {
+        "kind": "spring",
+        "spec": "{\"type\": \"helical compression, closed and ground ends, music wire (ASTM A228)\", \"wire_mm\": 0.4, \"outer_diameter_mm\": 3.7, \"inner_diameter_mm\": 2.9, \"active_coils\": 14.0, \"free_length_mm\": 12.5, \"rate_n_per_mm\": 0.504, \"solid_length_mm\": 6.4}",
+        "length_mm": 8.0,
+        "d_mm": 3.7
+      },
+      "grip_spring_out_left": {
+        "kind": "spring",
+        "spec": "{\"type\": \"helical compression, closed and ground ends, music wire (ASTM A228)\", \"wire_mm\": 0.35, \"outer_diameter_mm\": 3.65, \"inner_diameter_mm\": 2.95, \"active_coils\": 8.5, \"free_length_mm\": 12.59, \"rate_n_per_mm\": 0.487, \"solid_length_mm\": 3.67}",
+        "length_mm": 8.0,
+        "d_mm": 3.65
+      },
+      "foot_spring_left": {
+        "kind": "spring",
+        "spec": "{\"type\": \"helical compression, closed and ground ends, music wire (ASTM A228)\", \"wire_mm\": 0.45, \"outer_diameter_mm\": 4.95, \"inner_diameter_mm\": 4.05, \"active_coils\": 9.0, \"free_length_mm\": 20.54, \"rate_n_per_mm\": 0.496, \"solid_length_mm\": 4.95}",
+        "length_mm": 10.45,
+        "d_mm": 4.95
+      },
+      "float_rod_a_right": {
+        "kind": "shaft",
+        "spec": "4 mm ground steel rod h6, cut to 51 mm",
+        "length_mm": 51.0,
+        "d_mm": 4.0
+      },
+      "float_collar_a_right": {
+        "kind": "bought",
+        "spec": "set collar 4 mm bore, 8 mm OD x 5 mm (DIN 705 A 4 / Misumi SCS4-type), M3 grub screw",
+        "length_mm": 5.0,
+        "d_mm": 8.0
+      },
+      "float_rod_b_right": {
+        "kind": "shaft",
+        "spec": "4 mm ground steel rod h6, cut to 51 mm",
+        "length_mm": 51.0,
+        "d_mm": 4.0
+      },
+      "float_collar_b_right": {
+        "kind": "bought",
+        "spec": "set collar 4 mm bore, 8 mm OD x 5 mm (DIN 705 A 4 / Misumi SCS4-type), M3 grub screw",
+        "length_mm": 5.0,
+        "d_mm": 8.0
+      },
+      "grip_rod_a_right": {
+        "kind": "pin",
+        "spec": "ISO 8734 4 x 32 dowel pin",
+        "length_mm": 32.0,
+        "d_mm": 4.0
+      },
+      "grip_collar_a_right": {
+        "kind": "bought",
+        "spec": "set collar 4 mm bore, 8 mm OD x 5 mm (DIN 705 A 4 / Misumi SCS4-type), M3 grub screw",
+        "length_mm": 5.0,
+        "d_mm": 8.0
+      },
+      "grip_rod_b_right": {
+        "kind": "pin",
+        "spec": "ISO 8734 4 x 32 dowel pin",
+        "length_mm": 32.0,
+        "d_mm": 4.0
+      },
+      "grip_collar_b_right": {
+        "kind": "bought",
+        "spec": "set collar 4 mm bore, 8 mm OD x 5 mm (DIN 705 A 4 / Misumi SCS4-type), M3 grub screw",
+        "length_mm": 5.0,
+        "d_mm": 8.0
+      },
+      "bushing_a_right": {
+        "kind": "bought",
+        "spec": "LM4UU linear ball bushing 4 x 8 x 12",
+        "length_mm": 12.0,
+        "d_mm": 8.0
+      },
+      "bushing_b_right": {
+        "kind": "bought",
+        "spec": "LM4UU linear ball bushing 4 x 8 x 12",
+        "length_mm": 12.0,
+        "d_mm": 8.0
+      },
+      "blade_right": {
+        "kind": "bought",
+        "spec": "laser-cut 0.8 mm 301 stainless, 1/2 hard (yield >= 760 MPa), 5.75 x 21.8 mm, a 3.85 mm wide tang with a 2.2 mm hole; 0.2 mm PU tape (e.g. 3M 8671) on the gripping face",
+        "length_mm": 21.8,
+        "d_mm": 3.17
+      },
+      "blade_screw_right": {
+        "kind": "screw",
+        "spec": "ISO 4762 M2x6",
+        "length_mm": 8.0,
+        "d_mm": 3.8
+      },
+      "blade_nut_right": {
+        "kind": "nut",
+        "spec": "ISO 4032 M2 hex nut (4 AF x 1.6)",
+        "length_mm": 1.6,
+        "d_mm": 4.62
+      },
+      "cross_pin_right": {
+        "kind": "pin",
+        "spec": "ISO 8734 2 x 8 dowel pin",
+        "length_mm": 8.0,
+        "d_mm": 2.0
+      },
+      "slot_pin_right": {
+        "kind": "shaft",
+        "spec": "3 mm ground steel shaft h6 with a DIN 6799 groove, cut to 11.1 mm",
+        "length_mm": 11.1,
+        "d_mm": 3.0
+      },
+      "slot_clip_right": {
+        "kind": "washer",
+        "spec": "DIN 6799 e-clip 2.3 (shaft 3 mm)",
+        "length_mm": 0.6,
+        "d_mm": 6.86
+      },
+      "screw_right_a": {
+        "kind": "screw",
+        "spec": "stock M4 SHCS finger screw (reused)",
+        "length_mm": 9.0,
+        "d_mm": 7.0
+      },
+      "screw_right_b": {
+        "kind": "screw",
+        "spec": "stock M4 SHCS finger screw (reused)",
+        "length_mm": 9.0,
+        "d_mm": 7.0
+      },
+      "grip_spring_in_right": {
+        "kind": "spring",
+        "spec": "{\"type\": \"helical compression, closed and ground ends, music wire (ASTM A228)\", \"wire_mm\": 0.4, \"outer_diameter_mm\": 3.7, \"inner_diameter_mm\": 2.9, \"active_coils\": 14.0, \"free_length_mm\": 12.5, \"rate_n_per_mm\": 0.504, \"solid_length_mm\": 6.4}",
+        "length_mm": 8.0,
+        "d_mm": 3.7
+      },
+      "grip_spring_out_right": {
+        "kind": "spring",
+        "spec": "{\"type\": \"helical compression, closed and ground ends, music wire (ASTM A228)\", \"wire_mm\": 0.35, \"outer_diameter_mm\": 3.65, \"inner_diameter_mm\": 2.95, \"active_coils\": 8.5, \"free_length_mm\": 12.59, \"rate_n_per_mm\": 0.487, \"solid_length_mm\": 3.67}",
+        "length_mm": 8.0,
+        "d_mm": 3.65
+      },
+      "foot_spring_right": {
+        "kind": "spring",
+        "spec": "{\"type\": \"helical compression, closed and ground ends, music wire (ASTM A228)\", \"wire_mm\": 0.45, \"outer_diameter_mm\": 4.95, \"inner_diameter_mm\": 4.05, \"active_coils\": 9.0, \"free_length_mm\": 20.54, \"rate_n_per_mm\": 0.496, \"solid_length_mm\": 4.95}",
+        "length_mm": 10.45,
+        "d_mm": 4.95
+      }
+    },
+    "springs": 8
+  }
+}

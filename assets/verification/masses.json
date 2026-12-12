@@ -1,0 +1,119 @@
+{
+  "check": "masses",
+  "example": "Narrow-tip nutcracker",
+  "description": "Compare each simulated body mass with the material-weighted mass of its CAD parts.",
+  "metrics": [],
+  "notes": [
+    "Blue: ram and steel punch",
+    "CAD mass uses the part material and infill. Bars compare it with the simulated rigid-body mass."
+  ],
+  "limitation": "Masses regenerated from the revised narrow-tip CAD.",
+  "source_reports": [
+    {
+      "path": "outputs/website_model_revisions/nut_tip/geometry_check.json",
+      "sha256": "ecef8455cd0c43aa31624ba8201b8ce7472830bc07d88895e672cda2b2a94bdc"
+    },
+    {
+      "path": "outputs/website_model_revisions/nut_tip/force_amplifier.pkl",
+      "sha256": "9fe06255a2a6acd0ca86140fd5d676ba90141cf57c72451451b9942ec99b1471"
+    }
+  ],
+  "plotted_data": {
+    "columns": [
+      "body",
+      "cad_mass_g",
+      "simulated_mass_g"
+    ],
+    "rows": [
+      [
+        "frame",
+        302.98,
+        303.06
+      ],
+      [
+        "ram",
+        65.26,
+        65.27
+      ],
+      [
+        "adapter_left",
+        50.66,
+        50.67
+      ],
+      [
+        "upper_left",
+        11.56,
+        11.56
+      ],
+      [
+        "lower_left",
+        3.49,
+        3.49
+      ]
+    ]
+  },
+  "saved_stage": {
+    "ok": true,
+    "failures": [],
+    "bodies": {
+      "adapter_left": {
+        "sim_g": 50.67,
+        "cad_g": 50.66,
+        "ratio": 1.0
+      },
+      "shoe_left": {
+        "sim_g": 4.36,
+        "cad_g": 4.36,
+        "ratio": 1.0
+      },
+      "adapter_right": {
+        "sim_g": 47.75,
+        "cad_g": 47.75,
+        "ratio": 1.0
+      },
+      "shoe_right": {
+        "sim_g": 4.36,
+        "cad_g": 4.36,
+        "ratio": 1.0
+      },
+      "frame": {
+        "sim_g": 303.06,
+        "cad_g": 302.98,
+        "ratio": 1.0
+      },
+      "upper_left": {
+        "sim_g": 11.56,
+        "cad_g": 11.56,
+        "ratio": 1.0
+      },
+      "lower_left": {
+        "sim_g": 3.49,
+        "cad_g": 3.49,
+        "ratio": 1.0
+      },
+      "upper_right": {
+        "sim_g": 11.96,
+        "cad_g": 11.95,
+        "ratio": 1.0
+      },
+      "lower_right": {
+        "sim_g": 3.49,
+        "cad_g": 3.49,
+        "ratio": 1.0
+      },
+      "ram": {
+        "sim_g": 65.27,
+        "cad_g": 65.26,
+        "ratio": 1.0
+      }
+    },
+    "infill": {
+      "adapter_left": 1.0,
+      "adapter_right": 1.0,
+      "shoe_left": 1.0,
+      "shoe_right": 1.0,
+      "ram": 1.0,
+      "frame": 1.0
+    }
+  }
+}

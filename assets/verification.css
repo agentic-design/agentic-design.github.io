@@ -1,0 +1,25 @@
+#verification { border-top: 1px solid var(--line); }
+.verification-checks { display: grid; grid-template-columns: repeat(7, 1fr); gap: 7px; margin-bottom: 22px; }
+.verification-checks button { text-align: left; border: 1px solid var(--line); background: white; border-radius: 3px; padding: 11px 10px; font-size: 11px; line-height: 1.5; min-height: 60px; }
+.verification-checks button span { display: block; color: var(--muted); font-size: 10px; margin-bottom: 3px; }
+.verification-checks button[aria-pressed=true] { background: #edf3f7; border-color: var(--blue); color: #174b6c; }
+.verification-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 15px; }
+.verification-toolbar select { max-width: 100%; padding: 9px; border: 1px solid #aab8c2; border-radius: 3px; background: white; font-size: 14px; }
+.verification-nav { display: flex; gap: 8px; }
+.verification-nav button { min-width: 44px; min-height: 44px; border: 1px solid var(--line); background: white; border-radius: 3px; }
+.verification-figure { border: 1px solid var(--line); background: white; }
+.verification-figure img { width: 100%; aspect-ratio: 14 / 8; object-fit: contain; }
+.verification-figure figcaption { border-top: 1px solid var(--line); padding: 20px 24px; font-size: 14px; }
+.verification-figure figcaption p { margin-top: 7px; }
+#verification-note { color: var(--muted); font-size: 12px; }
+.verification-downloads { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 15px; font-size: 12px; }
+.verification-downloads a { min-height: 28px; display: inline-flex; align-items: center; }
+.verification-all { margin-top: 20px; font-size: 13px; text-align: center; }
+@media (max-width: 850px) { .verification-checks { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 520px) {
+  .verification-checks { display: none; }
+  .verification-toolbar { gap: 8px; }
+  .verification-toolbar select { font-size: 12px; width: 100%; min-width: 0; }
+  .verification-nav { gap: 4px; flex-shrink: 0; }
+  .verification-figure figcaption { padding: 15px; }
+}

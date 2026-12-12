@@ -1,0 +1,114 @@
+[
+  {
+    "id": "parts",
+    "title": "Solid geometry",
+    "example": "Medicine-cap opener",
+    "description": "A printable part must be one closed solid, fit the build volume, and meet feature-size checks.",
+    "note": "Saved check measurements; CAD view illustrates the tested features.",
+    "alt": "Solid geometry: Medicine-cap opener. A printable part must be one closed solid, fit the build volume, and meet feature-size checks."
+  },
+  {
+    "id": "coverage",
+    "title": "Simulation \u2192 CAD",
+    "example": "Card pickup",
+    "description": "Every simulated joint needs a physical realization; every moving body needs corresponding parts.",
+    "note": "Saved check measurements; CAD view illustrates the tested features.",
+    "alt": "Simulation \u2192 CAD: Card pickup. Every simulated joint needs a physical realization; every moving body needs corresponding parts."
+  },
+  {
+    "id": "joints",
+    "title": "Pins, bores & guides",
+    "example": "Padlock unlocking",
+    "description": "Probe the actual shaft and bearing surfaces that realize a simulated joint.",
+    "note": "Saved check measurements; CAD view illustrates the tested features.",
+    "alt": "Pins, bores & guides: Padlock unlocking. Probe the actual shaft and bearing surfaces that realize a simulated joint."
+  },
+  {
+    "id": "connectivity",
+    "title": "Mechanical connectivity",
+    "example": "Narrow-tip nutcracker",
+    "description": "Trace joints and rigid bonds from each component back to the gripper carriages.",
+    "note": "New narrow-tip revision: geometry checks rerun; full structural validation pending.",
+    "alt": "Mechanical connectivity: Narrow-tip nutcracker. Trace joints and rigid bonds from each component back to the gripper carriages."
+  },
+  {
+    "id": "hardware",
+    "title": "Hardware dimensions",
+    "example": "Ethernet unplugging",
+    "description": "Compare purchased hardware geometry with its declared specification.",
+    "note": "Saved check measurements; CAD view illustrates the tested features.",
+    "alt": "Hardware dimensions: Ethernet unplugging. Compare purchased hardware geometry with its declared specification."
+  },
+  {
+    "id": "interference",
+    "title": "Collision checks",
+    "example": "Narrow-tip nutcracker",
+    "description": "Check part intersections through a free sweep and recorded task configurations.",
+    "note": "New narrow-tip revision: no clashes in the checked free and task snapshots.",
+    "alt": "Collision checks: Narrow-tip nutcracker. Check part intersections through a free sweep and recorded task configurations."
+  },
+  {
+    "id": "assembly",
+    "title": "Fastener access",
+    "example": "Padlock unlocking",
+    "description": "Check insertion directions and tool access after the preceding parts are installed.",
+    "note": "Saved check measurements; CAD view illustrates the tested features.",
+    "alt": "Fastener access: Padlock unlocking. Check insertion directions and tool access after the preceding parts are installed."
+  },
+  {
+    "id": "masses",
+    "title": "CAD\u2013simulation masses",
+    "example": "Narrow-tip nutcracker",
+    "description": "Compare each simulated body mass with the material-weighted mass of its CAD parts.",
+    "note": "Masses regenerated from the revised narrow-tip CAD.",
+    "alt": "CAD\u2013simulation masses: Narrow-tip nutcracker. Compare each simulated body mass with the material-weighted mass of its CAD parts."
+  },
+  {
+    "id": "assemble",
+    "title": "Assembly sequence",
+    "example": "Padlock unlocking",
+    "description": "Check candidate insertion paths, assembly order, and support of partially assembled groups.",
+    "note": "Saved check measurements; CAD view illustrates the tested features.",
+    "alt": "Assembly sequence: Padlock unlocking. Check candidate insertion paths, assembly order, and support of partially assembled groups."
+  },
+  {
+    "id": "rules",
+    "title": "Spring realization",
+    "example": "Ethernet unplugging",
+    "description": "Check spring seats and stiffness against the simulated spring; audit physical couplings and retention.",
+    "note": "Saved check measurements; CAD view illustrates the tested features.",
+    "alt": "Spring realization: Ethernet unplugging. Check spring seats and stiffness against the simulated spring; audit physical couplings and retention."
+  },
+  {
+    "id": "joint_audit",
+    "title": "Motion constraints",
+    "example": "Ethernet unplugging",
+    "description": "Perturb the posed CAD to check unintended motion, stops, and guide engagement.",
+    "note": "Saved check measurements; CAD view illustrates the tested features.",
+    "alt": "Motion constraints: Ethernet unplugging. Perturb the posed CAD to check unintended motion, stops, and guide engagement."
+  },
+  {
+    "id": "strength",
+    "title": "Task & jam strength",
+    "example": "Card pickup",
+    "description": "Use recorded task and jam loads to evaluate stress, print-direction strength, and deflection.",
+    "note": "Archived FEM example. Current CAD has changed; the saved strength gate is stale. This is not a current-design pass.",
+    "alt": "Task & jam strength: Card pickup. Use recorded task and jam loads to evaluate stress, print-direction strength, and deflection."
+  },
+  {
+    "id": "kinematics",
+    "title": "Input\u2013output motion",
+    "example": "Narrow-tip nutcracker",
+    "description": "Compare the recorded ram motion with the toggle\u2019s analytical displacement relationship.",
+    "note": "Fresh narrow-tip recording; this checks motion consistency, not structural strength.",
+    "alt": "Input\u2013output motion: Narrow-tip nutcracker. Compare the recorded ram motion with the toggle\u2019s analytical displacement relationship."
+  },
+  {
+    "id": "execution",
+    "title": "Task execution",
+    "example": "Water retrieval",
+    "description": "Inspect recorded task configurations and the resulting object motion in the environment.",
+    "note": "Simulation example from the paper recording. Water geometry is illustrative; no fluid dynamics are claimed.",
+    "alt": "Task execution: Water retrieval. Inspect recorded task configurations and the resulting object motion in the environment."
+  }
+]

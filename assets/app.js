@@ -1,3 +1,4 @@
+import { setupVerification } from './verification.js';
 import { tasks, mechanisms } from './data.js';
 import { setupMethodFigure } from './method.js';
 
@@ -230,3 +231,5 @@ $('#copy-citation').addEventListener('click', async () => {
     $('#copy-status').textContent = 'Citation selected. Use your browser’s Copy command.';
   }
 });
+
+setupVerification();
