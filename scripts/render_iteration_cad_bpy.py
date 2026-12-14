@@ -25,9 +25,13 @@ for key,(color,rough,metal) in palette.items():
  if key in ['glass','water']:
   out=nt.nodes.get('Material Output');mix=nt.nodes.new('ShaderNodeMixShader');trans=nt.nodes.new('ShaderNodeBsdfTransparent');mix.inputs[0].default_value=.035 if key=='glass' else .08;nt.links.new(trans.outputs[0],mix.inputs[1]);nt.links.new(bs.outputs[0],mix.inputs[2]);nt.links.new(mix.outputs[0],out.inputs['Surface'])
  mats[key]=mat
+if job.get('clean_background'):
+ nt=mats['floor'].node_tree;em=nt.nodes.new('ShaderNodeEmission');em.inputs['Color'].default_value=(*rgb('#f5f7f8'),1);em.inputs['Strength'].default_value=1;nt.links.new(em.outputs[0],nt.nodes.get('Material Output').inputs['Surface'])
 objects=[]
 for i,desc in enumerate(job['objects']):
  mesh=bpy.data.meshes.new(desc['name']);mesh.from_pydata(data[f'v{i}'].tolist(),[],data[f'f{i}'].tolist());mesh.update();mesh.shade_smooth();mesh.set_sharp_from_angle(angle=math.radians(32));mesh.materials.append(mats[desc['mat']]);obj=bpy.data.objects.new(desc['name'],mesh);sc.collection.objects.link(obj);objects.append(obj)
+ if job.get('hide_robot_arm') and (desc['name'].startswith('right_link') or desc['name'].startswith('right_base')):obj.hide_render=True
+ if job.get('hide_task_background') and desc['name'].startswith(('table','ground')):obj.hide_render=True
 # Coils retain wire diameter; only pitch changes between the recorded seats.
 springobjects=[]
 for s in job['springs']:
@@ -62,11 +66,11 @@ def setframe(k):
   sp.points.foreach_set('co',np.c_[v,np.ones(n)].astype(np.float32).ravel())
 frames=folder/'frames';frames.mkdir(exist_ok=True)
 print('DEVICE',sc.cycles.device,prefs.compute_device_type,[(d.type,d.use) for d in prefs.devices],flush=True)
-indices=[int(len(data['time'])*.5)] if mode=='preview' else list(range(0,len(data['time']),2))
+indices=[int(len(data['time'])*.5)] if mode=='preview' else list(range(job.get('start_frame',0),len(data['time']),job.get('frame_step',2)))
 if mode.startswith('at:'):indices=[min(len(data['time'])-1,int(mode.split(':')[1]))]
 start=time.monotonic()
 for j,k in enumerate(indices):
  target=folder/f'preview-{k}.png' if mode!='frames' else frames/f'{k:04d}.png'
  if mode=='frames' and target.exists():continue
- setframe(k);sc.render.filepath=str(target);bpy.ops.render.render(write_still=True)
+ setframe(k);pending=folder/'in-progress.png';sc.render.filepath=str(pending);bpy.ops.render.render(write_still=True);pending.replace(target)
  print(f'FRAME {case} {k} elapsed={time.monotonic()-start:.1f}s',flush=True)

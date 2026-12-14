@@ -18,7 +18,9 @@ objects=[];arrays={};springs=[];raw=None
 # MuJoCo forward kinematics only: never resimulate or change a recorded pose.
 ids=np.arange(len(z['time']));poses=np.zeros((len(ids),m.nbody,4,4),np.float32);gposes=np.zeros((len(ids),m.ngeom,4,4),np.float32)
 for k in ids:
- d.qpos[:]=z['qpos'][k];mujoco.mj_forward(m,d)
+ d.qpos[:]=z['qpos'][k]
+ if 'mocap_pos' in z:d.mocap_pos[:]=z['mocap_pos'][k]
+ mujoco.mj_forward(m,d)
  poses[k,:,:3,:3]=d.xmat.reshape(-1,3,3);poses[k,:,:3,3]=d.xpos;poses[k,:,3,3]=1
  gposes[k,:,:3,:3]=d.geom_xmat.reshape(-1,3,3);gposes[k,:,:3,3]=d.geom_xpos;gposes[k,:,3,3]=1
 arrays['body_poses']=poses;arrays['geom_poses']=gposes;arrays['time']=z['time']
@@ -35,7 +37,7 @@ if condition!='stock':
   body=canonical(part['body']);v=local(part['v'],body)
   mat='polymer'
   if part['kind']!='printed':mat='steel'
-  if any(s in name for s in ('jaw_finger','jaw_lever','nail','shim_nail')):mat='output' if part['kind']=='printed' else 'steel'
+  if any(s in name for s in ('jaw_finger','jaw_lever','nail','shim_nail')) or (condition=='nolatch' and name in ['link_P3','link_N3']):mat='output' if part['kind']=='printed' else 'steel'
   if name.startswith('adapter'):mat='mount'
   add(name,v,part['f'],mat,bodyid(body))
   # Preserve the simulated pad deflection of the printed compliant fingers.
@@ -53,8 +55,10 @@ xml=ET.parse(p/'robot.xml').getroot();meshfiles={x.get('name'):x.get('file') for
 upstream=ROOT/'third-party/robosimstudio/assets/embodiments/yam_i2rt/yam_i2rt_arms.xml';ux=ET.parse(upstream).getroot();umesh={x.get('name'):upstream.parent/'assets'/x.get('file') for x in ux.find('asset').findall('mesh')}
 robotnames=['right_base']+[f'right_link{i}' for i in range(1,7)]+['right_gripper','right_tip_left','right_tip_right']
 for name in robotnames:
+ if condition=='nolatch' and name not in ['right_gripper','right_tip_left','right_tip_right']:continue
  b=xml.find(f".//body[@name='{name}']")
  if condition=='stock' and name in ['right_tip_left','right_tip_right']:b=ux.find(f".//body[@name='{name}']")
+ if b is None:continue  # standalone mechanism studies have no arm links
  for j,g in enumerate(b.findall('geom')):
   if g.get('type')!='mesh':continue
   file=umesh[g.get('mesh')] if condition=='stock' and name in ['right_tip_left','right_tip_right'] else meshfiles[g.get('mesh')]
@@ -63,7 +67,7 @@ for name in robotnames:
   add(name+f'_visual{j}',v,mesh.faces,'housing' if name in ['right_gripper','right_tip_left','right_tip_right'] else 'arm',bodyid(name))
 for i in range(m.ngeom):
  n=m.geom(i).name
- if not n or '/' in n or 'yam_' in n:continue
+ if not n or '/' in n or 'yam_' in n or n.startswith('right_'):continue
  if m.geom_type[i]==mujoco.mjtGeom.mjGEOM_BOX:
   mesh=trimesh.creation.box(extents=2*m.geom_size[i])
  elif m.geom_type[i]==mujoco.mjtGeom.mjGEOM_PLANE:mesh=trimesh.creation.box(extents=[10,10,.02]);mesh.vertices[:,2]-=.01
@@ -84,6 +88,7 @@ if task=='tank':
  mesh=trimesh.creation.box(extents=[.14,.23,.0008]);mesh.vertices+=np.array([.2,-.575,.52]);add('water_level',mesh.vertices,mesh.faces,'water')
 # No silent identity transforms: every part has a recorded body or explicit fixture pose.
 report=dict(case=case,cad_parts=len(raw['parts']) if raw else 0,rendered_cad_parts=(len(raw['parts'])-len(springs)) if raw else 0,animated_springs=len(springs),robot_visual_parts=sum(o['name'].startswith('right_') for o in objects),housing_present=any(o['name']=='right_gripper_visual0' for o in objects),unmapped_parts=[],record_sha256=hashlib.sha256((p/'record.npz').read_bytes()).hexdigest(),cad_sha256=hashlib.sha256((p/'full-cad.pkl').read_bytes()).hexdigest() if raw else None,notes='Full CAD bodies and original robot visual meshes bound to recorded poses. Springs follow both seats. Flexible finger surfaces follow simulated pad deflection; no new gripper mechanics are invented. The card stand pedestal is the display-only support used in the paper scene illustration.')
+if condition=='nolatch':report['notes']='New direct-scissor mechanism study: complete CAD including integral terminal gripping fingers and all pivot hardware. All rendered parts follow the simulated bodies. This is not a historical benchmark condition.'
 assert report['housing_present'];assert report['rendered_cad_parts']+len(springs)==report['cad_parts']
 # Verify both spring endpoints remain on their assigned moving seats, throughout the recording.
 for s in springs:

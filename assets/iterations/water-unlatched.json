@@ -1,0 +1,268 @@
+{
+  "label": "Illustrative simulation: direct scissor-driven jaws, no latch",
+  "benchmark": false,
+  "cad_parts": 26,
+  "components": [
+    "carriage_adapters",
+    "scissor_driven_jaws"
+  ],
+  "checks": [
+    "[ok] composition/scissor_driven_jaws: needs 'base:left' from an earlier component -- carriage_adapters",
+    "[ok] composition/scissor_driven_jaws: needs 'base:right' from an earlier component -- carriage_adapters",
+    "[ok] rules/carriage_adapters: stroke is the YAM's -- 47.5 mm vs 47.5 mm",
+    "[ok] rules/carriage_adapters: left: flange on the carriage face -- -0.003 mm",
+    "[ok] rules/carriage_adapters: left: flange = stock finger clamp (stock screws fit) -- 5.00 vs 5.00 mm",
+    "[ok] rules/carriage_adapters: left: screw heads clear the pin tab -- 0.61 mm",
+    "[ok] rules/carriage_adapters: left: base pin under the carriage foot -- 4.06 mm",
+    "[ok] rules/carriage_adapters: right: flange on the carriage face -- -0.003 mm",
+    "[ok] rules/carriage_adapters: right: flange = stock finger clamp (stock screws fit) -- 5.00 vs 5.00 mm",
+    "[ok] rules/carriage_adapters: right: screw heads clear the pin tab -- 0.60 mm",
+    "[ok] rules/carriage_adapters: right: base pin under the carriage foot -- 4.06 mm",
+    "[ok] rules/carriage_adapters: adapters clear each other fully closed -- 5.9 mm",
+    "[ok] rules/scissor_driven_jaws: links of one layer clear each other shut -- 1.92 mm",
+    "[ok] rules/scissor_driven_jaws: links reach across at full open -- 19.0 mm spare",
+    "[ok] rules/scissor_driven_jaws: at least one cell -- 4",
+    "[ok] rules/scissor_driven_jaws: scissor pin heads clear the tip plates they pass under -- heads to 6.10 mm, plates from 6.30 mm"
+  ],
+  "cube_z_min": 0.029966621233087583,
+  "cube_z_max": 0.10443927836446446,
+  "cube_z_final": 0.029999466964066482,
+  "frames": 300,
+  "geometry": "Terminal scissor links and gripping fingers are integral printed parts. No latch, jaw actuator, or authored cube trajectory.",
+  "motion": "Close, hold, lift housing 80 mm, then reverse carriage motion to retract. Cube motion is determined by contact and gravity.",
+  "parameters": {
+    "half_link_m": 0.064,
+    "cells": 4,
+    "jaw_friction": 1.0
+  },
+  "limits": "New mechanism illustration, not a historical paper condition or a 40-placement result.",
+  "cad_inventory": [
+    {
+      "name": "adapter_left",
+      "body": "adapter_left",
+      "kind": "printed"
+    },
+    {
+      "name": "screw_left_a",
+      "body": "adapter_left",
+      "kind": "hardware"
+    },
+    {
+      "name": "screw_left_b",
+      "body": "adapter_left",
+      "kind": "hardware"
+    },
+    {
+      "name": "adapter_right",
+      "body": "adapter_right",
+      "kind": "printed"
+    },
+    {
+      "name": "screw_right_a",
+      "body": "adapter_right",
+      "kind": "hardware"
+    },
+    {
+      "name": "screw_right_b",
+      "body": "adapter_right",
+      "kind": "hardware"
+    },
+    {
+      "name": "link_P0",
+      "body": "link_P0",
+      "kind": "printed"
+    },
+    {
+      "name": "link_N1",
+      "body": "link_N1",
+      "kind": "printed"
+    },
+    {
+      "name": "link_P2",
+      "body": "link_P2",
+      "kind": "printed"
+    },
+    {
+      "name": "link_N3",
+      "body": "link_N3",
+      "kind": "printed"
+    },
+    {
+      "name": "link_N0",
+      "body": "link_N0",
+      "kind": "printed"
+    },
+    {
+      "name": "link_P1",
+      "body": "link_P1",
+      "kind": "printed"
+    },
+    {
+      "name": "link_N2",
+      "body": "link_N2",
+      "kind": "printed"
+    },
+    {
+      "name": "link_P3",
+      "body": "link_P3",
+      "kind": "printed"
+    },
+    {
+      "name": "pin_link_P0",
+      "body": "link_P0",
+      "kind": "hardware"
+    },
+    {
+      "name": "pin_link_N1",
+      "body": "link_N1",
+      "kind": "hardware"
+    },
+    {
+      "name": "pin_link_P2",
+      "body": "link_P2",
+      "kind": "hardware"
+    },
+    {
+      "name": "pin_link_N3",
+      "body": "link_N3",
+      "kind": "hardware"
+    },
+    {
+      "name": "pin_link_N0",
+      "body": "link_N0",
+      "kind": "hardware"
+    },
+    {
+      "name": "pin_link_P1",
+      "body": "link_P1",
+      "kind": "hardware"
+    },
+    {
+      "name": "pin_link_N2",
+      "body": "link_N2",
+      "kind": "hardware"
+    },
+    {
+      "name": "pin_link_P3",
+      "body": "link_P3",
+      "kind": "hardware"
+    },
+    {
+      "name": "pin_cross0",
+      "body": "link_P0",
+      "kind": "hardware"
+    },
+    {
+      "name": "pin_cross1",
+      "body": "link_N1",
+      "kind": "hardware"
+    },
+    {
+      "name": "pin_cross2",
+      "body": "link_P2",
+      "kind": "hardware"
+    },
+    {
+      "name": "pin_cross3",
+      "body": "link_N3",
+      "kind": "hardware"
+    }
+  ],
+  "pivot_checks": [
+    {
+      "joint": "link_P0",
+      "max_anchor_separation_mm": 6.103414055184067e-09
+    },
+    {
+      "joint": "link_N1",
+      "max_anchor_separation_mm": 0.0005354059357126462
+    },
+    {
+      "joint": "link_P2",
+      "max_anchor_separation_mm": 0.000294233400822875
+    },
+    {
+      "joint": "link_N3",
+      "max_anchor_separation_mm": 0.0002783324904461593
+    },
+    {
+      "joint": "link_N0",
+      "max_anchor_separation_mm": 2.4043960445288096e-08
+    },
+    {
+      "joint": "link_P1",
+      "max_anchor_separation_mm": 0.0005283904189705686
+    },
+    {
+      "joint": "link_N2",
+      "max_anchor_separation_mm": 0.00029559494499269606
+    },
+    {
+      "joint": "link_P3",
+      "max_anchor_separation_mm": 0.00028390595979019967
+    },
+    {
+      "joint": "cross0",
+      "max_anchor_separation_mm": 0.046174504744467604
+    },
+    {
+      "joint": "cross1",
+      "max_anchor_separation_mm": 0.06682645913967279
+    },
+    {
+      "joint": "cross2",
+      "max_anchor_separation_mm": 0.07035176341835994
+    },
+    {
+      "joint": "cross3",
+      "max_anchor_separation_mm": 0.07134392928451609
+    }
+  ],
+  "grasp_evidence": {
+    "time_s": 5.96,
+    "cube_rise_mm": 74.26947859412398,
+    "contact_pairs": [
+      [
+        "right_link_N3_gripping_finger",
+        "cube"
+      ],
+      [
+        "right_link_N3_gripping_finger",
+        "cube"
+      ],
+      [
+        "right_link_P3_gripping_finger",
+        "cube"
+      ],
+      [
+        "right_link_P3_gripping_finger",
+        "cube"
+      ]
+    ],
+    "release": "After carriage reversal, the cube returns to the tank floor under gravity."
+  },
+  "render": {
+    "speed": 1,
+    "fps": 25,
+    "engine": "Blender Cycles 96 samples",
+    "geometry": "All 26 mechanism CAD parts, original motor housing and carriages. Terminal fingers are integral with the last scissor links. Water is a visual guide, not fluid simulation."
+  },
+  "sources": [
+    {
+      "path": "outputs/iteration_renders/tank_nolatch/study.xml",
+      "sha256": "6c9007274555e1e4562cde3f403282f939891b95752c08f47c8ebc7d3ddbe95b"
+    },
+    {
+      "path": "outputs/iteration_renders/tank_nolatch/record.npz",
+      "sha256": "8545eef33b7dbe7587efe2b7b5d14b0f63d2713b5e0c446ef6fd0ff12a1ae133"
+    },
+    {
+      "path": "outputs/iteration_renders/tank_nolatch/full-cad.pkl",
+      "sha256": "a4b596f190094642205c6f015dc53c9f82134f9b5cc33fbce13d879cbe890e21"
+    },
+    {
+      "path": "website/scripts/record_unlatched_scissor.py",
+      "sha256": "a35134e361cfeb28cadcbf9c466f7df0c41296cd4a1028ace1cb3b0903a100ce"
+    }
+  ]
+}

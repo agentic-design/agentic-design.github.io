@@ -139,16 +139,41 @@
     </section>
 
     <section class="section container" id="iterations" aria-labelledby="iterations-title">
-      <div class="section-heading"><h2 id="iterations-title">Task performance</h2><p>Stock fingers and task-specific mechanisms are evaluated on the same 40 held-out placements for each task, using the same policy-search budget.</p></div>
-      <div class="iteration-picker" role="group" aria-label="Comparison task"><button type="button" data-comparison="tank" aria-pressed="true" aria-controls="iteration-comparison">Water retrieval</button><button type="button" data-comparison="card" aria-pressed="false" aria-controls="iteration-comparison">Card pickup</button></div>
-      <figure id="iteration-comparison">
-        <video id="iteration-video" controls muted playsinline preload="none" data-src="assets/iterations/tank-cad-comparison.mp4" poster="assets/iterations/tank-cad-comparison.webp" width="1920" height="1080" aria-label="Water retrieval: stock fingers, early latched design, and revised latched design, at twice real time"></video>
-        <figcaption><h3 id="iteration-title">Water retrieval</h3><p id="iteration-description">The extension mechanism reaches into the tank while the gripper carriages remain above water. In this placement, stock fingers cannot reach the commanded approach pose; the early latched design leaves the cube in the tank, while the revised latched design delivers it to the tray.</p></figcaption>
-        <div class="iteration-metrics" aria-label="Successes across all 40 held-out placements"><div><span data-iteration-label="0">Stock fingers</span><strong data-iteration-score="0">0 / 40</strong></div><div><span data-iteration-label="1">Early latched design</span><strong data-iteration-score="1">8 / 40</strong></div><div><span data-iteration-label="2">Revised latched design</span><strong data-iteration-score="2">21 / 40</strong></div></div>
-        <p class="iteration-change" id="iteration-change">Both water-retrieval benchmark designs include a latch. The revision combines a later linkage design with revised approach, actuation, and lifting parameters. It also permits two retries; the selected successful replay does not use that branch.</p>
-        <p class="iteration-note">Same world and policy-search budget; 40 held-out placements per condition. Clips show the first placement where the earlier benchmark design fails and the revision succeeds. Complete CAD follows the recorded simulation poses, including mounts, fasteners, guides, and springs. This does not add physical validation. Playback is 2× with a shared clock; finished trials hold their final pose.</p>
-        <div class="iteration-downloads"><a data-iteration-download="mp4" href="assets/iterations/tank-cad-comparison.mp4" download>Video ↓</a><a data-iteration-download="png" href="assets/iterations/tank-cad-comparison.png" download>Figure PNG ↓</a><a data-iteration-download="pdf" href="assets/iterations/tank-cad-comparison.pdf" download>Figure PDF ↓</a><a data-iteration-download="json" href="assets/iterations/tank-cad-comparison.json" download>Trials &amp; sources ↓</a><a href="assets/iterations/cad-render-audit.json" download>CAD inventory &amp; attachment checks ↓</a></div>
-      </figure>
+      <div class="section-heading performance-heading"><h2 id="iterations-title">Task performance</h2><p>Mechanism behavior during grasping, retraction, and placement.</p></div>
+      <article class="performance-task" aria-labelledby="retrieval-performance-title">
+        <div class="performance-task-heading"><h3 id="retrieval-performance-title">Water retrieval</h3><p>Retaining the grasp as the scissor retracts.</p></div>
+        <div class="performance-pair">
+          <figure>
+            <video id="unlatched-video" controls muted playsinline preload="none" data-manual-play data-src="assets/iterations/water-unlatched.mp4" poster="assets/iterations/water-unlatched.webp" width="920" height="1020" aria-label="Scissor gripper without a latch: grasp, lift, and drop during retraction"></video>
+            <figcaption><h4><span class="panel-letter">(a)</span> Scissor gripper without a latch</h4><p>The jaws grasp the cube, but reopen as the scissor retracts. The cube falls back into the tank.</p><span class="performance-source">Mechanism study · 1× playback</span></figcaption>
+            <a class="performance-download" href="assets/iterations/water-unlatched.mp4" download>Download video ↓</a>
+          </figure>
+          <figure>
+            <video id="latched-video" controls muted playsinline preload="none" data-manual-play data-src="assets/iterations/water-final.mp4" poster="assets/iterations/water-final.webp" width="920" height="1020" aria-label="Final scissor-latch gripper retaining the cube during retraction and delivering it to the tray"></video>
+            <figcaption><h4><span class="panel-letter">(b)</span> Final design with a latch</h4><p>The latch keeps the jaws closed during retraction. The mechanism raises the cube and releases it over the tray.</p><span class="performance-source">Recorded evaluation rollout · 2× playback · 21/40 successes</span></figcaption>
+            <a class="performance-download" href="assets/iterations/water-final.mp4" download>Download video ↓</a>
+          </figure>
+        </div>
+        <p class="performance-note">The unlatched gripper is a separate mechanism study, not a condition in the paper’s 40-placement benchmark. Both videos render complete CAD assemblies. Each video can be played and scrubbed independently.</p>
+        <details class="performance-data"><summary>Evaluation data and rendering sources</summary><p>The paper’s water-retrieval benchmark reports 0/40 successes with stock fingers, 8/40 with an early latched design, and 21/40 with the final design, using the same placements and policy-search budget. The unlatched study above has no benchmark score.</p><div class="iteration-downloads"><a href="assets/iterations/water-unlatched.json" download>Unlatched study &amp; CAD checks ↓</a><a href="assets/iterations/tank-cad-comparison.json" download>Recorded evaluation data ↓</a><a href="assets/iterations/cad-render-audit.json" download>Historical CAD inventory ↓</a></div></details>
+      </article>
+      <article class="performance-task" aria-labelledby="card-performance-title">
+        <div class="performance-task-heading"><h3 id="card-performance-title">Card pickup</h3><p>Getting beneath a thin object resting on a flat surface.</p></div>
+        <div class="performance-pair">
+          <figure>
+            <video id="card-stock-video" controls muted playsinline preload="none" data-manual-play data-src="assets/iterations/card-stock.mp4" poster="assets/iterations/card-stock.webp" width="920" height="764" aria-label="Stock parallel fingers leaving the card on the mat"></video>
+            <figcaption><h4><span class="panel-letter">(a)</span> Stock parallel fingers</h4><p>The fingers fail to lift the card from the mat.</p><span class="performance-source">Recorded evaluation rollout · 0/40 held-out successes</span></figcaption>
+            <a class="performance-download" href="assets/iterations/card-stock.mp4" download>Download video ↓</a>
+          </figure>
+          <figure>
+            <video id="card-final-video" controls muted playsinline preload="none" data-manual-play data-src="assets/iterations/card-final.mp4" poster="assets/iterations/card-final.webp" width="920" height="764" aria-label="Final card-pickup mechanism lifting the card and seating it in the holder"></video>
+            <figcaption><h4><span class="panel-letter">(b)</span> Final card-pickup mechanism</h4><p>A slider-crank mechanism slides beneath the card, tips it into a grasp, and places it in the holder.</p><span class="performance-source">Recorded evaluation rollout · 37/40 held-out successes</span></figcaption>
+            <a class="performance-download" href="assets/iterations/card-final.mp4" download>Download video ↓</a>
+          </figure>
+        </div>
+        <p class="performance-note">Matched placement from the held-out evaluation; success rates use all 40 placements with the same policy-search budget. Recorded rollouts are shown at 2× speed.</p>
+        <div class="iteration-downloads"><a href="assets/iterations/card-cad-comparison.json" download>Evaluation data &amp; sources ↓</a></div>
+      </article>
       <figure class="recovery-figure" aria-labelledby="recovery-title">
         <div class="recovery-heading"><h3 id="recovery-title">Controller recovery after a missed grasp</h3><p>A fixed sequence proceeds after the grasp. The feedback graph checks whether the cube rose, and can open, shift, and try again. Select a recorded configuration to follow the executed branch.</p></div>
         <div class="recovery-layout">
@@ -165,7 +190,7 @@
             <div class="recovery-steps" role="group" aria-label="Recorded recovery configurations"><button type="button" data-recovery-step="0" aria-pressed="false">1 · Lower</button><button type="button" data-recovery-step="1" aria-pressed="false">2 · Miss</button><button type="button" data-recovery-step="2" aria-pressed="true">3 · Check</button><button type="button" data-recovery-step="3" aria-pressed="false">4 · Shift</button><button type="button" data-recovery-step="4" aria-pressed="false">5 · Catch</button><button type="button" data-recovery-step="5" aria-pressed="false">6 · Check</button><button type="button" data-recovery-step="6" aria-pressed="false">7 · Deliver</button></div>
           </div>
         </div>
-        <figcaption>CAD renders of seven configurations from one archived graph execution, separate from the matched comparison above. The height check uses a simulator-state camera stub with a 30 mm cube-rise threshold. The diagram shows the task path; error and abort branches are included in the downloadable graph. The video presents these configurations as a storyboard, with each held for three seconds.</figcaption>
+        <figcaption>CAD renders of seven configurations from one archived graph execution, separate from the evaluation rollouts above. The height check uses a simulator-state camera stub with a 30 mm cube-rise threshold. The diagram shows the task path; error and abort branches are included in the downloadable graph. The video presents these configurations as a storyboard, with each held for three seconds.</figcaption>
         <div class="iteration-downloads"><a href="assets/iterations/controller-recovery.mp4" download>Recovery video ↓</a><a href="assets/iterations/controller-recovery.pdf" download>Figure PDF ↓</a><a href="assets/iterations/controller-graph.json" download>Full controller graph ↓</a><a href="assets/iterations/recovery-trace.csv" download>Recorded trace ↓</a><a href="assets/iterations/recovery.json" download>Sources ↓</a></div>
         <noscript><p>The rendering above shows the empty-grasp check. Download the recovery video to view all seven configurations.</p></noscript>
       </figure>

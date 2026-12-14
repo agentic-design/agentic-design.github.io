@@ -44,7 +44,7 @@ function stop(video) {
   }
 }
 function play(video) {
-  if (!paused && !document.hidden && visible.has(video) && !explicitlyPaused.has(video)) {
+  if (!video.hasAttribute('data-manual-play') && !paused && !document.hidden && visible.has(video) && !explicitlyPaused.has(video)) {
     hydrate(video);
     video.play().catch(() => {}); // Native controls remain available if autoplay is blocked.
   }

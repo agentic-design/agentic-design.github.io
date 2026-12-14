@@ -121,9 +121,9 @@ PYTHONPATH=. .venv/bin/python website/scripts/render_verification.py compose
 
 The CAD preparation step caches trusted local meshes under `outputs/verification_visuals/`. Remove an individual case cache to regenerate it after changing CAD. Blender Cycles renders the actual mesh geometry; Matplotlib composes the labels, measurements and plots. Each figure's JSON records the exact input file hashes. Existing research reports and paper assets are not overwritten.
 
-## Design revisions and controller recovery
+## Task performance and controller recovery
 
-The **Task performance** section (`#iterations`) compares stock fingers with task-specific mechanisms on matched held-out placements. Success rates remain 0/40 → 20/40 → 37/40 for card pickup and 0/40 → 8/40 → 21/40 for water retrieval, as reported in `docs/ablation_data/throughput.json`. These are three evaluated conditions, not consecutive single-trial optimization scores or a global optimum.
+The **Task performance** section (`#iterations`) displays Water retrieval and Card pickup as separate task figures. Each has two independent video players side by side (stacked on small screens), compact panel captions, and source links. Videos play only when requested and have individual controls. Water retrieval shows a new unlatched scissor-gripper mechanism study beside the recorded final design; card pickup shows recorded stock fingers beside the final mechanism. Success rates remain 0/40 → 20/40 → 37/40 for card pickup and 0/40 → 8/40 → 21/40 for water retrieval, as reported in `docs/ablation_data/throughput.json`. These are three evaluated conditions, not consecutive single-trial optimization scores or a global optimum.
 
 The replacement comparison videos render **complete historical CAD** in Blender Cycles: 46 parts for the early latched retrieval assembly, 95 for its M2.5/625-bearing revision, and 49 for the evaluated card mechanism. Original robot visual meshes supply the motor housing, carriages, and stock fingers. Every rigid part is bound to a recorded simulation body; unresolved bindings fail the export. Springs follow both recorded seats, with unchanged wire diameter; the retrieval fingers follow the simulated compliant pad displacement. This restores the visual assembly without modifying contact geometry, dynamics, or outcomes. The card stand pedestal is the display-only support used in the paper scene illustration; the historical contact model fixes the holder surfaces to world.
 
@@ -173,3 +173,26 @@ done
 ```
 
 `scissor-progression.json` records the component checks, full no-latch part and joint inventories, recorded final pose, and source hashes. `scissor-progression.mp4` is a three-stage storyboard (four seconds per stage), not continuous simulated motion. The former interactive controls have been removed with the block.
+
+
+## Independent performance videos
+
+Water retrieval now shows the **gripper-equipped scissor**, not the archived reach-only subassembly. `record_unlatched_scissor.py` constructs an illustrative four-cell scissor from the research components, with gripping fingers integral to the last two links. It includes all 26 CAD parts, the original motor housing and carriages, and no latch or independent jaw actuator. The rigid finger extensions overlap and merge with the terminal links; all printed parts are single valid solids. This is a newly constructed mechanism study, not a recovered historical initial design.
+
+MuJoCo simulates closure, bilateral finger contact, an 80 mm commanded housing lift, and carriage reversal. The cube rises about 74 mm before being dropped during retraction, then returns to the tank floor. No cube trajectory is authored and no cube attachment is added. A dynamic housing is constrained to an arm target by a stiff weld; the target drives the housing, not the cube. The source records the assumed contact friction (1.0). Water is visual only. `prepare_performance_panels.py` checks both finger contacts before retraction and pivot anchor agreement over all recorded frames (maximum about 0.072 mm). These checks do not constitute physical or strength validation.
+
+The final water video uses frames 200–762 of the archived successful `tank_coopt` replay, beginning at the tank approach and ending after delivery. All 95 mechanism parts, spring motion and robot housing/carriages are preserved; arm links and the background table are omitted from the rendering for clarity. Both water panels share the same fixed camera and tank/tray geometry. The unlatched clip runs at 1×, the final rollout at 2×. Card panels use the existing complete historical CAD frames at 2×. Videos include a one-second end hold and a lower margin so native playback controls do not cover the task object. Small annotations show the recorded phase, time, and playback speed.
+
+The historical three-condition success rates remain in expandable evaluation notes and source downloads. No 40-placement score is assigned to the new unlatched variant. The old three-panel comparison movies remain archived assets and are no longer embedded.
+
+```bash
+.venv/bin/python website/scripts/record_unlatched_scissor.py
+.venv/bin/python website/scripts/export_iteration_scene.py tank_nolatch
+.venv/bin/python website/scripts/prepare_performance_panels.py
+for case in tank_nolatch_panel tank_final_panel; do
+  /path/to/bpy-4.5.3/bin/python website/scripts/render_iteration_cad_bpy.py "$case" frames 96
+done
+.venv/bin/python website/scripts/compose_performance_videos.py
+```
+
+Regenerate a panel from scratch by removing only its `outputs/iteration_renders/<case>/cad-scene/frames/` directory first; the renderer resumes existing frames. `water-unlatched.json` includes the study assumptions, full part inventory, pivot checks, contact evidence and source hashes.
