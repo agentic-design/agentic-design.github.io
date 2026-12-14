@@ -1,4 +1,4 @@
-import { setupIterations } from './iterations.js';
+import { setupIterations } from './iterations.js?v=optimization-tabs-1';
 import { setupVerification } from './verification.js';
 import { tasks, mechanisms } from './data.js';
 import { setupMethodFigure } from './method.js';
