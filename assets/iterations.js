@@ -23,23 +23,6 @@ function keyboardGroup(buttons, select) {
   }));
 }
 export function setupIterations() {
-  const designSteps = [
-    { image: 'scissor-reach', title: 'Initial design: scissor mechanism, no latch', description: 'Closing the gripper carriages extends the scissor toward the object. The initial mechanism provides reach; it does not yet include a latch to retain the grasp.', requirement: 'The assembly includes the carriage mounts, pivot pins and tip guide.', source: 'CAD construction illustration with a 36 mm reference cube. This stage has no trial score.', alt: 'Scissor-only reach mechanism with its housing, carriage adapters, links, pivot pins and tip guide. No latch is present. A reference cube rests below the tip.' },
-    { image: 'scissor-retract', title: 'The grasp must remain closed during retraction', description: 'Opening the carriages folds the scissor and raises its tip. Retrieval requires the grasp to stay closed through this reversal of the input motion.', requirement: 'Reach alone is insufficient: the mechanism also needs to retain the object while retracting.', source: 'CAD construction illustration of the same scissor-only assembly in a retracted pose. No grasp or failure trial is simulated here.', alt: 'The same complete scissor-only assembly folded upward. The reference cube remains on its support below. No latch is present.' },
-    { image: 'scissor-latched', title: 'Add a latch to retain the grasp', description: 'A lost-motion slot and an over-center spring keep the jaws closed while the scissor retracts. The jaws release near full retraction over the receiving tray.', requirement: 'The added latch preserves the closed grasp across a range of scissor lengths.', source: 'Complete latched CAD and cube at a recorded lift pose from the evaluated design. Spring, couplers, jaws and fasteners are included.', alt: 'Complete scissor-latch assembly at a recorded lift pose, with its jaws retaining the cube while the scissor is retracted.' },
-  ];
-  const designButtons = [...document.querySelectorAll('[data-design-step]')];
-  const selectDesign = button => {
-    const step = designSteps[Number(button.dataset.designStep)];
-    $('#design-image').src = `assets/iterations/${step.image}.webp`; $('#design-image').alt = step.alt;
-    $('#design-full').href = `assets/iterations/${step.image}.png`;
-    $('#design-step-title').textContent = step.title; $('#design-description').textContent = step.description;
-    $('#design-requirement').textContent = step.requirement; $('#design-source').textContent = step.source;
-    designButtons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
-  };
-  designButtons.forEach(button => button.addEventListener('click', () => selectDesign(button)));
-  keyboardGroup(designButtons, selectDesign);
-
   const comparisonsButtons = [...document.querySelectorAll('[data-comparison]')];
   let current = 'tank';
   const selectComparison = button => {

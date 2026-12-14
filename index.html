@@ -34,7 +34,7 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <nav class="nav" aria-label="Main navigation">
-      <div class="nav-links"><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#verification">Verification</a><a href="#iterations">Revisions</a><a href="#tasks">Videos</a><a href="#explore">3D models</a><a href="#results">Results</a><a href="assets/paper/agccd.pdf">Paper ↗</a></div>
+      <div class="nav-links"><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#verification">Verification</a><a href="#iterations">Performance</a><a href="#tasks">Videos</a><a href="#explore">3D models</a><a href="#results">Results</a><a href="assets/paper/agccd.pdf">Paper ↗</a></div>
     </nav>
   </header>
   <main id="main">
@@ -139,26 +139,7 @@
     </section>
 
     <section class="section container" id="iterations" aria-labelledby="iterations-title">
-      <div class="section-heading"><h2 id="iterations-title">Design and controller revisions</h2><p>For water retrieval, the initial scissor mechanism provides reach. Retraction introduces a second requirement: the grasp must remain closed as the mechanism folds. Adding a latch separates grasp retention from the scissor motion.</p></div>
-      <figure class="design-progression" aria-labelledby="design-progression-title">
-        <div class="design-progression-layout">
-          <a id="design-full" href="assets/iterations/scissor-reach.png" target="_blank" rel="noopener" aria-label="Open the selected mechanism rendering at full resolution"><img id="design-image" src="assets/iterations/scissor-reach.webp" width="900" height="1000" loading="lazy" alt="Scissor-only reach mechanism with its housing, carriage adapters, links, pivot pins and tip guide. No latch is present. A reference cube rests below the tip."></a>
-          <div class="design-progression-detail">
-            <p class="design-kicker">Water retrieval · mechanism development</p>
-            <h3 id="design-progression-title">Reach first, then retain the grasp</h3>
-            <div class="design-steps" role="group" aria-label="Mechanism development steps">
-              <button type="button" data-design-step="0" aria-pressed="true" aria-controls="design-image design-readout">1 · Scissor only</button>
-              <button type="button" data-design-step="1" aria-pressed="false" aria-controls="design-image design-readout">2 · Retention requirement</button>
-              <button type="button" data-design-step="2" aria-pressed="false" aria-controls="design-image design-readout">3 · Add the latch</button>
-            </div>
-            <div id="design-readout" aria-live="polite"><h4 id="design-step-title">Initial design: scissor mechanism, no latch</h4><p id="design-description">Closing the gripper carriages extends the scissor toward the object. The initial mechanism provides reach; it does not yet include a latch to retain the grasp.</p><p id="design-requirement">The assembly includes the carriage mounts, pivot pins and tip guide.</p></div>
-            <p class="design-source" id="design-source">CAD construction illustration with a 36 mm reference cube. This stage has no trial score.</p>
-          </div>
-        </div>
-        <figcaption>The scissor-only stages illustrate the design requirement. The final stage shows the complete latched assembly and cube at a recorded lift pose. Select each step to compare the mechanism.</figcaption>
-        <div class="iteration-downloads"><a href="assets/iterations/scissor-progression.png" download>Progression figure ↓</a><a href="assets/iterations/scissor-progression.mp4" download>Storyboard video ↓</a><a href="assets/iterations/scissor-progression.json" download>CAD inventory &amp; sources ↓</a></div>
-      </figure>
-      <div class="benchmark-heading"><h3>Matched benchmarks</h3><p>The water-retrieval benchmark compares stock fingers with two designs that already include a latch. These rates are separate from the scissor-only development stages above.</p></div>
+      <div class="section-heading"><h2 id="iterations-title">Task performance</h2><p>Stock fingers and task-specific mechanisms are evaluated on the same 40 held-out placements for each task, using the same policy-search budget.</p></div>
       <div class="iteration-picker" role="group" aria-label="Comparison task"><button type="button" data-comparison="tank" aria-pressed="true" aria-controls="iteration-comparison">Water retrieval</button><button type="button" data-comparison="card" aria-pressed="false" aria-controls="iteration-comparison">Card pickup</button></div>
       <figure id="iteration-comparison">
         <video id="iteration-video" controls muted playsinline preload="none" data-src="assets/iterations/tank-cad-comparison.mp4" poster="assets/iterations/tank-cad-comparison.webp" width="1920" height="1080" aria-label="Water retrieval: stock fingers, early latched design, and revised latched design, at twice real time"></video>

@@ -44,26 +44,3 @@
  .iteration-picker button { font-size: 13px; padding-inline: 13px; }
  .recovery-readout p { min-height: 0; }
 }
-
-.design-progression { margin: 0 0 42px; }
-.design-progression-layout { display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1fr); gap: 42px; align-items: center; }
-#design-image { display: block; width: 100%; height: auto; max-height: 580px; object-fit: contain; background: #e5e7e9; }
-.design-kicker { color: var(--muted); font-size: 12px; margin-bottom: 12px; }
-.design-progression-detail h3 { font-size: 25px; }
-.design-steps { display: flex; flex-direction: column; gap: 8px; margin: 22px 0; }
-.design-steps button { text-align: left; background: white; border: 1px solid #a9b6c0; border-radius: 3px; min-height: 44px; padding: 11px 15px; font-size: 14px; }
-.design-steps button[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: white; }
-#design-readout { min-height: 166px; }
-#design-readout h4 { font-size: 17px; font-weight: 600; margin-bottom: 10px; }
-#design-readout p { font-size: 14px; margin-top: 9px; }
-#design-requirement { border-left: 2px solid var(--blue); padding-left: 12px; }
-.design-source { color: var(--muted); font-size: 12px; margin-top: 18px; }
-.design-progression figcaption { color: var(--muted); font-size: 12px; margin-top: 18px; }
-.benchmark-heading { padding-top: 30px; border-top: 1px solid var(--line); margin-bottom: 24px; }
-.benchmark-heading p { font-size: 14px; margin-top: 10px; }
-@media(max-width:760px) {
- .design-progression-layout { grid-template-columns: minmax(0,1fr); gap: 24px; }
- #design-image { max-height: 440px; }
- #design-readout { min-height: 0; }
- .design-progression-detail h3 { font-size: 23px; }
-}
