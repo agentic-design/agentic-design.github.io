@@ -1,0 +1,832 @@
+{
+  "purpose": "Scissor only \u2192 retention requirement during retraction \u2192 add latch.",
+  "no_latch": {
+    "components": [
+      "carriage_adapters",
+      "scissor",
+      "tip_carrier",
+      "tip_guide"
+    ],
+    "checks": [
+      "[ok] composition/scissor: needs 'base:left' from an earlier component -- carriage_adapters",
+      "[ok] composition/scissor: needs 'base:right' from an earlier component -- carriage_adapters",
+      "[ok] composition/tip_carrier: needs 'scissor_end:left' from an earlier component -- scissor",
+      "[ok] composition/tip_carrier: needs 'scissor_end:right' from an earlier component -- scissor",
+      "[ok] composition/tip_guide: needs 'tip' from an earlier component -- tip_carrier",
+      "[ok] composition/tip_guide: needs 'last_crossing' from an earlier component -- scissor",
+      "[ok] composition/tip_carrier: needs 'axis_guide' somewhere in the design -- tip_guide",
+      "[ok] rules/carriage_adapters: stroke is the YAM's -- 47.5 mm vs 47.5 mm",
+      "[ok] rules/carriage_adapters: left: flange on the carriage face -- -0.003 mm",
+      "[ok] rules/carriage_adapters: left: flange = stock finger clamp (stock screws fit) -- 5.00 vs 5.00 mm",
+      "[ok] rules/carriage_adapters: left: screw heads clear the pin tab -- 0.61 mm",
+      "[ok] rules/carriage_adapters: left: base pin under the carriage foot -- 4.06 mm",
+      "[ok] rules/carriage_adapters: right: flange on the carriage face -- -0.003 mm",
+      "[ok] rules/carriage_adapters: right: flange = stock finger clamp (stock screws fit) -- 5.00 vs 5.00 mm",
+      "[ok] rules/carriage_adapters: right: screw heads clear the pin tab -- 0.60 mm",
+      "[ok] rules/carriage_adapters: right: base pin under the carriage foot -- 4.06 mm",
+      "[ok] rules/carriage_adapters: adapters clear each other fully closed -- 5.9 mm",
+      "[ok] rules/scissor: links of one layer clear each other shut -- 3.89 mm",
+      "[ok] rules/scissor: links reach across at full open -- 3.0 mm spare",
+      "[ok] rules/scissor: at least one cell -- 3",
+      "[ok] rules/scissor: scissor pin heads clear the tip plates they pass under -- heads to 6.10 mm, plates from 6.30 mm",
+      "[ok] rules/tip_carrier: tip plates outside the link layers -- 1.00 mm"
+    ],
+    "poses": [
+      {
+        "case": "scissor_reach",
+        "carriage_opening_per_side_mm": 10.0,
+        "cad_parts": [
+          "adapter_left",
+          "screw_left_a",
+          "screw_left_b",
+          "adapter_right",
+          "screw_right_a",
+          "screw_right_b",
+          "link_P0",
+          "link_N1",
+          "link_P2",
+          "half_R",
+          "link_N0",
+          "link_P1",
+          "link_N2",
+          "half_L",
+          "tip_plate_left",
+          "tip_plate_right",
+          "tip_spacer",
+          "pin_link_P0",
+          "pin_link_N1",
+          "pin_link_P2",
+          "pin_half_R",
+          "pin_link_N0",
+          "pin_link_P1",
+          "pin_link_N2",
+          "pin_half_L",
+          "pin_tip",
+          "pin_cross0",
+          "pin_cross1",
+          "pin_latch"
+        ],
+        "joints": [
+          {
+            "name": "follower_in_slot",
+            "kind": "slide",
+            "bodies": [
+              "follower",
+              "tip"
+            ],
+            "parts": [
+              "pin_latch",
+              "tip_plate_left",
+              "tip_plate_right"
+            ],
+            "how": "the last crossing pin runs in the tip plates' slot"
+          },
+          {
+            "name": "link_P0",
+            "point": [
+              0.0,
+              -0.017,
+              -0.096
+            ],
+            "bodies": [
+              "adapter_left",
+              "link_P0"
+            ],
+            "parts": [
+              "adapter_left",
+              "link_P0"
+            ],
+            "kind": "pin",
+            "pin": "pin_link_P0",
+            "length_mm": 8.3,
+            "washers": 1,
+            "retention": "heads both ends"
+          },
+          {
+            "name": "link_N1",
+            "point": [
+              0.0,
+              0.017,
+              -0.202715
+            ],
+            "bodies": [
+              "link_N1",
+              "link_P0"
+            ],
+            "parts": [
+              "link_N1",
+              "link_P0"
+            ],
+            "kind": "pin",
+            "pin": "pin_link_N1",
+            "length_mm": 10.6,
+            "washers": 1,
+            "retention": "heads both ends"
+          },
+          {
+            "name": "link_P2",
+            "point": [
+              0.0,
+              -0.017,
+              -0.309429
+            ],
+            "bodies": [
+              "link_N1",
+              "link_P2"
+            ],
+            "parts": [
+              "link_N1",
+              "link_P2"
+            ],
+            "kind": "pin",
+            "pin": "pin_link_P2",
+            "length_mm": 10.6,
+            "washers": 1,
+            "retention": "heads both ends"
+          },
+          {
+            "name": "half_R",
+            "point": [
+              0.0,
+              0.017,
+              -0.416144
+            ],
+            "bodies": [
+              "half_R",
+              "link_P2"
+            ],
+            "parts": [
+              "half_R",
+              "link_P2"
+            ],
+            "kind": "pin",
+            "pin": "pin_half_R",
+            "length_mm": 10.6,
+            "washers": 1,
+            "retention": "heads both ends"
+          },
+          {
+            "name": "link_N0",
+            "point": [
+              0.0,
+              0.017,
+              -0.096
+            ],
+            "bodies": [
+              "adapter_right",
+              "link_N0"
+            ],
+            "parts": [
+              "adapter_right",
+              "link_N0"
+            ],
+            "kind": "pin",
+            "pin": "pin_link_N0",
+            "length_mm": 8.3,
+            "washers": 1,
+            "retention": "heads both ends"
+          },
+          {
+            "name": "link_P1",
+            "point": [
+              0.0,
+              -0.017,
+              -0.202715
+            ],
+            "bodies": [
+              "link_N0",
+              "link_P1"
+            ],
+            "parts": [
+              "link_N0",
+              "link_P1"
+            ],
+            "kind": "pin",
+            "pin": "pin_link_P1",
+            "length_mm": 10.6,
+            "washers": 1,
+            "retention": "heads both ends"
+          },
+          {
+            "name": "link_N2",
+            "point": [
+              0.0,
+              0.017,
+              -0.309429
+            ],
+            "bodies": [
+              "link_N2",
+              "link_P1"
+            ],
+            "parts": [
+              "link_N2",
+              "link_P1"
+            ],
+            "kind": "pin",
+            "pin": "pin_link_N2",
+            "length_mm": 10.6,
+            "washers": 1,
+            "retention": "heads both ends"
+          },
+          {
+            "name": "half_L",
+            "point": [
+              0.0,
+              -0.017,
+              -0.416144
+            ],
+            "bodies": [
+              "half_L",
+              "link_N2"
+            ],
+            "parts": [
+              "half_L",
+              "link_N2"
+            ],
+            "kind": "pin",
+            "pin": "pin_half_L",
+            "length_mm": 10.6,
+            "washers": 1,
+            "retention": "heads both ends"
+          },
+          {
+            "name": "tip",
+            "point": [
+              0.0,
+              0.0,
+              -0.469501
+            ],
+            "bodies": [
+              "half_L",
+              "half_R",
+              "tip"
+            ],
+            "parts": [
+              "half_L",
+              "half_R",
+              "tip_plate_left",
+              "tip_plate_right"
+            ],
+            "kind": "pin",
+            "pin": "pin_tip",
+            "length_mm": 18.6,
+            "washers": 3,
+            "retention": "heads both ends"
+          },
+          {
+            "name": "cross0",
+            "point": [
+              0.0,
+              0.0,
+              -0.149357
+            ],
+            "bodies": [
+              "link_N0",
+              "link_P0"
+            ],
+            "parts": [
+              "link_N0",
+              "link_P0"
+            ],
+            "kind": "pin",
+            "pin": "pin_cross0",
+            "length_mm": 10.6,
+            "washers": 1,
+            "retention": "heads both ends"
+          },
+          {
+            "name": "cross1",
+            "point": [
+              0.0,
+              0.0,
+              -0.256072
+            ],
+            "bodies": [
+              "link_N1",
+              "link_P1"
+            ],
+            "parts": [
+              "link_N1",
+              "link_P1"
+            ],
+            "kind": "pin",
+            "pin": "pin_cross1",
+            "length_mm": 10.6,
+            "washers": 1,
+            "retention": "heads both ends"
+          },
+          {
+            "name": "latch",
+            "point": [
+              0.0,
+              0.0,
+              -0.362786
+            ],
+            "bodies": [
+              "follower",
+              "link_N2",
+              "link_P2",
+              "tip"
+            ],
+            "parts": [
+              "link_N2",
+              "link_P2",
+              "tip_plate_left",
+              "tip_plate_right"
+            ],
+            "kind": "pin",
+            "pin": "pin_latch",
+            "length_mm": 18.6,
+            "washers": 3,
+            "retention": "heads both ends"
+          }
+        ],
+        "bonds": [
+          {
+            "parts": [
+              "screw_left_a",
+              "adapter_left"
+            ],
+            "how": "stock M4 SHCS through the flange"
+          },
+          {
+            "parts": [
+              "screw_left_a",
+              "stock:carriage_left"
+            ],
+            "how": "into the carriage's tapped hole, as the stock finger"
+          },
+          {
+            "parts": [
+              "screw_left_b",
+              "adapter_left"
+            ],
+            "how": "stock M4 SHCS through the flange"
+          },
+          {
+            "parts": [
+              "screw_left_b",
+              "stock:carriage_left"
+            ],
+            "how": "into the carriage's tapped hole, as the stock finger"
+          },
+          {
+            "parts": [
+              "screw_right_a",
+              "adapter_right"
+            ],
+            "how": "stock M4 SHCS through the flange"
+          },
+          {
+            "parts": [
+              "screw_right_a",
+              "stock:carriage_right"
+            ],
+            "how": "into the carriage's tapped hole, as the stock finger"
+          },
+          {
+            "parts": [
+              "screw_right_b",
+              "adapter_right"
+            ],
+            "how": "stock M4 SHCS through the flange"
+          },
+          {
+            "parts": [
+              "screw_right_b",
+              "stock:carriage_right"
+            ],
+            "how": "into the carriage's tapped hole, as the stock finger"
+          },
+          {
+            "parts": [
+              "tip_spacer",
+              "tip_plate_left"
+            ],
+            "how": "M1.6 screw through the plate into the spacer end"
+          },
+          {
+            "parts": [
+              "tip_spacer",
+              "tip_plate_right"
+            ],
+            "how": "M1.6 screw through the plate into the spacer end"
+          }
+        ]
+      },
+      {
+        "case": "scissor_retract",
+        "carriage_opening_per_side_mm": 34.0,
+        "cad_parts": [
+          "adapter_left",
+          "screw_left_a",
+          "screw_left_b",
+          "adapter_right",
+          "screw_right_a",
+          "screw_right_b",
+          "link_P0",
+          "link_N1",
+          "link_P2",
+          "half_R",
+          "link_N0",
+          "link_P1",
+          "link_N2",
+          "half_L",
+          "tip_plate_left",
+          "tip_plate_right",
+          "tip_spacer",
+          "pin_link_P0",
+          "pin_link_N1",
+          "pin_link_P2",
+          "pin_half_R",
+          "pin_link_N0",
+          "pin_link_P1",
+          "pin_link_N2",
+          "pin_half_L",
+          "pin_tip",
+          "pin_cross0",
+          "pin_cross1",
+          "pin_latch"
+        ],
+        "joints": [
+          {
+            "name": "follower_in_slot",
+            "kind": "slide",
+            "bodies": [
+              "follower",
+              "tip"
+            ],
+            "parts": [
+              "pin_latch",
+              "tip_plate_left",
+              "tip_plate_right"
+            ],
+            "how": "the last crossing pin runs in the tip plates' slot"
+          },
+          {
+            "name": "link_P0",
+            "point": [
+              0.0,
+              -0.041,
+              -0.096
+            ],
+            "bodies": [
+              "adapter_left",
+              "link_P0"
+            ],
+            "parts": [
+              "adapter_left",
+              "link_P0"
+            ],
+            "kind": "pin",
+            "pin": "pin_link_P0",
+            "length_mm": 8.3,
+            "washers": 1,
+            "retention": "heads both ends"
+          },
+          {
+            "name": "link_N1",
+            "point": [
+              0.0,
+              0.041,
+              -0.172289
+            ],
+            "bodies": [
+              "link_N1",
+              "link_P0"
+            ],
+            "parts": [
+              "link_N1",
+              "link_P0"
+            ],
+            "kind": "pin",
+            "pin": "pin_link_N1",
+            "length_mm": 10.6,
+            "washers": 1,
+            "retention": "heads both ends"
+          },
+          {
+            "name": "link_P2",
+            "point": [
+              0.0,
+              -0.041,
+              -0.248578
+            ],
+            "bodies": [
+              "link_N1",
+              "link_P2"
+            ],
+            "parts": [
+              "link_N1",
+              "link_P2"
+            ],
+            "kind": "pin",
+            "pin": "pin_link_P2",
+            "length_mm": 10.6,
+            "washers": 1,
+            "retention": "heads both ends"
+          },
+          {
+            "name": "half_R",
+            "point": [
+              0.0,
+              0.041,
+              -0.324867
+            ],
+            "bodies": [
+              "half_R",
+              "link_P2"
+            ],
+            "parts": [
+              "half_R",
+              "link_P2"
+            ],
+            "kind": "pin",
+            "pin": "pin_half_R",
+            "length_mm": 10.6,
+            "washers": 1,
+            "retention": "heads both ends"
+          },
+          {
+            "name": "link_N0",
+            "point": [
+              0.0,
+              0.041,
+              -0.096
+            ],
+            "bodies": [
+              "adapter_right",
+              "link_N0"
+            ],
+            "parts": [
+              "adapter_right",
+              "link_N0"
+            ],
+            "kind": "pin",
+            "pin": "pin_link_N0",
+            "length_mm": 8.3,
+            "washers": 1,
+            "retention": "heads both ends"
+          },
+          {
+            "name": "link_P1",
+            "point": [
+              0.0,
+              -0.041,
+              -0.172289
+            ],
+            "bodies": [
+              "link_N0",
+              "link_P1"
+            ],
+            "parts": [
+              "link_N0",
+              "link_P1"
+            ],
+            "kind": "pin",
+            "pin": "pin_link_P1",
+            "length_mm": 10.6,
+            "washers": 1,
+            "retention": "heads both ends"
+          },
+          {
+            "name": "link_N2",
+            "point": [
+              0.0,
+              0.041,
+              -0.248578
+            ],
+            "bodies": [
+              "link_N2",
+              "link_P1"
+            ],
+            "parts": [
+              "link_N2",
+              "link_P1"
+            ],
+            "kind": "pin",
+            "pin": "pin_link_N2",
+            "length_mm": 10.6,
+            "washers": 1,
+            "retention": "heads both ends"
+          },
+          {
+            "name": "half_L",
+            "point": [
+              0.0,
+              -0.041,
+              -0.324867
+            ],
+            "bodies": [
+              "half_L",
+              "link_N2"
+            ],
+            "parts": [
+              "half_L",
+              "link_N2"
+            ],
+            "kind": "pin",
+            "pin": "pin_half_L",
+            "length_mm": 10.6,
+            "washers": 1,
+            "retention": "heads both ends"
+          },
+          {
+            "name": "tip",
+            "point": [
+              0.0,
+              0.0,
+              -0.363011
+            ],
+            "bodies": [
+              "half_L",
+              "half_R",
+              "tip"
+            ],
+            "parts": [
+              "half_L",
+              "half_R",
+              "tip_plate_left",
+              "tip_plate_right"
+            ],
+            "kind": "pin",
+            "pin": "pin_tip",
+            "length_mm": 18.6,
+            "washers": 3,
+            "retention": "heads both ends"
+          },
+          {
+            "name": "cross0",
+            "point": [
+              0.0,
+              0.0,
+              -0.134144
+            ],
+            "bodies": [
+              "link_N0",
+              "link_P0"
+            ],
+            "parts": [
+              "link_N0",
+              "link_P0"
+            ],
+            "kind": "pin",
+            "pin": "pin_cross0",
+            "length_mm": 10.6,
+            "washers": 1,
+            "retention": "heads both ends"
+          },
+          {
+            "name": "cross1",
+            "point": [
+              0.0,
+              0.0,
+              -0.210433
+            ],
+            "bodies": [
+              "link_N1",
+              "link_P1"
+            ],
+            "parts": [
+              "link_N1",
+              "link_P1"
+            ],
+            "kind": "pin",
+            "pin": "pin_cross1",
+            "length_mm": 10.6,
+            "washers": 1,
+            "retention": "heads both ends"
+          },
+          {
+            "name": "latch",
+            "point": [
+              0.0,
+              0.0,
+              -0.286722
+            ],
+            "bodies": [
+              "follower",
+              "link_N2",
+              "link_P2",
+              "tip"
+            ],
+            "parts": [
+              "link_N2",
+              "link_P2",
+              "tip_plate_left",
+              "tip_plate_right"
+            ],
+            "kind": "pin",
+            "pin": "pin_latch",
+            "length_mm": 18.6,
+            "washers": 3,
+            "retention": "heads both ends"
+          }
+        ],
+        "bonds": [
+          {
+            "parts": [
+              "screw_left_a",
+              "adapter_left"
+            ],
+            "how": "stock M4 SHCS through the flange"
+          },
+          {
+            "parts": [
+              "screw_left_a",
+              "stock:carriage_left"
+            ],
+            "how": "into the carriage's tapped hole, as the stock finger"
+          },
+          {
+            "parts": [
+              "screw_left_b",
+              "adapter_left"
+            ],
+            "how": "stock M4 SHCS through the flange"
+          },
+          {
+            "parts": [
+              "screw_left_b",
+              "stock:carriage_left"
+            ],
+            "how": "into the carriage's tapped hole, as the stock finger"
+          },
+          {
+            "parts": [
+              "screw_right_a",
+              "adapter_right"
+            ],
+            "how": "stock M4 SHCS through the flange"
+          },
+          {
+            "parts": [
+              "screw_right_a",
+              "stock:carriage_right"
+            ],
+            "how": "into the carriage's tapped hole, as the stock finger"
+          },
+          {
+            "parts": [
+              "screw_right_b",
+              "adapter_right"
+            ],
+            "how": "stock M4 SHCS through the flange"
+          },
+          {
+            "parts": [
+              "screw_right_b",
+              "stock:carriage_right"
+            ],
+            "how": "into the carriage's tapped hole, as the stock finger"
+          },
+          {
+            "parts": [
+              "tip_spacer",
+              "tip_plate_left"
+            ],
+            "how": "M1.6 screw through the plate into the spacer end"
+          },
+          {
+            "parts": [
+              "tip_spacer",
+              "tip_plate_right"
+            ],
+            "how": "M1.6 screw through the plate into the spacer end"
+          }
+        ]
+      }
+    ],
+    "note": "CAD construction illustration, not a scored historical rollout. The part named pin_latch is a structural follower/guide pin, not a latch; there is no slider, toggle spring, coupler or jaw."
+  },
+  "latched": {
+    "case": "tank_coopt",
+    "record_index": 595,
+    "record_time_s": 23.84,
+    "cad_parts": 95,
+    "note": "Complete historical CAD at a recorded lift pose. Every part and the spring are retained. The cube pose is recorded."
+  },
+  "benchmark_note": "The 8/40 tank condition already has a latch and is separate from the scissor-only illustration.",
+  "sources": [
+    {
+      "path": "dexdesigner/mechanism/components.py",
+      "sha256": "ca6a08f3aa226f6e65d192e6b63338d4771cdcd4ed8cdac189cd50b6b9aecf86"
+    },
+    {
+      "path": "dexdesigner/mechanism/cad.py",
+      "sha256": "2e720e217c82da97321553c0e11e26355019f2547db2f4a09f4c0677fdd6c62a"
+    },
+    {
+      "path": "dexdesigner/mechanism/scissor_latch.py",
+      "sha256": "5a9d1689e0519dc740d7a8eace18c74fa67bd3c672bcc7d7e061f7710a5af60a"
+    },
+    {
+      "path": "outputs/iteration_renders/tank_coopt/record.npz",
+      "sha256": "d1c84f14215572024f93ca0d2778b8793ddfc6650cd9885ded4880d673b0a255"
+    },
+    {
+      "path": "outputs/iteration_renders/tank_coopt/full-cad.pkl",
+      "sha256": "8749cff85dfc7b8521d4e7e0f1a5b9209fb6dd181d905143c157458a827e5077"
+    }
+  ]
+}

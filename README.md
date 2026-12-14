@@ -125,7 +125,7 @@ The CAD preparation step caches trusted local meshes under `outputs/verification
 
 The **Design and controller revisions** section (`#iterations`) compares stock fingers with task-specific mechanisms on matched held-out placements. Success rates remain 0/40 → 20/40 → 37/40 for card pickup and 0/40 → 8/40 → 21/40 for water retrieval, as reported in `docs/ablation_data/throughput.json`. These are three evaluated conditions, not consecutive single-trial optimization scores or a global optimum.
 
-The replacement comparison videos render **complete historical CAD** in Blender Cycles: 46 parts for the initial retrieval assembly, 95 for its M2.5/625-bearing revision, and 49 for the evaluated card mechanism. Original robot visual meshes supply the motor housing, carriages, and stock fingers. Every rigid part is bound to a recorded simulation body; unresolved bindings fail the export. Springs follow both recorded seats, with unchanged wire diameter; the retrieval fingers follow the simulated compliant pad displacement. This restores the visual assembly without modifying contact geometry, dynamics, or outcomes. The card stand pedestal is the display-only support used in the paper scene illustration; the historical contact model fixes the holder surfaces to world.
+The replacement comparison videos render **complete historical CAD** in Blender Cycles: 46 parts for the early latched retrieval assembly, 95 for its M2.5/625-bearing revision, and 49 for the evaluated card mechanism. Original robot visual meshes supply the motor housing, carriages, and stock fingers. Every rigid part is bound to a recorded simulation body; unresolved bindings fail the export. Springs follow both recorded seats, with unchanged wire diameter; the retrieval fingers follow the simulated compliant pad displacement. This restores the visual assembly without modifying contact geometry, dynamics, or outcomes. The card stand pedestal is the display-only support used in the paper scene illustration; the historical contact model fixes the holder surfaces to world.
 
 The first comparison videos used the collision export, which omitted structural and visual-only parts. Those videos have been withdrawn and removed from the site assets. They are replaced by `*-cad-comparison.mp4` and the corresponding figures. The early card commit (`e27d307`) predates fabrication CAD; its 20/40 result is retained in the table and source data, but that assembly is not rendered and no later CAD is substituted. The card video therefore has two panels; retrieval has three.
 
@@ -154,3 +154,22 @@ done
 ```
 
 Historical CAD comes from isolated detached worktrees at the recorded design revisions. No research geometry is changed by these scripts. The comparison compositor refuses missing frames or incomplete visual inventories. `check_iteration_cad.py` checks fixed-pivot anchor agreement over every recorded pose; the compound latch-pin/slider stack is excluded because it includes intentional sliding motion. The recovery storyboard reuses the existing `outputs/figures_work/jobs/recovery_*/clean.png` CAD renders.
+
+
+## Scissor-only development illustration
+
+The default development visual starts with **scissor only → retention requirement during retraction → add a latch**. The first two poses use a complete 29-part reach subassembly built from `CarriageAdapters`, `Scissor`, `TipCarrier`, and `TipGuide`; all component and design-rule checks pass. No slider, toggle spring, coupler, or jaw is included. The historical CAD name `pin_latch` denotes the structural crossing/guide pin in this composition, not a retention latch. Its guide plates and spacer remain in the assembly. These are CAD construction illustrations with a fixed 36 mm reference cube and support, not a recorded no-latch grasp or a scored experiment.
+
+The third pose includes the full 95-part historical latched assembly, robot housing and carriages, spring between its recorded seats, and cube at frame 595 of the successful `tank_coopt` replay. This shows the retained grasp during lift. No historical research geometry is modified. The 8/40 tank benchmark already includes a latch; the benchmark labels now say **Early latched design** and **Revised latched design** to distinguish those conditions from the scissor-only illustration.
+
+Reproduce after preparing the comparison scene packets:
+
+```bash
+.venv/bin/python website/scripts/prepare_scissor_progression.py
+for case in scissor_reach scissor_retract scissor_latched; do
+  /path/to/bpy-4.5.3/bin/python website/scripts/render_iteration_cad_bpy.py "$case" preview 96
+done
+.venv/bin/python website/scripts/compose_scissor_progression.py
+```
+
+`scissor-progression.json` records the component checks, full no-latch part and joint inventories, recorded final pose, and source hashes. `scissor-progression.mp4` is a three-stage storyboard (four seconds per stage), not continuous simulated motion. The interactive buttons support arrow keys and Home/End.

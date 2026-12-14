@@ -5514,7 +5514,7 @@
     }
   ],
   "render": {
-    "revision": 2,
+    "revision": 3,
     "fps": 25,
     "speed": 2,
     "engine": "Blender 4.5.3 Cycles, 48 samples, CUDA; source meshes from the exact historical CAD revision.",
@@ -5524,6 +5524,7 @@
     "selection": "First held-out placement for which initial fails and evaluated revision succeeds. Selected to illustrate the difference.",
     "metrics": "All 40 held-out trials, same world and 100-episode search budget; throughput includes 10 s reset.",
     "limits": "Rendering completeness and recorded pivot checks do not certify manufacturability, strength or physical success. The early card design has no fabrication CAD and is not rendered.",
+    "design_history": "The tank initial condition already includes a latch. It is not the scissor-only design stage.",
     "controller": "Parametric throughput programs; distinct from the archived graph execution in recovery.json."
   }
 }

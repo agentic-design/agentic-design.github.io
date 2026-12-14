@@ -22,7 +22,7 @@ def save_poster(im,name):
 TITLES={'card':'Card pickup and placement','tank':'Water retrieval'}
 NOTES={
  'card':['Stock parallel fingers','Slider-crank fingernail mechanism','Revised mechanism and motion parameters'],
- 'tank':['Stock parallel fingers','Initial reach-extension mechanism','Revised linkage and motion parameters']}
+ 'tank':['Stock parallel fingers','Early scissor-latch mechanism','Revised linkage and motion parameters']}
 OUTCOMES={'card':['Card remains on mat','Card not retained','Card seated in holder'], 'tank':['Approach pose unreachable','Cube remains in tank','Cube delivered to tray']}
 PHASE={'pick':'Pick up card','place':'Place in holder','enter':'Approach tank','catch':'Reach and latch','lift':'Raise and check','deliver':'Lift and deliver','retry':'Shift and retry','end':'Trial ended'}
 
@@ -49,7 +49,7 @@ def comparison(task):
   for j,(p,z,meta,condition,audit) in enumerate(zip(folders,records,metas,conditions,audits)):
    x=32+j*spacing;study=meta['study'];idx=min(len(z['qpos'])-1,max(0,int(np.searchsorted(z['time'],t,side='right'))-1));idx-=idx%2
    shot=Image.open(p/'cad-scene/frames'/f'{idx:04d}.png').convert('RGB');assert shot.size==(width,684);im.paste(shot,(x,234));dr=ImageDraw.Draw(im)
-   label={'stock':'Stock fingers','initial':'Initial design','coopt':'Evaluated revision'}[condition]
+   label={'stock':'Stock fingers','initial':'Early latched design' if task=='tank' else 'Initial design','coopt':'Revised latched design' if task=='tank' else 'Evaluated revision'}[condition]
    txt(dr,(x,128),label,28,bold=True)
    txt(dr,(x,170),f"{study['successes']}/40 successful trials",24,BLUE if condition!='stock' else MUTED)
    txt(dr,(x,204),f"{study['per_hour']:.1f} successful tasks/hour",19,MUTED)
@@ -59,7 +59,7 @@ def comparison(task):
    txt(dr,(x,969),label,23,(GREEN if meta['replay']['success'] else GOLD) if ended else BLUE)
    if ended:txt(dr,(x+width,973),'HELD',16,MUTED,anchor='ra')
   dr.line((32,1020,1888,1020),fill=LINE,width=2)
-  note='Initial card design: 20/40; fabrication CAD was not available at that revision.' if task=='card' else 'Full historical CAD follows recorded poses. Rates use all 40 test placements; 10 s reset included.'
+  note='Initial card design: 20/40; fabrication CAD was not available at that revision.' if task=='card' else 'Both task-specific designs include a latch. Rates: 40 test placements per condition; 10 s reset.'
   txt(dr,(32,1036),note,20,MUTED)
   return im
  proc=encoder(OUT/f'{task}-cad-comparison.mp4')
@@ -83,7 +83,7 @@ def comparison(task):
     sources.append({'path':str(p/'full-cad.pkl'),'sha256':sha(p/'full-cad.pkl')})
   else:e['not_rendered']='The historical initial card revision predates fabrication CAD. No later geometry is substituted.'
   evidence.append(e)
- result={'task':task,'sources':sources,'conditions':evidence,'render':{'revision':2,'fps':25,'speed':2,'engine':'Blender 4.5.3 Cycles, 48 samples, CUDA; source meshes from the exact historical CAD revision.','geometry':'Complete historical mechanism CAD and original robot visual meshes, including gripper housing, carriages and stock fingers.','display_changes':'Materials, transparent tank walls, water-level guide, lighting and cameras only. Full mechanism geometry follows the recorded body poses. Coils track both seats; flexible finger geometry follows simulated pad motion. The card stand pedestal is the display-only support from the paper scene illustration.','timing':'Shared elapsed simulation time; completed trials held. Two seconds of final hold.','selection':'First held-out placement for which initial fails and evaluated revision succeeds. Selected to illustrate the difference.','metrics':'All 40 held-out trials, same world and 100-episode search budget; throughput includes 10 s reset.','limits':'Rendering completeness and recorded pivot checks do not certify manufacturability, strength or physical success. The early card design has no fabrication CAD and is not rendered.','controller':'Parametric throughput programs; distinct from the archived graph execution in recovery.json.'}}
+ result={'task':task,'sources':sources,'conditions':evidence,'render':{'revision':3,'fps':25,'speed':2,'engine':'Blender 4.5.3 Cycles, 48 samples, CUDA; source meshes from the exact historical CAD revision.','geometry':'Complete historical mechanism CAD and original robot visual meshes, including gripper housing, carriages and stock fingers.','display_changes':'Materials, transparent tank walls, water-level guide, lighting and cameras only. Full mechanism geometry follows the recorded body poses. Coils track both seats; flexible finger geometry follows simulated pad motion. The card stand pedestal is the display-only support from the paper scene illustration.','timing':'Shared elapsed simulation time; completed trials held. Two seconds of final hold.','selection':'First held-out placement for which initial fails and evaluated revision succeeds. Selected to illustrate the difference.','metrics':'All 40 held-out trials, same world and 100-episode search budget; throughput includes 10 s reset.','limits':'Rendering completeness and recorded pivot checks do not certify manufacturability, strength or physical success. The early card design has no fabrication CAD and is not rendered.','design_history':'The tank initial condition already includes a latch. It is not the scissor-only design stage.','controller':'Parametric throughput programs; distinct from the archived graph execution in recovery.json.'}}
  (OUT/f'{task}-cad-comparison.json').write_text(json.dumps(result,indent=2)+'\n')
  print('Rendered complete CAD comparison',task,flush=True)
 

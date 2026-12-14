@@ -13,6 +13,7 @@ bpy.ops.wm.read_factory_settings(use_empty=True);sc=bpy.context.scene;sc.render.
 for d in prefs.devices:d.use=d.type=='CUDA'
 sc.cycles.device='GPU';sc.cycles.samples=samples;sc.cycles.use_denoising=True;sc.cycles.denoiser='OPENIMAGEDENOISE';sc.cycles.denoising_use_gpu=True;sc.cycles.transparent_max_bounces=24;sc.cycles.max_bounces=6;sc.render.use_persistent_data=True
 sc.view_settings.view_transform='Standard';sc.render.resolution_x=920 if task=='card' else 608;sc.render.resolution_y=684;sc.render.resolution_percentage=100
+sc.render.resolution_x,sc.render.resolution_y=job.get('resolution',[sc.render.resolution_x,sc.render.resolution_y])
 sc.render.image_settings.file_format='PNG';sc.render.image_settings.color_mode='RGB';sc.render.film_transparent=False
 world=bpy.data.worlds.new('Studio');world.use_nodes=True;world.node_tree.nodes['Background'].inputs[0].default_value=(.82,.87,.94,1);world.node_tree.nodes['Background'].inputs[1].default_value=.62;sc.world=world
 palette={'polymer':('#b7c5cc',.48,0),'mount':('#788b98',.42,0),'steel':('#aab4be',.27,.75),'output':('#326e9e',.4,0),'housing':('#242d34',.4,.2),'arm':('#e7e9e9',.38,.05),'fixture':('#81939c',.6,0),'table':('#c3b59d',.7,0),'floor':('#e5e7e9',.8,0),'mat':('#364c5a',.68,0),'object':('#e4a238',.43,0),'tankbase':('#a3bbc6',.5,0),'tray':('#ad9272',.6,0),'glass':('#93bccc',.4,0),'water':('#5c9cbe',.4,0)}
@@ -34,6 +35,8 @@ for s in job['springs']:
 cam=bpy.data.cameras.new('Camera');cam.type='ORTHO';co=bpy.data.objects.new('Camera',cam);sc.collection.objects.link(co);sc.camera=co
 center=np.array([.55,-.22,.825]) if task=='card' else np.array([.2,-.64,.44]);az=320 if task=='card' else 196;el=28 if task=='card' else 10
 cam.ortho_scale=.44 if task=='card' else 1.05
+if 'camera' in job:
+ center=np.array(job['camera']['center']);az=job['camera']['az'];el=job['camera']['el'];cam.ortho_scale=job['camera']['scale']
 if 'CAM_AZ' in os.environ:az=float(os.environ['CAM_AZ'])
 if 'CAM_EL' in os.environ:el=float(os.environ['CAM_EL'])
 if 'CAM_SCALE' in os.environ:cam.ortho_scale=float(os.environ['CAM_SCALE'])
