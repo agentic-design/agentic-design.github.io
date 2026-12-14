@@ -27,13 +27,14 @@
   <link rel="stylesheet" href="assets/viewer.css">
   <link rel="stylesheet" href="assets/method.css">
   <link rel="stylesheet" href="assets/verification.css">
+  <link rel="stylesheet" href="assets/iterations.css">
   <script type="module" src="assets/app.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <nav class="nav" aria-label="Main navigation">
-      <div class="nav-links"><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#verification">Verification</a><a href="#tasks">Videos</a><a href="#explore">3D models</a><a href="#results">Results</a><a href="assets/paper/agccd.pdf">Paper ↗</a></div>
+      <div class="nav-links"><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#verification">Verification</a><a href="#iterations">Revisions</a><a href="#tasks">Videos</a><a href="#explore">3D models</a><a href="#results">Results</a><a href="assets/paper/agccd.pdf">Paper ↗</a></div>
     </nav>
   </header>
   <main id="main">
@@ -135,6 +136,39 @@
       </figure>
       <p class="verification-all"><a href="assets/verification/verification-figures.zip" download>Download all 14 figures and their source records ↓</a></p>
       <noscript><p>Use the complete figure download to browse every verification example without JavaScript.</p></noscript>
+    </section>
+
+    <section class="section container" id="iterations" aria-labelledby="iterations-title">
+      <div class="section-heading"><h2 id="iterations-title">Design and controller revisions</h2><p>Compare stock fingers, an initial task-specific mechanism, and an evaluated revision on the same object placement. Then step through a recorded controller recovery to see how feedback changes the next action.</p></div>
+      <div class="iteration-picker" role="group" aria-label="Comparison task"><button type="button" data-comparison="tank" aria-pressed="true" aria-controls="iteration-comparison">Water retrieval</button><button type="button" data-comparison="card" aria-pressed="false" aria-controls="iteration-comparison">Card pickup</button></div>
+      <figure id="iteration-comparison">
+        <video id="iteration-video" controls muted playsinline preload="none" data-src="assets/iterations/tank-comparison.mp4" poster="assets/iterations/tank-comparison.webp" width="1920" height="1080" aria-label="Water retrieval: stock fingers, initial design, and evaluated revision, at twice real time"></video>
+        <figcaption><h3 id="iteration-title">Water retrieval</h3><p id="iteration-description">The extension mechanism reaches into the tank while the gripper carriages remain above water. In this placement, stock fingers cannot reach the commanded approach pose; the initial mechanism leaves the cube in the tank, while the evaluated revision delivers it to the tray.</p></figcaption>
+        <div class="iteration-metrics" aria-label="Successes across all 40 held-out placements"><div><span>Stock fingers</span><strong data-iteration-score="0">0 / 40</strong></div><div><span>Initial design</span><strong data-iteration-score="1">8 / 40</strong></div><div><span>Evaluated revision</span><strong data-iteration-score="2">21 / 40</strong></div></div>
+        <p class="iteration-change" id="iteration-change">The revision combines a later linkage design with revised approach, actuation, and lifting parameters. It also permits two retries; the selected successful replay does not use that branch.</p>
+        <p class="iteration-note">Rates include all 40 held-out placements under the same world and policy-search budget. The replay is the first placement where the initial design fails and the revision succeeds, selected to illustrate the difference. Simulation geometry includes simplified collision shapes. Playback is 2× with a shared clock; completed trials hold their final pose. These comparisons do not establish global optimality or isolate the effect of each revision.</p>
+        <div class="iteration-downloads"><a data-iteration-download="mp4" href="assets/iterations/tank-comparison.mp4" download>Video ↓</a><a data-iteration-download="png" href="assets/iterations/tank-comparison.png" download>Figure PNG ↓</a><a data-iteration-download="pdf" href="assets/iterations/tank-comparison.pdf" download>Figure PDF ↓</a><a data-iteration-download="json" href="assets/iterations/tank-comparison.json" download>Trials &amp; sources ↓</a></div>
+      </figure>
+      <figure class="recovery-figure" aria-labelledby="recovery-title">
+        <div class="recovery-heading"><h3 id="recovery-title">Controller recovery after a missed grasp</h3><p>A fixed sequence proceeds after the grasp. The feedback graph checks whether the cube rose, and can open, shift, and try again. Select a recorded configuration to follow the executed branch.</p></div>
+        <div class="recovery-layout">
+          <a id="recovery-full" href="assets/iterations/recovery-3.png" target="_blank" rel="noopener" aria-label="Open the selected CAD rendering at full resolution"><img id="recovery-image" src="assets/iterations/recovery-3.webp" width="900" height="1394" loading="lazy" alt="The retrieval mechanism retracts after a missed grasp; the cube remains at the bottom of the tank."></a>
+          <div class="recovery-detail">
+            <div class="recovery-readout" aria-live="polite"><span id="recovery-number">03 / 07</span><h4 id="recovery-step-title">Check: cube did not rise</h4><p id="recovery-description">The empty result selects the retry branch.</p></div>
+            <svg class="recovery-graph" viewBox="0 0 600 270" role="img" aria-labelledby="recovery-graph-title recovery-graph-desc"><title id="recovery-graph-title">Water retrieval controller</title><desc id="recovery-graph-desc">Enter, catch, then raise and check. An empty grasp goes to retry and back to catch. A caught cube goes to deliver. The active recorded node is highlighted.</desc><defs><marker id="recovery-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke"/></marker></defs>
+              <g fill="none" stroke="#8b99a5" stroke-width="2" marker-end="url(#recovery-arrow)"><path d="M 140 62 H 224"/><path d="M 354 62 H 438"/><path data-recovery-edge="empty" d="M 503 88 V 135 H 289 V 176"/><path data-recovery-edge="retry" d="M 224 203 H 190 V 62 H 224"/><path data-recovery-edge="caught" d="M 568 62 H 587 V 203 H 568"/></g>
+              <text x="343" y="124" class="graph-label">empty → retry</text><text x="486" y="163" class="graph-label">caught</text>
+              <g data-recovery-node="enter"><rect x="10" y="35" width="130" height="54" rx="5"/><text x="75" y="68">enter</text></g><g data-recovery-node="catch"><rect x="224" y="35" width="130" height="54" rx="5"/><text x="289" y="68">catch</text></g><g data-recovery-node="raise" class="active"><rect x="438" y="35" width="130" height="54" rx="5"/><text x="503" y="68">raise / check</text></g><g data-recovery-node="retry"><rect x="224" y="176" width="130" height="54" rx="5"/><text x="289" y="209">retry</text></g><g data-recovery-node="deliver"><rect x="438" y="176" width="130" height="54" rx="5"/><text x="503" y="209">deliver</text></g>
+            </svg>
+            <div class="recovery-values"><p>Recorded time <strong id="recovery-time">25.64 s</strong></p><p>Cube rise <strong id="recovery-height">0.0 mm</strong></p></div>
+            <label class="recovery-slider-label" for="recovery-step">Recorded configuration</label><input id="recovery-step" type="range" min="0" max="6" step="1" value="2" aria-valuetext="3 of 7: Check: cube did not rise">
+            <div class="recovery-steps" role="group" aria-label="Recorded recovery configurations"><button type="button" data-recovery-step="0" aria-pressed="false">1 · Lower</button><button type="button" data-recovery-step="1" aria-pressed="false">2 · Miss</button><button type="button" data-recovery-step="2" aria-pressed="true">3 · Check</button><button type="button" data-recovery-step="3" aria-pressed="false">4 · Shift</button><button type="button" data-recovery-step="4" aria-pressed="false">5 · Catch</button><button type="button" data-recovery-step="5" aria-pressed="false">6 · Check</button><button type="button" data-recovery-step="6" aria-pressed="false">7 · Deliver</button></div>
+          </div>
+        </div>
+        <figcaption>CAD renders of seven configurations from one archived graph execution, separate from the matched comparison above. The height check uses a simulator-state camera stub with a 30 mm cube-rise threshold. The diagram shows the task path; error and abort branches are included in the downloadable graph. The video presents these configurations as a storyboard, with each held for three seconds.</figcaption>
+        <div class="iteration-downloads"><a href="assets/iterations/controller-recovery.mp4" download>Recovery video ↓</a><a href="assets/iterations/controller-recovery.pdf" download>Figure PDF ↓</a><a href="assets/iterations/controller-graph.json" download>Full controller graph ↓</a><a href="assets/iterations/recovery-trace.csv" download>Recorded trace ↓</a><a href="assets/iterations/recovery.json" download>Sources ↓</a></div>
+        <noscript><p>The rendering above shows the empty-grasp check. Download the recovery video to view all seven configurations.</p></noscript>
+      </figure>
     </section>
 
     <section class="section task-section" id="tasks" aria-labelledby="tasks-title">

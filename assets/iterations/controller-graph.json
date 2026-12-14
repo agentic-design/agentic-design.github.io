@@ -1,0 +1,479 @@
+{
+ "version": 3,
+ "meta": {
+  "name": "tank_fishing",
+  "description": "Lower into the tank, close (reach and latch), open part way (raise), look whether the cube came along, shift and try again if it is empty, lift out, carry to the tray, open.",
+  "motion_program": "lower -> close -> part open -> lift -> carry -> open"
+ },
+ "nodes": {
+  "enter": {
+   "type": "subgraph",
+   "ref": "enter_sg"
+  },
+  "catch": {
+   "type": "subgraph",
+   "ref": "catch_sg"
+  },
+  "raise": {
+   "type": "subgraph",
+   "ref": "raise_sg"
+  },
+  "retry": {
+   "type": "subgraph",
+   "ref": "retry_sg"
+  },
+  "deliver": {
+   "type": "subgraph",
+   "ref": "deliver_sg"
+  },
+  "done": {
+   "type": "end",
+   "status": "success"
+  },
+  "abort": {
+   "type": "end",
+   "status": "failure",
+   "recovery": [
+    {
+     "tool": "gripper.open",
+     "inputs": {
+      "steps": 25,
+      "phase": "recovery"
+     }
+    }
+   ]
+  }
+ },
+ "edges": [
+  [
+   "START",
+   "enter"
+  ]
+ ],
+ "conditional_edges": {
+  "enter": {
+   "router_field": "exit",
+   "mapping": {
+    "done": "catch",
+    "error": "abort"
+   }
+  },
+  "catch": {
+   "router_field": "exit",
+   "mapping": {
+    "latched": "raise",
+    "blocked": "retry",
+    "give_up": "abort",
+    "error": "abort"
+   }
+  },
+  "raise": {
+   "router_field": "exit",
+   "mapping": {
+    "caught": "deliver",
+    "empty": "retry",
+    "give_up": "abort",
+    "error": "abort"
+   }
+  },
+  "retry": {
+   "router_field": "exit",
+   "mapping": {
+    "done": "catch",
+    "error": "abort"
+   }
+  },
+  "deliver": {
+   "router_field": "exit",
+   "mapping": {
+    "done": "done",
+    "error": "abort"
+   }
+  }
+ },
+ "subgraphs": {
+  "enter_sg": {
+   "skill": "tank.enter",
+   "inputs": {},
+   "outputs": {},
+   "nodes": {
+    "settle": {
+     "type": "tool",
+     "tool": "gripper.open",
+     "inputs": {
+      "steps": 30,
+      "phase": "settle"
+     }
+    },
+    "approach": {
+     "type": "tool",
+     "tool": "arm.plan",
+     "inputs": {
+      "pose": "over",
+      "phase": "approach"
+     }
+    },
+    "lower": {
+     "type": "tool",
+     "tool": "arm.line",
+     "inputs": {
+      "pose": "grasp",
+      "mode": "cartesian",
+      "phase": "lower"
+     }
+    },
+    "done": {
+     "type": "noop"
+    }
+   },
+   "edges": [
+    [
+     "START",
+     "settle"
+    ],
+    [
+     "settle",
+     "approach"
+    ],
+    [
+     "approach",
+     "lower"
+    ],
+    [
+     "lower",
+     "done"
+    ],
+    [
+     "done",
+     "END"
+    ]
+   ],
+   "conditional_edges": {},
+   "exit": {
+    "router_field": null,
+    "success_values": [
+     "done"
+    ]
+   },
+   "on_error": "error"
+  },
+  "catch_sg": {
+   "skill": "tank.catch",
+   "inputs": {},
+   "outputs": {},
+   "nodes": {
+    "reach": {
+     "type": "tool",
+     "tool": "gripper.close",
+     "inputs": {
+      "steps": 200,
+      "phase": "reach_down"
+     }
+    },
+    "hold": {
+     "type": "tool",
+     "tool": "robot.wait",
+     "inputs": {
+      "steps": 40,
+      "phase": "latched"
+     }
+    },
+    "where": {
+     "type": "tool",
+     "tool": "sense.gripper",
+     "inputs": {}
+    },
+    "check": {
+     "type": "tool",
+     "tool": "tank.reach_check",
+     "inputs": {
+      "opening_end_mm": {
+       "$ref": "where.opening_end_mm"
+      }
+     }
+    },
+    "latched": {
+     "type": "noop"
+    },
+    "blocked": {
+     "type": "noop"
+    },
+    "give_up": {
+     "type": "noop"
+    }
+   },
+   "edges": [
+    [
+     "START",
+     "reach"
+    ],
+    [
+     "reach",
+     "hold"
+    ],
+    [
+     "hold",
+     "where"
+    ],
+    [
+     "where",
+     "check"
+    ],
+    [
+     "latched",
+     "END"
+    ],
+    [
+     "blocked",
+     "END"
+    ],
+    [
+     "give_up",
+     "END"
+    ]
+   ],
+   "conditional_edges": {
+    "check": {
+     "router_field": "route",
+     "mapping": {
+      "latched": "latched",
+      "blocked": "blocked",
+      "give_up": "give_up"
+     }
+    }
+   },
+   "exit": {
+    "router_field": null,
+    "success_values": [
+     "latched",
+     "blocked",
+     "give_up"
+    ]
+   },
+   "on_error": "error"
+  },
+  "raise_sg": {
+   "skill": "tank.raise",
+   "inputs": {},
+   "outputs": {},
+   "nodes": {
+    "pull": {
+     "type": "tool",
+     "tool": "gripper.command",
+     "inputs": {
+      "setpoint": "carry",
+      "steps": 200,
+      "phase": "pull_up"
+     }
+    },
+    "hold": {
+     "type": "tool",
+     "tool": "robot.wait",
+     "inputs": {
+      "steps": 30,
+      "phase": "pull_up"
+     }
+    },
+    "look": {
+     "type": "tool",
+     "tool": "perception.cube_raised",
+     "inputs": {}
+    },
+    "check": {
+     "type": "tool",
+     "tool": "tank.catch_check",
+     "inputs": {
+      "raised_mm": {
+       "$ref": "look.raised_mm"
+      }
+     }
+    },
+    "caught": {
+     "type": "noop"
+    },
+    "empty": {
+     "type": "noop"
+    },
+    "give_up": {
+     "type": "noop"
+    }
+   },
+   "edges": [
+    [
+     "START",
+     "pull"
+    ],
+    [
+     "pull",
+     "hold"
+    ],
+    [
+     "hold",
+     "look"
+    ],
+    [
+     "look",
+     "check"
+    ],
+    [
+     "caught",
+     "END"
+    ],
+    [
+     "empty",
+     "END"
+    ],
+    [
+     "give_up",
+     "END"
+    ]
+   ],
+   "conditional_edges": {
+    "check": {
+     "router_field": "route",
+     "mapping": {
+      "caught": "caught",
+      "empty": "empty",
+      "give_up": "give_up"
+     }
+    }
+   },
+   "exit": {
+    "router_field": null,
+    "success_values": [
+     "caught",
+     "empty",
+     "give_up"
+    ]
+   },
+   "on_error": "error"
+  },
+  "retry_sg": {
+   "skill": "tank.retry",
+   "inputs": {},
+   "outputs": {},
+   "nodes": {
+    "release": {
+     "type": "tool",
+     "tool": "gripper.open",
+     "inputs": {
+      "steps": 200,
+      "phase": "reopen"
+     }
+    },
+    "shift": {
+     "type": "tool",
+     "tool": "arm.search",
+     "inputs": {}
+    },
+    "done": {
+     "type": "noop"
+    }
+   },
+   "edges": [
+    [
+     "START",
+     "release"
+    ],
+    [
+     "release",
+     "shift"
+    ],
+    [
+     "shift",
+     "done"
+    ],
+    [
+     "done",
+     "END"
+    ]
+   ],
+   "conditional_edges": {},
+   "exit": {
+    "router_field": null,
+    "success_values": [
+     "done"
+    ]
+   },
+   "on_error": "error"
+  },
+  "deliver_sg": {
+   "skill": "tank.deliver",
+   "inputs": {},
+   "outputs": {},
+   "nodes": {
+    "lift": {
+     "type": "tool",
+     "tool": "arm.line",
+     "inputs": {
+      "pose": "out",
+      "mode": "cartesian",
+      "phase": "lift_out"
+     }
+    },
+    "carry": {
+     "type": "tool",
+     "tool": "arm.plan",
+     "inputs": {
+      "pose": "tray",
+      "held": "cube",
+      "phase": "carry"
+     }
+    },
+    "release": {
+     "type": "tool",
+     "tool": "gripper.open",
+     "inputs": {
+      "steps": 200,
+      "phase": "release"
+     }
+    },
+    "wait": {
+     "type": "tool",
+     "tool": "robot.wait",
+     "inputs": {
+      "steps": 80,
+      "phase": "after"
+     }
+    },
+    "done": {
+     "type": "noop"
+    }
+   },
+   "edges": [
+    [
+     "START",
+     "lift"
+    ],
+    [
+     "lift",
+     "carry"
+    ],
+    [
+     "carry",
+     "release"
+    ],
+    [
+     "release",
+     "wait"
+    ],
+    [
+     "wait",
+     "done"
+    ],
+    [
+     "done",
+     "END"
+    ]
+   ],
+   "conditional_edges": {},
+   "exit": {
+    "router_field": null,
+    "success_values": [
+     "done"
+    ]
+   },
+   "on_error": "error"
+  }
+ }
+}

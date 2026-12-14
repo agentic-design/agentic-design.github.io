@@ -120,3 +120,27 @@ PYTHONPATH=. .venv/bin/python website/scripts/render_verification.py compose
 ```
 
 The CAD preparation step caches trusted local meshes under `outputs/verification_visuals/`. Remove an individual case cache to regenerate it after changing CAD. Blender Cycles renders the actual mesh geometry; Matplotlib composes the labels, measurements and plots. Each figure's JSON records the exact input file hashes. Existing research reports and paper assets are not overwritten.
+
+## Design revisions and controller recovery
+
+The **Design and controller revisions** section (`#iterations`) adds two 1920 × 1080 comparisons and one controller storyboard. Card pickup reports 0/40 → 20/40 → 37/40 successes; water retrieval reports 0/40 → 8/40 → 21/40. These are the three conditions in `docs/ablation_data/throughput.json`, not consecutive single-trial optimization scores. The endpoint is an evaluated revision, not a claimed global optimum.
+
+The comparison videos replay historical test placements with the saved world, mechanism, and selected policy parameters. They use the first placement where the initial mechanism fails and the evaluated revision succeeds (card placement 0; tank placement 6). All six replay outcomes match the historical logs. Rates come from all 40 held-out placements; all three conditions use the same world and 100-episode policy-search budget. Videos run at 2× on a shared clock, hold completed trials, and show historical simulation geometry (including simplified collision proxies), not full fabrication CAD. Colors, transparent tank walls, background, cameras, and inactive-arm visibility are presentation changes only. The stock water-retrieval trial fails at an unreachable approach pose; it is not an underwater grasp attempt.
+
+The seven selectable recovery configurations use the archived `scissor_latch_policy_record.npz` and its full controller graph. The CAD renders show a missed grasp, an empty height check, a 25 mm shift, and a successful second grasp and delivery. The camera check reads simulator state with a 30 mm cube-rise threshold. This graph execution is separate from the throughput comparison; the selected successful throughput replay does not take a retry. The downloadable video holds each recorded configuration for three seconds; it is a storyboard rather than continuous motion. The displayed task path omits error, give-up and abort branches; the complete graph is downloadable.
+
+`assets/iterations/` includes MP4s, PNG/WebP/PDF figures, seven CAD stills, the full graph, the recorded height trace, source hashes, selected episodes, and all 40 test records for each comparison condition. `assets/iterations.js` links configuration selection, the highlighted graph node, and recorded measurements. Native video controls, keyboard navigation and a range input are supported.
+
+Reproduce from the research repository root with its installed Python environment and FFmpeg:
+
+```bash
+.venv/bin/python website/scripts/record_iterations.py card stock 0
+.venv/bin/python website/scripts/record_iterations.py card initial 0
+.venv/bin/python website/scripts/record_iterations.py card coopt 0
+.venv/bin/python website/scripts/record_iterations.py tank stock 6
+.venv/bin/python website/scripts/record_iterations.py tank initial 6
+.venv/bin/python website/scripts/record_iterations.py tank coopt 6
+.venv/bin/python website/scripts/render_iterations.py all
+```
+
+Replay preparation uses detached historical worktrees and relocates stale mesh file references without changing physical parameters. The renderer uses MuJoCo EGL for the comparisons and the existing seven `outputs/figures_work/jobs/recovery_*/clean.png` CAD renders for the recovery sequence.

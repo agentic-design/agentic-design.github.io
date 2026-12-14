@@ -1,0 +1,106 @@
+{
+  "steps": [
+    {
+      "node": "enter",
+      "title": "Lower into tank",
+      "description": "Approach the cube with the mechanism extended.",
+      "index": 405,
+      "time_s": 16.24,
+      "cube_raised_mm": 0.0,
+      "image": "recovery-1.webp"
+    },
+    {
+      "node": "catch",
+      "title": "First grasp misses",
+      "description": "The jaws close beside the cube.",
+      "index": 505,
+      "time_s": 20.24,
+      "cube_raised_mm": 0.0,
+      "image": "recovery-2.webp"
+    },
+    {
+      "node": "raise",
+      "title": "Check: cube did not rise",
+      "description": "The empty result selects the retry branch.",
+      "index": 640,
+      "time_s": 25.64,
+      "cube_raised_mm": 0.0,
+      "image": "recovery-3.webp"
+    },
+    {
+      "node": "retry",
+      "title": "Open and shift 25 mm",
+      "description": "Reposition laterally before another grasp.",
+      "index": 768,
+      "time_s": 30.76,
+      "cube_raised_mm": 0.0,
+      "image": "recovery-4.webp"
+    },
+    {
+      "node": "catch",
+      "title": "Second grasp latches",
+      "description": "The jaws now close around the cube.",
+      "index": 888,
+      "time_s": 35.56,
+      "cube_raised_mm": 9.53,
+      "image": "recovery-5.webp"
+    },
+    {
+      "node": "raise",
+      "title": "Check: cube rises",
+      "description": "The caught result selects delivery.",
+      "index": 1003,
+      "time_s": 40.16,
+      "cube_raised_mm": 209.77,
+      "image": "recovery-6.webp"
+    },
+    {
+      "node": "deliver",
+      "title": "Lift, carry and release",
+      "description": "Place the cube in the receiving tray.",
+      "index": 1554,
+      "time_s": 62.2,
+      "cube_raised_mm": 399.0,
+      "image": "recovery-7.webp"
+    }
+  ],
+  "sources": [
+    {
+      "path": "outputs/figures_work/frozen/scissor_latch_policy_record.npz",
+      "sha256": "1711d7a49a487748bf1f2946ee6ad15ae0175e53bc7cbc35191489bad7e60669"
+    },
+    {
+      "path": "outputs/figures_work/jobs/recovery_1/clean.png",
+      "sha256": "729768932266afead4cf6eb3b3aba791442123d3a521eea5a13fb4de45783e5e"
+    },
+    {
+      "path": "outputs/figures_work/jobs/recovery_2/clean.png",
+      "sha256": "3ae11f0e94ebfa3e8689654541ca1f392e9b4473cb404bd8dd8117e38f60aa51"
+    },
+    {
+      "path": "outputs/figures_work/jobs/recovery_3/clean.png",
+      "sha256": "cf5b5d5ca03a2a4955f301925a287e1f064dc6dbd81247c67d7f97be04e7d529"
+    },
+    {
+      "path": "outputs/figures_work/jobs/recovery_4/clean.png",
+      "sha256": "e0900220147a9fb55aeacf8abf1b98978aff740180c99051239c686d3675da5f"
+    },
+    {
+      "path": "outputs/figures_work/jobs/recovery_5/clean.png",
+      "sha256": "caed6366ebffa307a776fb77b31d1e1750f4cc9e68e48537f1cbd36fd2046572"
+    },
+    {
+      "path": "outputs/figures_work/jobs/recovery_6/clean.png",
+      "sha256": "e4b6f84ef7e5310bcfc51072e42304caaf262461b8c6e5fcef16880da428f9bd"
+    },
+    {
+      "path": "outputs/figures_work/jobs/recovery_7/clean.png",
+      "sha256": "2b301c91cb19c1b4ad19ee7e05ac77203f3edd206b5d887f4ad04a14aa481523"
+    },
+    {
+      "path": "outputs/figures_work/frozen/scissor_latch_graph.json",
+      "sha256": "7f851dfa1cccd8f9b3e029f81162d80e2c970216bab7818352137c34eab79186"
+    }
+  ],
+  "note": "Actual CAD renders of archived recorded configurations, held for 3 seconds each, not continuous motion. This is a separate graph experiment from the matched throughput comparisons. Camera check is a simulator-state stub using a 30 mm cube-rise threshold. Displayed task path omits error, give-up and abort branches; full graph is included."
+}

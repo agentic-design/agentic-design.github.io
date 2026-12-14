@@ -1,3 +1,4 @@
+import { setupIterations } from './iterations.js';
 import { setupVerification } from './verification.js';
 import { tasks, mechanisms } from './data.js';
 import { setupMethodFigure } from './method.js';
@@ -233,3 +234,5 @@ $('#copy-citation').addEventListener('click', async () => {
 });
 
 setupVerification();
+
+setupIterations();
