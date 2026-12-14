@@ -6,8 +6,8 @@ const comparisons = {
   },
   card: {
     title: 'Card pickup and placement', scores: [0, 20, 37],
-    description: 'A slider-crank fingernail mechanism sweeps under the card and tips it into a grasp. In this placement, stock fingers and the initial mechanism leave the card on the mat; the evaluated revision picks it up and seats it in the holder.',
-    change: 'The evaluated revision uses a strengthened mechanism and revised approach offset, standoff, closure, and placement parameters. The comparison evaluates the combined design and controller changes.',
+    description: 'A slider-crank fingernail mechanism sweeps under the card and tips it into a grasp. The video shows stock fingers leaving the card on the mat and the evaluated revision picking it up and seating it in the holder.',
+    change: 'The initial design scored 20/40 but predates fabrication CAD, so it is omitted from the video. The evaluated revision has a 49-part CAD assembly and revised approach, closure, and placement parameters.',
   },
 };
 const $ = selector => document.querySelector(selector);
@@ -30,13 +30,13 @@ export function setupIterations() {
     if (id === current) return;
     current = id;
     const item = comparisons[id]; const video = $('#iteration-video');
-    video.pause(); video.poster = `assets/iterations/${id}-comparison.webp`;
-    video.dataset.src = `assets/iterations/${id}-comparison.mp4`; video.src = video.dataset.src; video.load();
-    video.setAttribute('aria-label', `${item.title}: stock fingers, initial design, and evaluated revision, at twice real time`);
+    video.pause(); video.poster = `assets/iterations/${id}-cad-comparison.webp`;
+    video.dataset.src = `assets/iterations/${id}-cad-comparison.mp4`; video.src = video.dataset.src; video.load();
+    video.setAttribute('aria-label', `${item.title}: ${id === 'card' ? 'stock fingers and evaluated revision' : 'stock fingers, initial design, and evaluated revision'}, complete CAD at twice real time`);
     $('#iteration-title').textContent = item.title; $('#iteration-description').textContent = item.description; $('#iteration-change').textContent = item.change;
     comparisonsButtons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
     document.querySelectorAll('[data-iteration-score]').forEach((e,i) => { e.textContent = `${item.scores[i]} / 40`; });
-    document.querySelectorAll('[data-iteration-download]').forEach(link => { link.href = `assets/iterations/${id}-comparison.${link.dataset.iterationDownload}`; });
+    document.querySelectorAll('[data-iteration-download]').forEach(link => { link.href = `assets/iterations/${id}-cad-comparison.${link.dataset.iterationDownload}`; });
   };
   comparisonsButtons.forEach(button => button.addEventListener('click', () => selectComparison(button)));
   keyboardGroup(comparisonsButtons, selectComparison);

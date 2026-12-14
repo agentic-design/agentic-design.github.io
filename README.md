@@ -123,15 +123,17 @@ The CAD preparation step caches trusted local meshes under `outputs/verification
 
 ## Design revisions and controller recovery
 
-The **Design and controller revisions** section (`#iterations`) adds two 1920 × 1080 comparisons and one controller storyboard. Card pickup reports 0/40 → 20/40 → 37/40 successes; water retrieval reports 0/40 → 8/40 → 21/40. These are the three conditions in `docs/ablation_data/throughput.json`, not consecutive single-trial optimization scores. The endpoint is an evaluated revision, not a claimed global optimum.
+The **Design and controller revisions** section (`#iterations`) compares stock fingers with task-specific mechanisms on matched held-out placements. Success rates remain 0/40 → 20/40 → 37/40 for card pickup and 0/40 → 8/40 → 21/40 for water retrieval, as reported in `docs/ablation_data/throughput.json`. These are three evaluated conditions, not consecutive single-trial optimization scores or a global optimum.
 
-The comparison videos replay historical test placements with the saved world, mechanism, and selected policy parameters. They use the first placement where the initial mechanism fails and the evaluated revision succeeds (card placement 0; tank placement 6). All six replay outcomes match the historical logs. Rates come from all 40 held-out placements; all three conditions use the same world and 100-episode policy-search budget. Videos run at 2× on a shared clock, hold completed trials, and show historical simulation geometry (including simplified collision proxies), not full fabrication CAD. Colors, transparent tank walls, background, cameras, and inactive-arm visibility are presentation changes only. The stock water-retrieval trial fails at an unreachable approach pose; it is not an underwater grasp attempt.
+The replacement comparison videos render **complete historical CAD** in Blender Cycles: 46 parts for the initial retrieval assembly, 95 for its M2.5/625-bearing revision, and 49 for the evaluated card mechanism. Original robot visual meshes supply the motor housing, carriages, and stock fingers. Every rigid part is bound to a recorded simulation body; unresolved bindings fail the export. Springs follow both recorded seats, with unchanged wire diameter; the retrieval fingers follow the simulated compliant pad displacement. This restores the visual assembly without modifying contact geometry, dynamics, or outcomes. The card stand pedestal is the display-only support used in the paper scene illustration; the historical contact model fixes the holder surfaces to world.
 
-The seven selectable recovery configurations use the archived `scissor_latch_policy_record.npz` and its full controller graph. The CAD renders show a missed grasp, an empty height check, a 25 mm shift, and a successful second grasp and delivery. The camera check reads simulator state with a 30 mm cube-rise threshold. This graph execution is separate from the throughput comparison; the selected successful throughput replay does not take a retry. The downloadable video holds each recorded configuration for three seconds; it is a storyboard rather than continuous motion. The displayed task path omits error, give-up and abort branches; the complete graph is downloadable.
+The first comparison videos used the collision export, which omitted structural and visual-only parts. Those videos have been withdrawn and removed from the site assets. They are replaced by `*-cad-comparison.mp4` and the corresponding figures. The early card commit (`e27d307`) predates fabrication CAD; its 20/40 result is retained in the table and source data, but that assembly is not rendered and no later CAD is substituted. The card video therefore has two panels; retrieval has three.
 
-`assets/iterations/` includes MP4s, PNG/WebP/PDF figures, seven CAD stills, the full graph, the recorded height trace, source hashes, selected episodes, and all 40 test records for each comparison condition. `assets/iterations.js` links configuration selection, the highlighted graph node, and recorded measurements. Native video controls, keyboard navigation and a range input are supported.
+The comparisons replay the first test placement where the initial design fails and the evaluated revision succeeds (card 0; retrieval 6). All six replay outcomes match the historical logs. Rates include all 40 held-out placements, with the same world and 100-episode policy-search budget for all three conditions. Videos run at 2× on a shared clock and hold completed trials. Stock retrieval fails at an unreachable approach pose, not an underwater grasp attempt. CAD inventory and pivot checks do not certify strength, manufacturing feasibility, or physical success. Complete per-condition test logs, source hashes, and the visual inventory are downloadable in `assets/iterations/`.
 
-Reproduce from the research repository root with its installed Python environment and FFmpeg:
+The seven selectable recovery configurations use the separate archived `scissor_latch_policy_record.npz` and its full controller graph. They show a missed grasp, an empty height check, a 25 mm shift, and successful second grasp and delivery. The camera check reads simulator state with a 30 mm cube-rise threshold. The selected successful throughput replay does not take a retry. The recovery video holds each recorded configuration for three seconds; it is a storyboard, not continuous motion. The diagram omits error, give-up and abort branches; the full graph is downloadable.
+
+Reproduce from the research repository root with its Python environment, FFmpeg, and a separate Python 3.11 environment containing `bpy==4.5.3` (CUDA rendering):
 
 ```bash
 .venv/bin/python website/scripts/record_iterations.py card stock 0
@@ -140,7 +142,15 @@ Reproduce from the research repository root with its installed Python environmen
 .venv/bin/python website/scripts/record_iterations.py tank stock 6
 .venv/bin/python website/scripts/record_iterations.py tank initial 6
 .venv/bin/python website/scripts/record_iterations.py tank coopt 6
+.venv/bin/python website/scripts/prepare_iteration_cad.py tank initial
+.venv/bin/python website/scripts/prepare_iteration_cad.py tank coopt
+.venv/bin/python website/scripts/prepare_iteration_cad.py card coopt
+for case in tank_stock tank_initial tank_coopt card_stock card_coopt; do
+  .venv/bin/python website/scripts/export_iteration_scene.py "$case"
+  /path/to/bpy-4.5.3/bin/python website/scripts/render_iteration_cad_bpy.py "$case" frames 48
+done
+.venv/bin/python website/scripts/check_iteration_cad.py
 .venv/bin/python website/scripts/render_iterations.py all
 ```
 
-Replay preparation uses detached historical worktrees and relocates stale mesh file references without changing physical parameters. The renderer uses MuJoCo EGL for the comparisons and the existing seven `outputs/figures_work/jobs/recovery_*/clean.png` CAD renders for the recovery sequence.
+Historical CAD comes from isolated detached worktrees at the recorded design revisions. No research geometry is changed by these scripts. The comparison compositor refuses missing frames or incomplete visual inventories. `check_iteration_cad.py` checks fixed-pivot anchor agreement over every recorded pose; the compound latch-pin/slider stack is excluded because it includes intentional sliding motion. The recovery storyboard reuses the existing `outputs/figures_work/jobs/recovery_*/clean.png` CAD renders.

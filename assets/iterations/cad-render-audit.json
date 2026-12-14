@@ -1,0 +1,1300 @@
+{
+  "note": "Full CAD inventory and animation binding checks, not new strength, manufacturability or physical-success tests. The initial card commit has no fabrication CAD and is not rendered.",
+  "cases": [
+    {
+      "case": "tank_stock",
+      "cad_parts": 0,
+      "rendered_cad_parts": 0,
+      "animated_springs": 0,
+      "robot_visual_parts": 9,
+      "housing_present": true,
+      "unmapped_parts": [],
+      "record_sha256": "84494719ebde363b4f8fc2bafc591d10fb141b46b9d92f42c628a7cb21c1190b",
+      "cad_sha256": null,
+      "notes": "Full CAD bodies and original robot visual meshes bound to recorded poses. Springs follow both seats. Flexible finger surfaces follow simulated pad deflection; no new mechanics are invented."
+    },
+    {
+      "case": "tank_initial",
+      "cad_parts": 46,
+      "rendered_cad_parts": 45,
+      "animated_springs": 1,
+      "robot_visual_parts": 9,
+      "housing_present": true,
+      "unmapped_parts": [],
+      "record_sha256": "1e14570cbe54d69833601edbda25c161e3dc7b462ea5a53dde6b7a8fe2a87a83",
+      "cad_sha256": "2e684d9d417516f14fe566e6a2cc75dadf23895056e8b7885fae47e460c2e473",
+      "notes": "Full CAD bodies and original robot visual meshes bound to recorded poses. Springs follow both seats. Flexible finger surfaces follow simulated pad deflection; no new mechanics are invented.",
+      "parts": [
+        {
+          "name": "adapter_left",
+          "body": "adapter_left",
+          "kind": "printed"
+        },
+        {
+          "name": "screw_left_a",
+          "body": "adapter_left",
+          "kind": "hardware"
+        },
+        {
+          "name": "screw_left_b",
+          "body": "adapter_left",
+          "kind": "hardware"
+        },
+        {
+          "name": "adapter_right",
+          "body": "adapter_right",
+          "kind": "printed"
+        },
+        {
+          "name": "screw_right_a",
+          "body": "adapter_right",
+          "kind": "hardware"
+        },
+        {
+          "name": "screw_right_b",
+          "body": "adapter_right",
+          "kind": "hardware"
+        },
+        {
+          "name": "link_P0",
+          "body": "link_P0",
+          "kind": "printed"
+        },
+        {
+          "name": "link_N1",
+          "body": "link_N1",
+          "kind": "printed"
+        },
+        {
+          "name": "link_P2",
+          "body": "link_P2",
+          "kind": "printed"
+        },
+        {
+          "name": "half_R",
+          "body": "half_R",
+          "kind": "printed"
+        },
+        {
+          "name": "link_N0",
+          "body": "link_N0",
+          "kind": "printed"
+        },
+        {
+          "name": "link_P1",
+          "body": "link_P1",
+          "kind": "printed"
+        },
+        {
+          "name": "link_N2",
+          "body": "link_N2",
+          "kind": "printed"
+        },
+        {
+          "name": "half_L",
+          "body": "half_L",
+          "kind": "printed"
+        },
+        {
+          "name": "tip_plate_left",
+          "body": "tip",
+          "kind": "printed"
+        },
+        {
+          "name": "tip_plate_right",
+          "body": "tip",
+          "kind": "printed"
+        },
+        {
+          "name": "tip_spacer",
+          "body": "tip",
+          "kind": "printed"
+        },
+        {
+          "name": "slider_bar_right",
+          "body": "slider",
+          "kind": "printed"
+        },
+        {
+          "name": "slider_bar_left",
+          "body": "slider",
+          "kind": "printed"
+        },
+        {
+          "name": "slider_crossbar",
+          "body": "slider",
+          "kind": "printed"
+        },
+        {
+          "name": "strut_anchor_pin",
+          "body": "tip",
+          "kind": "hardware"
+        },
+        {
+          "name": "strut_barrel",
+          "body": "strut_barrel",
+          "kind": "printed"
+        },
+        {
+          "name": "strut_rod",
+          "body": "strut_rod",
+          "kind": "printed"
+        },
+        {
+          "name": "toggle_spring",
+          "body": null,
+          "kind": "hardware"
+        },
+        {
+          "name": "jaw_lever_right",
+          "body": "jaw_right",
+          "kind": "printed"
+        },
+        {
+          "name": "coupler_right",
+          "body": "coupler_right",
+          "kind": "printed"
+        },
+        {
+          "name": "jaw_lever_left",
+          "body": "jaw_left",
+          "kind": "printed"
+        },
+        {
+          "name": "coupler_left",
+          "body": "coupler_left",
+          "kind": "printed"
+        },
+        {
+          "name": "jaw_finger_right",
+          "body": "jaw_right",
+          "kind": "printed"
+        },
+        {
+          "name": "jaw_finger_left",
+          "body": "jaw_left",
+          "kind": "printed"
+        },
+        {
+          "name": "pin_link_P0",
+          "body": "link_P0",
+          "kind": "hardware"
+        },
+        {
+          "name": "pin_link_N1",
+          "body": "link_N1",
+          "kind": "hardware"
+        },
+        {
+          "name": "pin_link_P2",
+          "body": "link_P2",
+          "kind": "hardware"
+        },
+        {
+          "name": "pin_half_R",
+          "body": "half_R",
+          "kind": "hardware"
+        },
+        {
+          "name": "pin_link_N0",
+          "body": "link_N0",
+          "kind": "hardware"
+        },
+        {
+          "name": "pin_link_P1",
+          "body": "link_P1",
+          "kind": "hardware"
+        },
+        {
+          "name": "pin_link_N2",
+          "body": "link_N2",
+          "kind": "hardware"
+        },
+        {
+          "name": "pin_half_L",
+          "body": "half_L",
+          "kind": "hardware"
+        },
+        {
+          "name": "pin_tip",
+          "body": "tip",
+          "kind": "hardware"
+        },
+        {
+          "name": "pin_jaw_right",
+          "body": "jaw_right",
+          "kind": "hardware"
+        },
+        {
+          "name": "pin_jaw_left",
+          "body": "jaw_left",
+          "kind": "hardware"
+        },
+        {
+          "name": "pin_cross0",
+          "body": "link_P0",
+          "kind": "hardware"
+        },
+        {
+          "name": "pin_cross1",
+          "body": "link_N1",
+          "kind": "hardware"
+        },
+        {
+          "name": "pin_latch",
+          "body": "follower",
+          "kind": "hardware"
+        },
+        {
+          "name": "pin_coupler_right_pin",
+          "body": "coupler_right",
+          "kind": "hardware"
+        },
+        {
+          "name": "pin_coupler_left_pin",
+          "body": "coupler_left",
+          "kind": "hardware"
+        }
+      ],
+      "springs": [
+        {
+          "name": "toggle_spring",
+          "seat_bodies": [
+            "strut_barrel",
+            "strut_rod"
+          ]
+        }
+      ],
+      "pivot_checks": {
+        "case": "tank_initial",
+        "cad_parts": 46,
+        "rendered_cad_parts": 45,
+        "animated_springs": 1,
+        "robot_visual_parts": 9,
+        "housing_present": true,
+        "unmapped_parts": [],
+        "record_sha256": "1e14570cbe54d69833601edbda25c161e3dc7b462ea5a53dde6b7a8fe2a87a83",
+        "cad_sha256": "2e684d9d417516f14fe566e6a2cc75dadf23895056e8b7885fae47e460c2e473",
+        "notes": "Full CAD bodies and original robot visual meshes bound to recorded poses. Springs follow both seats. Flexible finger surfaces follow simulated pad deflection; no new mechanics are invented.",
+        "joint_anchor_checks": [
+          {
+            "joint": "link_P0",
+            "max_anchor_separation_mm": 0.0
+          },
+          {
+            "joint": "link_N1",
+            "max_anchor_separation_mm": 0.0005
+          },
+          {
+            "joint": "link_P2",
+            "max_anchor_separation_mm": 0.0008
+          },
+          {
+            "joint": "half_R",
+            "max_anchor_separation_mm": 0.0007
+          },
+          {
+            "joint": "link_N0",
+            "max_anchor_separation_mm": 0.0
+          },
+          {
+            "joint": "link_P1",
+            "max_anchor_separation_mm": 0.0004
+          },
+          {
+            "joint": "link_N2",
+            "max_anchor_separation_mm": 0.0008
+          },
+          {
+            "joint": "half_L",
+            "max_anchor_separation_mm": 0.0008
+          },
+          {
+            "joint": "tip",
+            "max_anchor_separation_mm": 0.068
+          },
+          {
+            "joint": "strut_barrel",
+            "max_anchor_separation_mm": 0.0003
+          },
+          {
+            "joint": "jaw_right",
+            "max_anchor_separation_mm": 0.0004
+          },
+          {
+            "joint": "coupler_right",
+            "max_anchor_separation_mm": 0.0005
+          },
+          {
+            "joint": "jaw_left",
+            "max_anchor_separation_mm": 0.0003
+          },
+          {
+            "joint": "coupler_left",
+            "max_anchor_separation_mm": 0.0004
+          },
+          {
+            "joint": "cross0",
+            "max_anchor_separation_mm": 0.0625
+          },
+          {
+            "joint": "cross1",
+            "max_anchor_separation_mm": 0.0822
+          },
+          {
+            "joint": "strut_pin",
+            "max_anchor_separation_mm": 0.0686
+          },
+          {
+            "joint": "coupler_right_pin",
+            "max_anchor_separation_mm": 0.069
+          },
+          {
+            "joint": "coupler_left_pin",
+            "max_anchor_separation_mm": 0.0407
+          }
+        ],
+        "max_joint_anchor_separation_mm": 0.0822,
+        "note": "Fixed-pivot checks only; the latch pin also passes through a sliding slot, so that compound hardware stack is excluded. Distances are simulation closure residuals, not fabricated-part tolerances or a strength certificate."
+      }
+    },
+    {
+      "case": "tank_coopt",
+      "cad_parts": 95,
+      "rendered_cad_parts": 94,
+      "animated_springs": 1,
+      "robot_visual_parts": 9,
+      "housing_present": true,
+      "unmapped_parts": [],
+      "record_sha256": "d1c84f14215572024f93ca0d2778b8793ddfc6650cd9885ded4880d673b0a255",
+      "cad_sha256": "8749cff85dfc7b8521d4e7e0f1a5b9209fb6dd181d905143c157458a827e5077",
+      "notes": "Full CAD bodies and original robot visual meshes bound to recorded poses. Springs follow both seats. Flexible finger surfaces follow simulated pad deflection; no new mechanics are invented.",
+      "parts": [
+        {
+          "name": "adapter_left",
+          "body": "adapter_left",
+          "kind": "printed"
+        },
+        {
+          "name": "screw_left_a",
+          "body": "adapter_left",
+          "kind": "hardware"
+        },
+        {
+          "name": "screw_left_b",
+          "body": "adapter_left",
+          "kind": "hardware"
+        },
+        {
+          "name": "adapter_right",
+          "body": "adapter_right",
+          "kind": "printed"
+        },
+        {
+          "name": "screw_right_a",
+          "body": "adapter_right",
+          "kind": "hardware"
+        },
+        {
+          "name": "screw_right_b",
+          "body": "adapter_right",
+          "kind": "hardware"
+        },
+        {
+          "name": "bearing_link_P0_0",
+          "body": "link_P0",
+          "kind": "hardware"
+        },
+        {
+          "name": "bearing_link_P0_1",
+          "body": "link_P0",
+          "kind": "hardware"
+        },
+        {
+          "name": "bearing_link_P0_2",
+          "body": "link_P0",
+          "kind": "hardware"
+        },
+        {
+          "name": "link_P0",
+          "body": "link_P0",
+          "kind": "printed"
+        },
+        {
+          "name": "link_N1",
+          "body": "link_N1",
+          "kind": "printed"
+        },
+        {
+          "name": "bearing_link_P2_0",
+          "body": "link_P2",
+          "kind": "hardware"
+        },
+        {
+          "name": "bearing_link_P2_1",
+          "body": "link_P2",
+          "kind": "hardware"
+        },
+        {
+          "name": "bearing_link_P2_2",
+          "body": "link_P2",
+          "kind": "hardware"
+        },
+        {
+          "name": "link_P2",
+          "body": "link_P2",
+          "kind": "printed"
+        },
+        {
+          "name": "bearing_half_R_0",
+          "body": "half_R",
+          "kind": "hardware"
+        },
+        {
+          "name": "half_R",
+          "body": "half_R",
+          "kind": "printed"
+        },
+        {
+          "name": "bearing_link_N0_0",
+          "body": "link_N0",
+          "kind": "hardware"
+        },
+        {
+          "name": "link_N0",
+          "body": "link_N0",
+          "kind": "printed"
+        },
+        {
+          "name": "bearing_link_P1_0",
+          "body": "link_P1",
+          "kind": "hardware"
+        },
+        {
+          "name": "bearing_link_P1_1",
+          "body": "link_P1",
+          "kind": "hardware"
+        },
+        {
+          "name": "bearing_link_P1_2",
+          "body": "link_P1",
+          "kind": "hardware"
+        },
+        {
+          "name": "link_P1",
+          "body": "link_P1",
+          "kind": "printed"
+        },
+        {
+          "name": "bearing_link_N2_0",
+          "body": "link_N2",
+          "kind": "hardware"
+        },
+        {
+          "name": "link_N2",
+          "body": "link_N2",
+          "kind": "printed"
+        },
+        {
+          "name": "bearing_half_L_0",
+          "body": "half_L",
+          "kind": "hardware"
+        },
+        {
+          "name": "bearing_half_L_1",
+          "body": "half_L",
+          "kind": "hardware"
+        },
+        {
+          "name": "half_L",
+          "body": "half_L",
+          "kind": "printed"
+        },
+        {
+          "name": "tip_plate_left",
+          "body": "tip",
+          "kind": "printed"
+        },
+        {
+          "name": "bearing_jaw_left",
+          "body": "tip",
+          "kind": "hardware"
+        },
+        {
+          "name": "tip_plate_right",
+          "body": "tip",
+          "kind": "printed"
+        },
+        {
+          "name": "bearing_jaw_right",
+          "body": "tip",
+          "kind": "hardware"
+        },
+        {
+          "name": "tip_spacer",
+          "body": "tip",
+          "kind": "printed"
+        },
+        {
+          "name": "tip_hub_spacer",
+          "body": "tip",
+          "kind": "printed"
+        },
+        {
+          "name": "slider_bar_right",
+          "body": "slider",
+          "kind": "printed"
+        },
+        {
+          "name": "slider_bar_left",
+          "body": "slider",
+          "kind": "printed"
+        },
+        {
+          "name": "slider_crossbar",
+          "body": "slider",
+          "kind": "printed"
+        },
+        {
+          "name": "latch_sleeve_left",
+          "body": "follower",
+          "kind": "printed"
+        },
+        {
+          "name": "latch_sleeve_right",
+          "body": "follower",
+          "kind": "printed"
+        },
+        {
+          "name": "latch_spacer",
+          "body": "follower",
+          "kind": "printed"
+        },
+        {
+          "name": "strut_barrel",
+          "body": "strut_barrel",
+          "kind": "printed"
+        },
+        {
+          "name": "strut_rod",
+          "body": "strut_rod",
+          "kind": "printed"
+        },
+        {
+          "name": "toggle_spring",
+          "body": null,
+          "kind": "hardware"
+        },
+        {
+          "name": "jaw_lever_right",
+          "body": "jaw_right",
+          "kind": "printed"
+        },
+        {
+          "name": "coupler_right",
+          "body": "coupler_right",
+          "kind": "printed"
+        },
+        {
+          "name": "jaw_lever_left",
+          "body": "jaw_left",
+          "kind": "printed"
+        },
+        {
+          "name": "coupler_left",
+          "body": "coupler_left",
+          "kind": "printed"
+        },
+        {
+          "name": "jaw_finger_right",
+          "body": "jaw_right",
+          "kind": "printed"
+        },
+        {
+          "name": "jaw_finger_left",
+          "body": "jaw_left",
+          "kind": "printed"
+        },
+        {
+          "name": "screw_link_P0",
+          "body": "adapter_left",
+          "kind": "hardware"
+        },
+        {
+          "name": "nut_link_P0",
+          "body": "adapter_left",
+          "kind": "hardware"
+        },
+        {
+          "name": "screw_link_N1",
+          "body": "link_N1",
+          "kind": "hardware"
+        },
+        {
+          "name": "nut_link_N1",
+          "body": "link_N1",
+          "kind": "hardware"
+        },
+        {
+          "name": "screw_link_P2",
+          "body": "link_N1",
+          "kind": "hardware"
+        },
+        {
+          "name": "nut_link_P2",
+          "body": "link_N1",
+          "kind": "hardware"
+        },
+        {
+          "name": "screw_half_R",
+          "body": "half_R",
+          "kind": "hardware"
+        },
+        {
+          "name": "nut_half_R",
+          "body": "half_R",
+          "kind": "hardware"
+        },
+        {
+          "name": "screw_link_N0",
+          "body": "adapter_right",
+          "kind": "hardware"
+        },
+        {
+          "name": "nut_link_N0",
+          "body": "adapter_right",
+          "kind": "hardware"
+        },
+        {
+          "name": "screw_link_P1",
+          "body": "link_N0",
+          "kind": "hardware"
+        },
+        {
+          "name": "nut_link_P1",
+          "body": "link_N0",
+          "kind": "hardware"
+        },
+        {
+          "name": "screw_link_N2",
+          "body": "link_N2",
+          "kind": "hardware"
+        },
+        {
+          "name": "nut_link_N2",
+          "body": "link_N2",
+          "kind": "hardware"
+        },
+        {
+          "name": "screw_half_L",
+          "body": "link_N2",
+          "kind": "hardware"
+        },
+        {
+          "name": "nut_half_L",
+          "body": "link_N2",
+          "kind": "hardware"
+        },
+        {
+          "name": "screw_tip",
+          "body": "tip",
+          "kind": "hardware"
+        },
+        {
+          "name": "nut_tip",
+          "body": "tip",
+          "kind": "hardware"
+        },
+        {
+          "name": "screw_strut_barrel",
+          "body": "tip",
+          "kind": "hardware"
+        },
+        {
+          "name": "nut_strut_barrel",
+          "body": "tip",
+          "kind": "hardware"
+        },
+        {
+          "name": "screw_jaw_right",
+          "body": "jaw_right",
+          "kind": "hardware"
+        },
+        {
+          "name": "nut_jaw_right",
+          "body": "jaw_right",
+          "kind": "hardware"
+        },
+        {
+          "name": "screw_coupler_right",
+          "body": "slider",
+          "kind": "hardware"
+        },
+        {
+          "name": "nut_coupler_right",
+          "body": "slider",
+          "kind": "hardware"
+        },
+        {
+          "name": "screw_jaw_left",
+          "body": "jaw_left",
+          "kind": "hardware"
+        },
+        {
+          "name": "nut_jaw_left",
+          "body": "jaw_left",
+          "kind": "hardware"
+        },
+        {
+          "name": "screw_coupler_left",
+          "body": "slider",
+          "kind": "hardware"
+        },
+        {
+          "name": "nut_coupler_left",
+          "body": "slider",
+          "kind": "hardware"
+        },
+        {
+          "name": "screw_cross0",
+          "body": "link_N0",
+          "kind": "hardware"
+        },
+        {
+          "name": "nut_cross0",
+          "body": "link_N0",
+          "kind": "hardware"
+        },
+        {
+          "name": "screw_cross1",
+          "body": "link_N1",
+          "kind": "hardware"
+        },
+        {
+          "name": "nut_cross1",
+          "body": "link_N1",
+          "kind": "hardware"
+        },
+        {
+          "name": "screw_latch",
+          "body": "follower",
+          "kind": "hardware"
+        },
+        {
+          "name": "nut_latch",
+          "body": "follower",
+          "kind": "hardware"
+        },
+        {
+          "name": "screw_strut_pin",
+          "body": "slider",
+          "kind": "hardware"
+        },
+        {
+          "name": "nut_strut_pin",
+          "body": "slider",
+          "kind": "hardware"
+        },
+        {
+          "name": "screw_coupler_right_pin",
+          "body": "coupler_right",
+          "kind": "hardware"
+        },
+        {
+          "name": "nut_coupler_right_pin",
+          "body": "coupler_right",
+          "kind": "hardware"
+        },
+        {
+          "name": "screw_coupler_left_pin",
+          "body": "coupler_left",
+          "kind": "hardware"
+        },
+        {
+          "name": "nut_coupler_left_pin",
+          "body": "coupler_left",
+          "kind": "hardware"
+        },
+        {
+          "name": "screw_nose_spacer",
+          "body": "tip",
+          "kind": "hardware"
+        },
+        {
+          "name": "nut_nose_spacer",
+          "body": "tip",
+          "kind": "hardware"
+        },
+        {
+          "name": "screw_crossbar_right",
+          "body": "slider",
+          "kind": "hardware"
+        },
+        {
+          "name": "nut_crossbar_right",
+          "body": "slider",
+          "kind": "hardware"
+        },
+        {
+          "name": "screw_crossbar_left",
+          "body": "slider",
+          "kind": "hardware"
+        },
+        {
+          "name": "nut_crossbar_left",
+          "body": "slider",
+          "kind": "hardware"
+        }
+      ],
+      "springs": [
+        {
+          "name": "toggle_spring",
+          "seat_bodies": [
+            "strut_barrel",
+            "strut_rod"
+          ]
+        }
+      ],
+      "pivot_checks": {
+        "case": "tank_coopt",
+        "cad_parts": 95,
+        "rendered_cad_parts": 94,
+        "animated_springs": 1,
+        "robot_visual_parts": 9,
+        "housing_present": true,
+        "unmapped_parts": [],
+        "record_sha256": "d1c84f14215572024f93ca0d2778b8793ddfc6650cd9885ded4880d673b0a255",
+        "cad_sha256": "8749cff85dfc7b8521d4e7e0f1a5b9209fb6dd181d905143c157458a827e5077",
+        "notes": "Full CAD bodies and original robot visual meshes bound to recorded poses. Springs follow both seats. Flexible finger surfaces follow simulated pad deflection; no new mechanics are invented.",
+        "joint_anchor_checks": [
+          {
+            "joint": "link_P0",
+            "max_anchor_separation_mm": 0.0
+          },
+          {
+            "joint": "link_N1",
+            "max_anchor_separation_mm": 0.0008
+          },
+          {
+            "joint": "link_P2",
+            "max_anchor_separation_mm": 0.0004
+          },
+          {
+            "joint": "half_R",
+            "max_anchor_separation_mm": 0.0003
+          },
+          {
+            "joint": "link_N0",
+            "max_anchor_separation_mm": 0.0
+          },
+          {
+            "joint": "link_P1",
+            "max_anchor_separation_mm": 0.0009
+          },
+          {
+            "joint": "link_N2",
+            "max_anchor_separation_mm": 0.0004
+          },
+          {
+            "joint": "half_L",
+            "max_anchor_separation_mm": 0.0004
+          },
+          {
+            "joint": "tip",
+            "max_anchor_separation_mm": 0.0531
+          },
+          {
+            "joint": "strut_barrel",
+            "max_anchor_separation_mm": 0.0002
+          },
+          {
+            "joint": "jaw_right",
+            "max_anchor_separation_mm": 0.0003
+          },
+          {
+            "joint": "coupler_right",
+            "max_anchor_separation_mm": 0.0008
+          },
+          {
+            "joint": "jaw_left",
+            "max_anchor_separation_mm": 0.0002
+          },
+          {
+            "joint": "coupler_left",
+            "max_anchor_separation_mm": 0.0008
+          },
+          {
+            "joint": "cross0",
+            "max_anchor_separation_mm": 0.0674
+          },
+          {
+            "joint": "cross1",
+            "max_anchor_separation_mm": 0.0493
+          },
+          {
+            "joint": "strut_pin",
+            "max_anchor_separation_mm": 0.0851
+          },
+          {
+            "joint": "coupler_right_pin",
+            "max_anchor_separation_mm": 0.0777
+          },
+          {
+            "joint": "coupler_left_pin",
+            "max_anchor_separation_mm": 0.0815
+          },
+          {
+            "joint": "nose_spacer",
+            "max_anchor_separation_mm": 0.0
+          },
+          {
+            "joint": "crossbar_right",
+            "max_anchor_separation_mm": 0.0
+          },
+          {
+            "joint": "crossbar_left",
+            "max_anchor_separation_mm": 0.0
+          }
+        ],
+        "max_joint_anchor_separation_mm": 0.0851,
+        "note": "Fixed-pivot checks only; the latch pin also passes through a sliding slot, so that compound hardware stack is excluded. Distances are simulation closure residuals, not fabricated-part tolerances or a strength certificate."
+      }
+    },
+    {
+      "case": "card_stock",
+      "cad_parts": 0,
+      "rendered_cad_parts": 0,
+      "animated_springs": 0,
+      "robot_visual_parts": 9,
+      "housing_present": true,
+      "unmapped_parts": [],
+      "record_sha256": "5979e6f624d3c3f5480e0755d47a146144fba81405fbba9374953ed2c873be25",
+      "cad_sha256": null,
+      "notes": "Full CAD bodies and original robot visual meshes bound to recorded poses. Springs follow both seats. Flexible finger surfaces follow simulated pad deflection; no new gripper mechanics are invented. The card stand pedestal is the display-only support used in the paper scene illustration."
+    },
+    {
+      "case": "card_coopt",
+      "cad_parts": 49,
+      "rendered_cad_parts": 44,
+      "animated_springs": 5,
+      "robot_visual_parts": 9,
+      "housing_present": true,
+      "unmapped_parts": [],
+      "record_sha256": "97c76a08d9a87f981d59a701105d02fc869f5194415b74b5f4686624713aa8a7",
+      "cad_sha256": "f6bee32541072106493fa13181f681c83f7d519b46005670ea5921b930a2e42c",
+      "notes": "Full CAD bodies and original robot visual meshes bound to recorded poses. Springs follow both seats. Flexible finger surfaces follow simulated pad deflection; no new gripper mechanics are invented. The card stand pedestal is the display-only support used in the paper scene illustration.",
+      "parts": [
+        {
+          "name": "adapter_left",
+          "body": "adapter_left",
+          "kind": "printed"
+        },
+        {
+          "name": "screw_left_a",
+          "body": "adapter_left",
+          "kind": "screw"
+        },
+        {
+          "name": "screw_left_b",
+          "body": "adapter_left",
+          "kind": "screw"
+        },
+        {
+          "name": "nut_fl_a",
+          "body": "float_left",
+          "kind": "nut"
+        },
+        {
+          "name": "nut_fl_b",
+          "body": "float_left",
+          "kind": "nut"
+        },
+        {
+          "name": "float_left",
+          "body": "float_left",
+          "kind": "printed"
+        },
+        {
+          "name": "screw_fl_a",
+          "body": "float_left",
+          "kind": "screw"
+        },
+        {
+          "name": "screw_fl_b",
+          "body": "float_left",
+          "kind": "screw"
+        },
+        {
+          "name": "nut_stop_a",
+          "body": "stop",
+          "kind": "nut"
+        },
+        {
+          "name": "nut_stop_b",
+          "body": "stop",
+          "kind": "nut"
+        },
+        {
+          "name": "nut_shim_stop_a",
+          "body": "stop",
+          "kind": "nut"
+        },
+        {
+          "name": "shim_stop_a",
+          "body": "stop",
+          "kind": "bought"
+        },
+        {
+          "name": "screw_shim_stop_a",
+          "body": "stop",
+          "kind": "screw"
+        },
+        {
+          "name": "nut_shim_stop_b",
+          "body": "stop",
+          "kind": "nut"
+        },
+        {
+          "name": "shim_stop_b",
+          "body": "stop",
+          "kind": "bought"
+        },
+        {
+          "name": "screw_shim_stop_b",
+          "body": "stop",
+          "kind": "screw"
+        },
+        {
+          "name": "stop",
+          "body": "stop",
+          "kind": "printed"
+        },
+        {
+          "name": "screw_stop_a",
+          "body": "stop",
+          "kind": "screw"
+        },
+        {
+          "name": "screw_stop_b",
+          "body": "stop",
+          "kind": "screw"
+        },
+        {
+          "name": "rocker",
+          "body": "rocker",
+          "kind": "printed"
+        },
+        {
+          "name": "pin_O",
+          "body": "float_left",
+          "kind": "pin"
+        },
+        {
+          "name": "collar_O",
+          "body": "float_left",
+          "kind": "bought"
+        },
+        {
+          "name": "rod",
+          "body": "rod",
+          "kind": "printed"
+        },
+        {
+          "name": "pin_D",
+          "body": "rocker",
+          "kind": "pin"
+        },
+        {
+          "name": "collar_D",
+          "body": "rocker",
+          "kind": "bought"
+        },
+        {
+          "name": "nut_nail_a",
+          "body": "nail",
+          "kind": "nut"
+        },
+        {
+          "name": "nut_nail_b",
+          "body": "nail",
+          "kind": "nut"
+        },
+        {
+          "name": "nut_shim_nail",
+          "body": "nail",
+          "kind": "nut"
+        },
+        {
+          "name": "nail",
+          "body": "nail",
+          "kind": "printed"
+        },
+        {
+          "name": "shim_nail",
+          "body": "nail",
+          "kind": "bought"
+        },
+        {
+          "name": "screw_shim_nail",
+          "body": "nail",
+          "kind": "screw"
+        },
+        {
+          "name": "screw_nail_a",
+          "body": "nail",
+          "kind": "screw"
+        },
+        {
+          "name": "screw_nail_b",
+          "body": "nail",
+          "kind": "screw"
+        },
+        {
+          "name": "insert_adr_a",
+          "body": "adapter_right",
+          "kind": "nut"
+        },
+        {
+          "name": "adapter_right",
+          "body": "adapter_right",
+          "kind": "printed"
+        },
+        {
+          "name": "screw_right_a",
+          "body": "adapter_right",
+          "kind": "screw"
+        },
+        {
+          "name": "screw_right_b",
+          "body": "adapter_right",
+          "kind": "screw"
+        },
+        {
+          "name": "insert_fr_b",
+          "body": "float_right",
+          "kind": "nut"
+        },
+        {
+          "name": "float_right",
+          "body": "float_right",
+          "kind": "printed"
+        },
+        {
+          "name": "screw_fr_a",
+          "body": "adapter_right",
+          "kind": "screw"
+        },
+        {
+          "name": "screw_fr_b",
+          "body": "float_right",
+          "kind": "screw"
+        },
+        {
+          "name": "pin_C",
+          "body": "float_right",
+          "kind": "pin"
+        },
+        {
+          "name": "collar_C",
+          "body": "float_right",
+          "kind": "bought"
+        },
+        {
+          "name": "collar_C2",
+          "body": "float_right",
+          "kind": "bought"
+        },
+        {
+          "name": "spring_float_left",
+          "body": "float_left",
+          "kind": "spring"
+        },
+        {
+          "name": "spring_float_right",
+          "body": "float_right",
+          "kind": "spring"
+        },
+        {
+          "name": "spring_stop_a",
+          "body": "float_left",
+          "kind": "spring"
+        },
+        {
+          "name": "spring_stop_b",
+          "body": "float_left",
+          "kind": "spring"
+        },
+        {
+          "name": "spring_nail",
+          "body": "rod",
+          "kind": "spring"
+        }
+      ],
+      "springs": [
+        {
+          "name": "spring_float_left",
+          "seat_bodies": [
+            "float_left",
+            "adapter_left"
+          ]
+        },
+        {
+          "name": "spring_float_right",
+          "seat_bodies": [
+            "float_right",
+            "adapter_right"
+          ]
+        },
+        {
+          "name": "spring_stop_a",
+          "seat_bodies": [
+            "float_left",
+            "stop"
+          ]
+        },
+        {
+          "name": "spring_stop_b",
+          "seat_bodies": [
+            "float_left",
+            "stop"
+          ]
+        },
+        {
+          "name": "spring_nail",
+          "seat_bodies": [
+            "rod",
+            "nail"
+          ]
+        }
+      ],
+      "pivot_checks": {
+        "case": "card_coopt",
+        "cad_parts": 49,
+        "rendered_cad_parts": 44,
+        "animated_springs": 5,
+        "robot_visual_parts": 9,
+        "housing_present": true,
+        "unmapped_parts": [],
+        "record_sha256": "97c76a08d9a87f981d59a701105d02fc869f5194415b74b5f4686624713aa8a7",
+        "cad_sha256": "f6bee32541072106493fa13181f681c83f7d519b46005670ea5921b930a2e42c",
+        "notes": "Full CAD bodies and original robot visual meshes bound to recorded poses. Springs follow both seats. Flexible finger surfaces follow simulated pad deflection; no new gripper mechanics are invented. The card stand pedestal is the display-only support used in the paper scene illustration.",
+        "joint_anchor_checks": [
+          {
+            "joint": "rocker",
+            "max_anchor_separation_mm": 0.0002
+          },
+          {
+            "joint": "rod",
+            "max_anchor_separation_mm": 0.0002
+          },
+          {
+            "joint": "pin_C",
+            "max_anchor_separation_mm": 0.0107
+          }
+        ],
+        "max_joint_anchor_separation_mm": 0.0107,
+        "note": "Fixed-pivot checks only; the latch pin also passes through a sliding slot, so that compound hardware stack is excluded. Distances are simulation closure residuals, not fabricated-part tolerances or a strength certificate."
+      }
+    }
+  ]
+}

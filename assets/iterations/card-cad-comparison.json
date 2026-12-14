@@ -36,6 +36,10 @@
     {
       "path": "outputs/paper/throughput_no_effort/card/coopt_4a8fa66_in_4a8fa66/info.json",
       "sha256": "7b3524227e68b49271fcdf64351e98be4d609846a25eff821673dae1b33a4b7e"
+    },
+    {
+      "path": "outputs/iteration_renders/card_coopt/full-cad.pkl",
+      "sha256": "f6bee32541072106493fa13181f681c83f7d519b46005670ea5921b930a2e42c"
     }
   ],
   "conditions": [
@@ -1845,7 +1849,19 @@
           "in_hand_at_end": false,
           "wall_s": 10.7
         }
-      ]
+      ],
+      "render_inventory": {
+        "case": "card_stock",
+        "cad_parts": 0,
+        "rendered_cad_parts": 0,
+        "animated_springs": 0,
+        "robot_visual_parts": 9,
+        "housing_present": true,
+        "unmapped_parts": [],
+        "record_sha256": "5979e6f624d3c3f5480e0755d47a146144fba81405fbba9374953ed2c873be25",
+        "cad_sha256": null,
+        "notes": "Full CAD bodies and original robot visual meshes bound to recorded poses. Springs follow both seats. Flexible finger surfaces follow simulated pad deflection; no new gripper mechanics are invented. The card stand pedestal is the display-only support used in the paper scene illustration."
+      }
     },
     {
       "task": "card",
@@ -3820,7 +3836,8 @@
           ],
           "wall_s": 14.9
         }
-      ]
+      ],
+      "not_rendered": "The historical initial card revision predates fabrication CAD. No later geometry is substituted."
     },
     {
       "task": "card",
@@ -5795,17 +5812,60 @@
           ],
           "wall_s": 12.9
         }
-      ]
+      ],
+      "render_inventory": {
+        "case": "card_coopt",
+        "cad_parts": 49,
+        "rendered_cad_parts": 44,
+        "animated_springs": 5,
+        "robot_visual_parts": 9,
+        "housing_present": true,
+        "unmapped_parts": [],
+        "record_sha256": "97c76a08d9a87f981d59a701105d02fc869f5194415b74b5f4686624713aa8a7",
+        "cad_sha256": "f6bee32541072106493fa13181f681c83f7d519b46005670ea5921b930a2e42c",
+        "notes": "Full CAD bodies and original robot visual meshes bound to recorded poses. Springs follow both seats. Flexible finger surfaces follow simulated pad deflection; no new gripper mechanics are invented. The card stand pedestal is the display-only support used in the paper scene illustration."
+      },
+      "attachment_checks": {
+        "case": "card_coopt",
+        "cad_parts": 49,
+        "rendered_cad_parts": 44,
+        "animated_springs": 5,
+        "robot_visual_parts": 9,
+        "housing_present": true,
+        "unmapped_parts": [],
+        "record_sha256": "97c76a08d9a87f981d59a701105d02fc869f5194415b74b5f4686624713aa8a7",
+        "cad_sha256": "f6bee32541072106493fa13181f681c83f7d519b46005670ea5921b930a2e42c",
+        "notes": "Full CAD bodies and original robot visual meshes bound to recorded poses. Springs follow both seats. Flexible finger surfaces follow simulated pad deflection; no new gripper mechanics are invented. The card stand pedestal is the display-only support used in the paper scene illustration.",
+        "joint_anchor_checks": [
+          {
+            "joint": "rocker",
+            "max_anchor_separation_mm": 0.0002
+          },
+          {
+            "joint": "rod",
+            "max_anchor_separation_mm": 0.0002
+          },
+          {
+            "joint": "pin_C",
+            "max_anchor_separation_mm": 0.0107
+          }
+        ],
+        "max_joint_anchor_separation_mm": 0.0107,
+        "note": "Fixed-pivot checks only; the latch pin also passes through a sliding slot, so that compound hardware stack is excluded. Distances are simulation closure residuals, not fabricated-part tolerances or a strength certificate."
+      }
     }
   ],
   "render": {
+    "revision": 2,
     "fps": 25,
     "speed": 2,
-    "geometry": "Historical MuJoCo simulation geometry, including collision proxies; not full fabrication CAD.",
-    "display_changes": "Part colors, transparent tank walls, static backdrop, camera, and inactive-arm visibility only.",
+    "engine": "Blender 4.5.3 Cycles, 48 samples, CUDA; source meshes from the exact historical CAD revision.",
+    "geometry": "Complete historical mechanism CAD and original robot visual meshes, including gripper housing, carriages and stock fingers.",
+    "display_changes": "Materials, transparent tank walls, water-level guide, lighting and cameras only. Full mechanism geometry follows the recorded body poses. Coils track both seats; flexible finger geometry follows simulated pad motion. The card stand pedestal is the display-only support from the paper scene illustration.",
     "timing": "Shared elapsed simulation time; completed trials held. Two seconds of final hold.",
-    "selection": "First held-out placement for which initial fails and evaluated revision succeeds. Chosen to illustrate recovery, not a random trial.",
-    "metrics": "All 40 held-out trials; throughput includes 10 s reset. Every condition uses the same world and 100-episode policy search budget.",
+    "selection": "First held-out placement for which initial fails and evaluated revision succeeds. Selected to illustrate the difference.",
+    "metrics": "All 40 held-out trials, same world and 100-episode search budget; throughput includes 10 s reset.",
+    "limits": "Rendering completeness and recorded pivot checks do not certify manufacturability, strength or physical success. The early card design has no fabrication CAD and is not rendered.",
     "controller": "Parametric throughput programs; distinct from the archived graph execution in recovery.json."
   }
 }

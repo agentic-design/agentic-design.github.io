@@ -26,6 +26,10 @@
       "sha256": "8a6655455ba7bd84bb1d8a78aeefc912db28332a807522cad12975e76ee0d63d"
     },
     {
+      "path": "outputs/iteration_renders/tank_initial/full-cad.pkl",
+      "sha256": "2e684d9d417516f14fe566e6a2cc75dadf23895056e8b7885fae47e460c2e473"
+    },
+    {
       "path": "outputs/paper/throughput_no_effort/tank/coopt_83fb758_in_3231477/episodes.jsonl",
       "sha256": "e567bcc1be6302539667ab5830a4bf7063424f5f81e07a2a45d9b13caf49660e"
     },
@@ -36,6 +40,10 @@
     {
       "path": "outputs/paper/throughput_no_effort/tank/coopt_83fb758_in_3231477/info.json",
       "sha256": "678ac210f564476dd684ebc244c872724ce08a9f6f7469ebf75eeacb9973a8a7"
+    },
+    {
+      "path": "outputs/iteration_renders/tank_coopt/full-cad.pkl",
+      "sha256": "8749cff85dfc7b8521d4e7e0f1a5b9209fb6dd181d905143c157458a827e5077"
     }
   ],
   "conditions": [
@@ -88,7 +96,7 @@
         "on_tray": false,
         "carriages_above_water_mm": 125.7,
         "cube_raised_mm": -0.0,
-        "wall_s": 8.1
+        "wall_s": 8.2
       },
       "study": {
         "commit": "3231477",
@@ -1654,7 +1662,19 @@
           "cube_raised_mm": -0.0,
           "wall_s": 4.8
         }
-      ]
+      ],
+      "render_inventory": {
+        "case": "tank_stock",
+        "cad_parts": 0,
+        "rendered_cad_parts": 0,
+        "animated_springs": 0,
+        "robot_visual_parts": 9,
+        "housing_present": true,
+        "unmapped_parts": [],
+        "record_sha256": "84494719ebde363b4f8fc2bafc591d10fb141b46b9d92f42c628a7cb21c1190b",
+        "cad_sha256": null,
+        "notes": "Full CAD bodies and original robot visual meshes bound to recorded poses. Springs follow both seats. Flexible finger surfaces follow simulated pad deflection; no new mechanics are invented."
+      }
     },
     {
       "task": "tank",
@@ -3462,7 +3482,111 @@
           ],
           "wall_s": 8.0
         }
-      ]
+      ],
+      "render_inventory": {
+        "case": "tank_initial",
+        "cad_parts": 46,
+        "rendered_cad_parts": 45,
+        "animated_springs": 1,
+        "robot_visual_parts": 9,
+        "housing_present": true,
+        "unmapped_parts": [],
+        "record_sha256": "1e14570cbe54d69833601edbda25c161e3dc7b462ea5a53dde6b7a8fe2a87a83",
+        "cad_sha256": "2e684d9d417516f14fe566e6a2cc75dadf23895056e8b7885fae47e460c2e473",
+        "notes": "Full CAD bodies and original robot visual meshes bound to recorded poses. Springs follow both seats. Flexible finger surfaces follow simulated pad deflection; no new mechanics are invented."
+      },
+      "attachment_checks": {
+        "case": "tank_initial",
+        "cad_parts": 46,
+        "rendered_cad_parts": 45,
+        "animated_springs": 1,
+        "robot_visual_parts": 9,
+        "housing_present": true,
+        "unmapped_parts": [],
+        "record_sha256": "1e14570cbe54d69833601edbda25c161e3dc7b462ea5a53dde6b7a8fe2a87a83",
+        "cad_sha256": "2e684d9d417516f14fe566e6a2cc75dadf23895056e8b7885fae47e460c2e473",
+        "notes": "Full CAD bodies and original robot visual meshes bound to recorded poses. Springs follow both seats. Flexible finger surfaces follow simulated pad deflection; no new mechanics are invented.",
+        "joint_anchor_checks": [
+          {
+            "joint": "link_P0",
+            "max_anchor_separation_mm": 0.0
+          },
+          {
+            "joint": "link_N1",
+            "max_anchor_separation_mm": 0.0005
+          },
+          {
+            "joint": "link_P2",
+            "max_anchor_separation_mm": 0.0008
+          },
+          {
+            "joint": "half_R",
+            "max_anchor_separation_mm": 0.0007
+          },
+          {
+            "joint": "link_N0",
+            "max_anchor_separation_mm": 0.0
+          },
+          {
+            "joint": "link_P1",
+            "max_anchor_separation_mm": 0.0004
+          },
+          {
+            "joint": "link_N2",
+            "max_anchor_separation_mm": 0.0008
+          },
+          {
+            "joint": "half_L",
+            "max_anchor_separation_mm": 0.0008
+          },
+          {
+            "joint": "tip",
+            "max_anchor_separation_mm": 0.068
+          },
+          {
+            "joint": "strut_barrel",
+            "max_anchor_separation_mm": 0.0003
+          },
+          {
+            "joint": "jaw_right",
+            "max_anchor_separation_mm": 0.0004
+          },
+          {
+            "joint": "coupler_right",
+            "max_anchor_separation_mm": 0.0005
+          },
+          {
+            "joint": "jaw_left",
+            "max_anchor_separation_mm": 0.0003
+          },
+          {
+            "joint": "coupler_left",
+            "max_anchor_separation_mm": 0.0004
+          },
+          {
+            "joint": "cross0",
+            "max_anchor_separation_mm": 0.0625
+          },
+          {
+            "joint": "cross1",
+            "max_anchor_separation_mm": 0.0822
+          },
+          {
+            "joint": "strut_pin",
+            "max_anchor_separation_mm": 0.0686
+          },
+          {
+            "joint": "coupler_right_pin",
+            "max_anchor_separation_mm": 0.069
+          },
+          {
+            "joint": "coupler_left_pin",
+            "max_anchor_separation_mm": 0.0407
+          }
+        ],
+        "max_joint_anchor_separation_mm": 0.0822,
+        "note": "Fixed-pivot checks only; the latch pin also passes through a sliding slot, so that compound hardware stack is excluded. Distances are simulation closure residuals, not fabricated-part tolerances or a strength certificate."
+      }
     },
     {
       "task": "tank",
@@ -5270,17 +5394,136 @@
           ],
           "wall_s": 9.6
         }
-      ]
+      ],
+      "render_inventory": {
+        "case": "tank_coopt",
+        "cad_parts": 95,
+        "rendered_cad_parts": 94,
+        "animated_springs": 1,
+        "robot_visual_parts": 9,
+        "housing_present": true,
+        "unmapped_parts": [],
+        "record_sha256": "d1c84f14215572024f93ca0d2778b8793ddfc6650cd9885ded4880d673b0a255",
+        "cad_sha256": "8749cff85dfc7b8521d4e7e0f1a5b9209fb6dd181d905143c157458a827e5077",
+        "notes": "Full CAD bodies and original robot visual meshes bound to recorded poses. Springs follow both seats. Flexible finger surfaces follow simulated pad deflection; no new mechanics are invented."
+      },
+      "attachment_checks": {
+        "case": "tank_coopt",
+        "cad_parts": 95,
+        "rendered_cad_parts": 94,
+        "animated_springs": 1,
+        "robot_visual_parts": 9,
+        "housing_present": true,
+        "unmapped_parts": [],
+        "record_sha256": "d1c84f14215572024f93ca0d2778b8793ddfc6650cd9885ded4880d673b0a255",
+        "cad_sha256": "8749cff85dfc7b8521d4e7e0f1a5b9209fb6dd181d905143c157458a827e5077",
+        "notes": "Full CAD bodies and original robot visual meshes bound to recorded poses. Springs follow both seats. Flexible finger surfaces follow simulated pad deflection; no new mechanics are invented.",
+        "joint_anchor_checks": [
+          {
+            "joint": "link_P0",
+            "max_anchor_separation_mm": 0.0
+          },
+          {
+            "joint": "link_N1",
+            "max_anchor_separation_mm": 0.0008
+          },
+          {
+            "joint": "link_P2",
+            "max_anchor_separation_mm": 0.0004
+          },
+          {
+            "joint": "half_R",
+            "max_anchor_separation_mm": 0.0003
+          },
+          {
+            "joint": "link_N0",
+            "max_anchor_separation_mm": 0.0
+          },
+          {
+            "joint": "link_P1",
+            "max_anchor_separation_mm": 0.0009
+          },
+          {
+            "joint": "link_N2",
+            "max_anchor_separation_mm": 0.0004
+          },
+          {
+            "joint": "half_L",
+            "max_anchor_separation_mm": 0.0004
+          },
+          {
+            "joint": "tip",
+            "max_anchor_separation_mm": 0.0531
+          },
+          {
+            "joint": "strut_barrel",
+            "max_anchor_separation_mm": 0.0002
+          },
+          {
+            "joint": "jaw_right",
+            "max_anchor_separation_mm": 0.0003
+          },
+          {
+            "joint": "coupler_right",
+            "max_anchor_separation_mm": 0.0008
+          },
+          {
+            "joint": "jaw_left",
+            "max_anchor_separation_mm": 0.0002
+          },
+          {
+            "joint": "coupler_left",
+            "max_anchor_separation_mm": 0.0008
+          },
+          {
+            "joint": "cross0",
+            "max_anchor_separation_mm": 0.0674
+          },
+          {
+            "joint": "cross1",
+            "max_anchor_separation_mm": 0.0493
+          },
+          {
+            "joint": "strut_pin",
+            "max_anchor_separation_mm": 0.0851
+          },
+          {
+            "joint": "coupler_right_pin",
+            "max_anchor_separation_mm": 0.0777
+          },
+          {
+            "joint": "coupler_left_pin",
+            "max_anchor_separation_mm": 0.0815
+          },
+          {
+            "joint": "nose_spacer",
+            "max_anchor_separation_mm": 0.0
+          },
+          {
+            "joint": "crossbar_right",
+            "max_anchor_separation_mm": 0.0
+          },
+          {
+            "joint": "crossbar_left",
+            "max_anchor_separation_mm": 0.0
+          }
+        ],
+        "max_joint_anchor_separation_mm": 0.0851,
+        "note": "Fixed-pivot checks only; the latch pin also passes through a sliding slot, so that compound hardware stack is excluded. Distances are simulation closure residuals, not fabricated-part tolerances or a strength certificate."
+      }
     }
   ],
   "render": {
+    "revision": 2,
     "fps": 25,
     "speed": 2,
-    "geometry": "Historical MuJoCo simulation geometry, including collision proxies; not full fabrication CAD.",
-    "display_changes": "Part colors, transparent tank walls, static backdrop, camera, and inactive-arm visibility only.",
+    "engine": "Blender 4.5.3 Cycles, 48 samples, CUDA; source meshes from the exact historical CAD revision.",
+    "geometry": "Complete historical mechanism CAD and original robot visual meshes, including gripper housing, carriages and stock fingers.",
+    "display_changes": "Materials, transparent tank walls, water-level guide, lighting and cameras only. Full mechanism geometry follows the recorded body poses. Coils track both seats; flexible finger geometry follows simulated pad motion. The card stand pedestal is the display-only support from the paper scene illustration.",
     "timing": "Shared elapsed simulation time; completed trials held. Two seconds of final hold.",
-    "selection": "First held-out placement for which initial fails and evaluated revision succeeds. Chosen to illustrate recovery, not a random trial.",
-    "metrics": "All 40 held-out trials; throughput includes 10 s reset. Every condition uses the same world and 100-episode policy search budget.",
+    "selection": "First held-out placement for which initial fails and evaluated revision succeeds. Selected to illustrate the difference.",
+    "metrics": "All 40 held-out trials, same world and 100-episode search budget; throughput includes 10 s reset.",
+    "limits": "Rendering completeness and recorded pivot checks do not certify manufacturability, strength or physical success. The early card design has no fabrication CAD and is not rendered.",
     "controller": "Parametric throughput programs; distinct from the archived graph execution in recovery.json."
   }
 }
