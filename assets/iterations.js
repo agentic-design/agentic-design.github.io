@@ -11,6 +11,19 @@ function keyboardGroup(buttons, select) {
   }));
 }
 export function setupIterations() {
+  const tabs = [...document.querySelectorAll('[data-optimization-tab]')];
+  const selectTab = selected => {
+    tabs.forEach(tab => {
+      const active = tab === selected;
+      const panel = document.getElementById(tab.getAttribute('aria-controls'));
+      tab.setAttribute('aria-selected', String(active)); tab.tabIndex = active ? 0 : -1;
+      if (!active) panel.querySelectorAll('video').forEach(video => video.pause());
+      panel.hidden = !active;
+    });
+  };
+  tabs.forEach(tab => tab.addEventListener('click', () => selectTab(tab)));
+  keyboardGroup(tabs, selectTab);
+
   const buttons = [...document.querySelectorAll('[data-recovery-step]')];
   buttons.forEach(button => { button.disabled = true; }); $('#recovery-step').disabled = true;
   fetch('assets/iterations/recovery.json').then(response => {

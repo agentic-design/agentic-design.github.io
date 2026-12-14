@@ -34,7 +34,7 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <nav class="nav" aria-label="Main navigation">
-      <div class="nav-links"><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#verification">Verification</a><a href="#iterations">Performance</a><a href="#tasks">Videos</a><a href="#explore">3D models</a><a href="#results">Results</a><a href="assets/paper/agccd.pdf">Paper ↗</a></div>
+      <div class="nav-links"><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#verification">Verification</a><a href="#iterations">Optimization</a><a href="#tasks">Videos</a><a href="#explore">3D models</a><a href="#results">Results</a><a href="assets/paper/agccd.pdf">Paper ↗</a></div>
     </nav>
   </header>
   <main id="main">
@@ -139,41 +139,50 @@
     </section>
 
     <section class="section container" id="iterations" aria-labelledby="iterations-title">
-      <div class="section-heading performance-heading"><h2 id="iterations-title">Task performance</h2><p>Mechanism behavior during grasping, retraction, and placement.</p></div>
-      <article class="performance-task" aria-labelledby="retrieval-performance-title">
-        <div class="performance-task-heading"><h3 id="retrieval-performance-title">Water retrieval</h3><p>Retaining the grasp as the scissor retracts.</p></div>
+      <div class="section-heading performance-heading"><h2 id="iterations-title">Design optimization</h2><p>From an initial mechanism to a revised design that addresses its observed failure.</p></div>
+      <div class="optimization-tabs" role="tablist" aria-label="Design optimization examples">
+        <button type="button" role="tab" id="optimization-tab-water" aria-controls="optimization-water" aria-selected="true" tabindex="0" data-optimization-tab="water"><span aria-hidden="true">01</span> Water retrieval</button>
+        <button type="button" role="tab" id="optimization-tab-card" aria-controls="optimization-card" aria-selected="false" tabindex="-1" data-optimization-tab="card"><span aria-hidden="true">02</span> Card pickup</button>
+      </div>
+      <article class="performance-task" id="optimization-water" role="tabpanel" aria-labelledby="optimization-tab-water">
+        <div class="performance-task-heading"><h3 id="retrieval-performance-title">Retaining the grasp during retraction</h3><p>The initial scissor gripper releases the cube as it folds. The revised mechanism adds a latch to keep the jaws closed.</p></div>
         <div class="performance-pair">
-          <figure>
+          <figure class="design-panel design-panel-initial">
+            <div class="design-stage"><span class="stage-index" aria-hidden="true">01</span><div><span class="stage-label">Initial design</span><h4>Scissor gripper · no latch</h4></div></div>
             <video id="unlatched-video" controls muted playsinline preload="none" data-manual-play data-src="assets/iterations/water-unlatched.mp4" poster="assets/iterations/water-unlatched.webp" width="920" height="1020" aria-label="Scissor gripper without a latch: grasp, lift, and drop during retraction"></video>
-            <figcaption><h4><span class="panel-letter">(a)</span> Scissor gripper without a latch</h4><p>The jaws grasp the cube, but reopen as the scissor retracts. The cube falls back into the tank.</p><span class="performance-source">Mechanism study · 1× playback</span></figcaption>
+            <figcaption><p><strong>Grasp lost.</strong> The jaws reopen during retraction, dropping the cube back into the tank.</p><span class="performance-source">Mechanism study · 1× playback</span></figcaption>
             <a class="performance-download" href="assets/iterations/water-unlatched.mp4" download>Download video ↓</a>
           </figure>
-          <figure>
+          <figure class="design-panel design-panel-revised">
+            <div class="design-stage"><span class="stage-index" aria-hidden="true">02</span><div><span class="stage-label">Revised design</span><h4>Latch added</h4></div></div>
             <video id="latched-video" controls muted playsinline preload="none" data-manual-play data-src="assets/iterations/water-final.mp4" poster="assets/iterations/water-final.webp" width="920" height="1020" aria-label="Final scissor-latch gripper retaining the cube during retraction and delivering it to the tray"></video>
-            <figcaption><h4><span class="panel-letter">(b)</span> Final design with a latch</h4><p>The latch keeps the jaws closed during retraction. The mechanism raises the cube and releases it over the tray.</p><span class="performance-source">Recorded evaluation rollout · 2× playback · 21/40 successes</span></figcaption>
+            <figcaption><p><strong>Grasp retained.</strong> The latch holds the jaws closed through retraction; the cube is delivered to the tray.</p><span class="performance-source">Recorded evaluation rollout · 2× playback · 21/40 successes</span></figcaption>
             <a class="performance-download" href="assets/iterations/water-final.mp4" download>Download video ↓</a>
           </figure>
         </div>
-        <p class="performance-note">The unlatched gripper is a separate mechanism study, not a condition in the paper’s 40-placement benchmark. Both videos render complete CAD assemblies. Each video can be played and scrubbed independently.</p>
+        <p class="performance-note">Initial: an illustrative unlatched variant. Revised: the recorded final design. Each video has independent playback controls.</p>
         <details class="performance-data"><summary>Evaluation data and rendering sources</summary><p>The paper’s water-retrieval benchmark reports 0/40 successes with stock fingers, 8/40 with an early latched design, and 21/40 with the final design, using the same placements and policy-search budget. The unlatched study above has no benchmark score.</p><div class="iteration-downloads"><a href="assets/iterations/water-unlatched.json" download>Unlatched study &amp; CAD checks ↓</a><a href="assets/iterations/tank-cad-comparison.json" download>Recorded evaluation data ↓</a><a href="assets/iterations/cad-render-audit.json" download>Historical CAD inventory ↓</a></div></details>
       </article>
-      <article class="performance-task" aria-labelledby="card-performance-title">
-        <div class="performance-task-heading"><h3 id="card-performance-title">Card pickup</h3><p>Getting beneath a thin object resting on a flat surface.</p></div>
+      <article class="performance-task" id="optimization-card" role="tabpanel" aria-labelledby="optimization-tab-card" hidden>
+        <div class="performance-task-heading"><h3 id="card-performance-title">Picking up a card from a flat surface</h3><p>Stock fingers leave the card on the mat. A slider-crank mechanism introduces a thin contact surface beneath the card.</p></div>
         <div class="performance-pair">
-          <figure>
+          <figure class="design-panel design-panel-initial">
+            <div class="design-stage"><span class="stage-index" aria-hidden="true">01</span><div><span class="stage-label">Baseline</span><h4>Stock parallel fingers</h4></div></div>
             <video id="card-stock-video" controls muted playsinline preload="none" data-manual-play data-src="assets/iterations/card-stock.mp4" poster="assets/iterations/card-stock.webp" width="920" height="764" aria-label="Stock parallel fingers leaving the card on the mat"></video>
-            <figcaption><h4><span class="panel-letter">(a)</span> Stock parallel fingers</h4><p>The fingers fail to lift the card from the mat.</p><span class="performance-source">Recorded evaluation rollout · 0/40 held-out successes</span></figcaption>
+            <figcaption><p><strong>Card remains on the mat.</strong> The stock fingers fail to lift it from the surface.</p><span class="performance-source">Recorded evaluation rollout · 0/40 held-out successes</span></figcaption>
             <a class="performance-download" href="assets/iterations/card-stock.mp4" download>Download video ↓</a>
           </figure>
-          <figure>
+          <figure class="design-panel design-panel-revised">
+            <div class="design-stage"><span class="stage-index" aria-hidden="true">02</span><div><span class="stage-label">Task-specific design</span><h4>Slider-crank pickup</h4></div></div>
             <video id="card-final-video" controls muted playsinline preload="none" data-manual-play data-src="assets/iterations/card-final.mp4" poster="assets/iterations/card-final.webp" width="920" height="764" aria-label="Final card-pickup mechanism lifting the card and seating it in the holder"></video>
-            <figcaption><h4><span class="panel-letter">(b)</span> Final card-pickup mechanism</h4><p>A slider-crank mechanism slides beneath the card, tips it into a grasp, and places it in the holder.</p><span class="performance-source">Recorded evaluation rollout · 37/40 held-out successes</span></figcaption>
+            <figcaption><p><strong>Card picked up and placed.</strong> The mechanism slides beneath the card, tips it into a grasp, and seats it in the holder.</p><span class="performance-source">Recorded evaluation rollout · 37/40 held-out successes</span></figcaption>
             <a class="performance-download" href="assets/iterations/card-final.mp4" download>Download video ↓</a>
           </figure>
         </div>
         <p class="performance-note">Matched placement from the held-out evaluation; success rates use all 40 placements with the same policy-search budget. Recorded rollouts are shown at 2× speed.</p>
         <div class="iteration-downloads"><a href="assets/iterations/card-cad-comparison.json" download>Evaluation data &amp; sources ↓</a></div>
       </article>
+      <noscript><style>.optimization-tabs{display:none}.performance-task[hidden]{display:block!important}.performance-task+.performance-task{margin-top:40px}</style></noscript>
       <figure class="recovery-figure" aria-labelledby="recovery-title">
         <div class="recovery-heading"><h3 id="recovery-title">Controller recovery after a missed grasp</h3><p>A fixed sequence proceeds after the grasp. The feedback graph checks whether the cube rose, and can open, shift, and try again. Select a recorded configuration to follow the executed branch.</p></div>
         <div class="recovery-layout">
