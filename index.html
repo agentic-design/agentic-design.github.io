@@ -139,7 +139,8 @@
     </section>
 
     <section class="section container" id="iterations" aria-labelledby="iterations-title">
-      <div class="section-heading"><h2 id="iterations-title">Design and controller revisions</h2><p>Compare stock fingers, an initial task-specific mechanism, and an evaluated revision on the same object placement. Then step through a recorded controller recovery to see how feedback changes the next action.</p></div>
+      <div class="section-heading"><h2 id="iterations-title">Design and controller revisions</h2><p>Step through a recorded controller recovery to see how feedback changes the next action.</p></div>
+      <div id="comparison-rebuild" hidden>
       <div class="iteration-picker" role="group" aria-label="Comparison task"><button type="button" data-comparison="tank" aria-pressed="true" aria-controls="iteration-comparison">Water retrieval</button><button type="button" data-comparison="card" aria-pressed="false" aria-controls="iteration-comparison">Card pickup</button></div>
       <figure id="iteration-comparison">
         <video id="iteration-video" controls muted playsinline preload="none" data-src="assets/iterations/tank-comparison.mp4" poster="assets/iterations/tank-comparison.webp" width="1920" height="1080" aria-label="Water retrieval: stock fingers, initial design, and evaluated revision, at twice real time"></video>
@@ -149,6 +150,7 @@
         <p class="iteration-note">Rates include all 40 held-out placements under the same world and policy-search budget. The replay is the first placement where the initial design fails and the revision succeeds, selected to illustrate the difference. Simulation geometry includes simplified collision shapes. Playback is 2× with a shared clock; completed trials hold their final pose. These comparisons do not establish global optimality or isolate the effect of each revision.</p>
         <div class="iteration-downloads"><a data-iteration-download="mp4" href="assets/iterations/tank-comparison.mp4" download>Video ↓</a><a data-iteration-download="png" href="assets/iterations/tank-comparison.png" download>Figure PNG ↓</a><a data-iteration-download="pdf" href="assets/iterations/tank-comparison.pdf" download>Figure PDF ↓</a><a data-iteration-download="json" href="assets/iterations/tank-comparison.json" download>Trials &amp; sources ↓</a></div>
       </figure>
+      </div>
       <figure class="recovery-figure" aria-labelledby="recovery-title">
         <div class="recovery-heading"><h3 id="recovery-title">Controller recovery after a missed grasp</h3><p>A fixed sequence proceeds after the grasp. The feedback graph checks whether the cube rose, and can open, shift, and try again. Select a recorded configuration to follow the executed branch.</p></div>
         <div class="recovery-layout">
