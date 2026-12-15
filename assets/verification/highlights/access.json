@@ -1,0 +1,70 @@
+{
+  "sources": [
+    {
+      "path": "outputs/verification_visuals/padlock_key.pkl",
+      "sha256": "edabeeaebf72bc34cca458c8e29d7fbc9404f61d89bce11d00ba2e087ae4965d"
+    },
+    {
+      "path": "examples/usecases/padlock_key/cad/buildcheck.json",
+      "sha256": "1e4782461d0c7a8404b41a694df84953c75d9b4e6d1d7131ddd481829084caab"
+    },
+    {
+      "path": "examples/usecases/padlock_key/cad/assembly.json",
+      "sha256": "4f739319b999bf3195805c210c032db5d06635afb932a1a108c93b5b0191c997"
+    }
+  ],
+  "checks": {
+    "step": 2,
+    "insertion": {
+      "+axis": {
+        "holder": 11.4,
+        "key_blank": 223.6,
+        "clamp_screw": 17.0
+      },
+      "-axis": "clear"
+    }
+  },
+  "video_frames": 150,
+  "poster_frames": [
+    150,
+    0
+  ],
+  "scope": "Shaft insertion in assembly step 2. Rear (\u2212Y) start, +Y travel; front (+Y) start is obstructed. Clip and collar are installed after this step. The animation is prescribed CAD motion, not a new insertion test.",
+  "render": {
+    "parts": [
+      "carrier",
+      "drum",
+      "collet_spring_a",
+      "collet_spring_b",
+      "holder",
+      "key_blank",
+      "clamp_screw",
+      "clamp_nut",
+      "axle"
+    ],
+    "camera": {
+      "center": [
+        0.0,
+        -0.08786649999999997,
+        -0.143225
+      ],
+      "az": -32,
+      "el": 48,
+      "scale": 0.28156462776246455
+    },
+    "frames": 151,
+    "fps": 25,
+    "engine": "Blender Cycles",
+    "geometry": "Actual CAD meshes; display materials only. No CAD parts are reshaped."
+  },
+  "title": "Assembly access",
+  "example": "Padlock key-turner",
+  "subtitle": "Shaft insertion \u00b7 selected assembly step",
+  "note": "Actual bench subassembly before the retaining clip and collar are fitted. Insertion is a geometric illustration.",
+  "labels": [
+    "Front approach \u00b7 blocked",
+    "Rear approach \u00b7 clear"
+  ],
+  "encoded_frames": 200,
+  "duration_seconds": 8.0
+}

@@ -104,22 +104,27 @@ Run `python scripts/build_hero.py` to rebuild the 24-second, silent title-backgr
 
 The narrow-tip revision reached 400.19 N in its nominal run, with a 35 N servo cap, no post-crack kernel squeeze, and the kernel remaining on the table. This is a single simulated run, separate from the paper’s reported evaluation; revised FEM and physical validation are not included. Parts, coverage, connectivity, hardware, free/task collision checks, assembly, and masses passed; this is not a full strength gate. The **Contact detail** camera fades surrounding mechanism parts to reveal the tip and shell. The research CAD exports are in `outputs/website_model_revisions/nut_tip/cad/`.
 
-## Verification figures
+## Verification highlights
 
-The **Mechanical verification** gallery includes all 12 `buildcheck` stages, plus an input–output motion comparison and a recorded water-retrieval example. Figures use current CAD caches, saved geometric checks, the new narrow-tip recording, and an archived card-pickup FEM field. Captions distinguish historical measurements from newly rerun checks. The FEM figure is an archived task/jam example, not validation of the revised CAD.
+The **Mechanical verification** section now features three accessible tabs instead of the former fourteen-check gallery:
 
-`assets/verification/` contains 2380 × 1360 PNGs, WebP previews, PDFs, SVGs with editable labels, per-figure source records, and CSV data for the four plots. SVG/PDF CAD renders are embedded raster images; chart geometry and labels remain vector elements. The ZIP bundles the figures, measurements, provenance, and plot data. No generated or hypothetical stress fields are used.
+- **Motion & clearance:** the complete 29-part revised narrow-tip nutcracker, bound to its recorded body poses. The saved report checks 13 free-sweep and 137 task configurations (8,180 part pairs, no overlaps above 1 mm³). The rendered shell separation illustrates the recorded crack threshold, not fracture physics.
+- **Assembly access:** the actual nine-part key-turner bench subassembly at shaft insertion. The front candidate is blocked; the shaft enters from the rear. The retaining clip and collar belong to the subsequent assembly operations. This is prescribed CAD motion illustrating the saved insertion probe.
+- **Guide constraints:** the actual six-part Ethernet-gripper slide detail, moving between its audited ±8 mm limits. The report records four constrained transverse sides, no loose DOFs, and 16.64 / 16.55 mm engagement at the two limits. This is prescribed motion, not a new task rollout.
 
-Reproduce from the research repository root:
+Each tab has a manually controlled video, concise measurements, an expandable two-view figure, and PDF / MP4 / source JSON downloads. Switching tabs pauses the outgoing video; arrow keys and Home/End select tabs. Source JSON includes mesh inventories, exact input hashes, saved measurements, and rendering scope. Figures are 2400 × 1140 raster PNG/WebP/PDF; videos are 1200 × 1080, 25 fps. New assets are under `assets/verification/highlights/`. The earlier figures remain archived under `assets/verification/` but are no longer featured; in particular, the archived FEM image does not validate the current geometry.
+
+Reproduce from the research repository root with the research Python environment, FFmpeg, and a separate `bpy==4.5.3` environment:
 
 ```bash
-PYTHONPATH=. .venv/bin/python website/scripts/prepare_verification.py
-PYTHONPATH=. .venv/bin/python website/scripts/render_verification.py prepare
-~/.cache/dexdesigner/venv-bpy/bin/python docs/figures/src/render_bpy.py outputs/verification_visuals/jobs 96
-PYTHONPATH=. .venv/bin/python website/scripts/render_verification.py compose
+.venv/bin/python website/scripts/render_verification_highlights.py prepare
+/tmp/agccd-bpy45/bin/python website/scripts/render_iteration_cad_bpy.py verification_motion frames 96
+/tmp/agccd-bpy45/bin/python website/scripts/render_iteration_cad_bpy.py verification_access frames 96
+/tmp/agccd-bpy45/bin/python website/scripts/render_iteration_cad_bpy.py verification_guides frames 96
+.venv/bin/python website/scripts/render_verification_highlights.py compose
 ```
 
-The CAD preparation step caches trusted local meshes under `outputs/verification_visuals/`. Remove an individual case cache to regenerate it after changing CAD. Blender Cycles renders the actual mesh geometry; Matplotlib composes the labels, measurements and plots. Each figure's JSON records the exact input file hashes. Existing research reports and paper assets are not overwritten.
+Inputs are the trusted CAD caches in `outputs/verification_visuals/`, the revised nutcracker files in `outputs/website_model_revisions/nut_tip/`, and the saved buildcheck reports. `scripts/prepare_verification.py` produces the non-nutcracker caches. These are research artifacts, not bundled in this static website repository. Render packets and resumable frames are written to `outputs/iteration_renders/verification_*/cad-scene/`; remove those generated frames before changing a camera or scene. The exporter asserts that the nutcracker body bindings reproduce every saved CAD task pose. Research CAD, reports, and paper assets are not overwritten.
 
 ## Design optimization and controller recovery
 

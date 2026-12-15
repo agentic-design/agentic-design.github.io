@@ -55,6 +55,7 @@ mesh=bpy.data.meshes.new('Backdrop');p=center-V*2;vv=[p-4*R-4*U,p+4*R-4*U,p+4*R+
 def setframe(k):
  poses=data['body_poses'][k];gposes=data['geom_poses'][k]
  for i,(obj,desc) in enumerate(zip(objects,job['objects'])):
+  if 'visible' in data:obj.hide_render=not bool(data['visible'][k,i])
   if desc['body'] is not None:obj.matrix_world=Matrix(poses[desc['body']].tolist())
   elif desc['geom'] is not None:obj.matrix_world=Matrix(gposes[desc['geom']].tolist())
   if desc.get('flex'):

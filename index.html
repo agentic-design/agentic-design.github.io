@@ -26,9 +26,9 @@
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/viewer.css">
   <link rel="stylesheet" href="assets/method.css">
-  <link rel="stylesheet" href="assets/verification.css">
+  <link rel="stylesheet" href="assets/verification.css?v=focused-verification-1">
   <link rel="stylesheet" href="assets/iterations.css?v=optimization-tabs-1">
-  <script type="module" src="assets/app.js?v=optimization-tabs-1"></script>
+  <script type="module" src="assets/app.js?v=focused-verification-1"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -113,29 +113,72 @@
     </section>
 
     <section class="section container" id="verification" aria-labelledby="verification-title">
-      <div class="section-heading"><h2 id="verification-title">Mechanical verification</h2><p>Verification combines geometric probes, assembly planning, and structural analysis. Select a check to inspect an example from our CAD assemblies and its recorded measurements.</p></div>
-      <div class="verification-checks" role="group" aria-label="Verification steps"><button type="button" data-check="parts" aria-pressed="true" aria-controls="verification-figure"><span>01</span>Solid geometry</button>
-<button type="button" data-check="coverage" aria-pressed="false" aria-controls="verification-figure"><span>02</span>Simulation → CAD</button>
-<button type="button" data-check="joints" aria-pressed="false" aria-controls="verification-figure"><span>03</span>Pins, bores & guides</button>
-<button type="button" data-check="connectivity" aria-pressed="false" aria-controls="verification-figure"><span>04</span>Mechanical connectivity</button>
-<button type="button" data-check="hardware" aria-pressed="false" aria-controls="verification-figure"><span>05</span>Hardware dimensions</button>
-<button type="button" data-check="interference" aria-pressed="false" aria-controls="verification-figure"><span>06</span>Collision checks</button>
-<button type="button" data-check="assembly" aria-pressed="false" aria-controls="verification-figure"><span>07</span>Fastener access</button>
-<button type="button" data-check="masses" aria-pressed="false" aria-controls="verification-figure"><span>08</span>CAD–simulation masses</button>
-<button type="button" data-check="assemble" aria-pressed="false" aria-controls="verification-figure"><span>09</span>Assembly sequence</button>
-<button type="button" data-check="rules" aria-pressed="false" aria-controls="verification-figure"><span>10</span>Spring realization</button>
-<button type="button" data-check="joint_audit" aria-pressed="false" aria-controls="verification-figure"><span>11</span>Motion constraints</button>
-<button type="button" data-check="strength" aria-pressed="false" aria-controls="verification-figure"><span>12</span>Task & jam strength</button>
-<button type="button" data-check="kinematics" aria-pressed="false" aria-controls="verification-figure"><span>13</span>Input–output motion</button>
-<button type="button" data-check="execution" aria-pressed="false" aria-controls="verification-figure"><span>14</span>Task execution</button></div>
-      <div class="verification-toolbar"><label class="sr-only" for="verification-select">Choose a verification step</label><select id="verification-select"><option value="parts">01 · Solid geometry</option><option value="coverage">02 · Simulation → CAD</option><option value="joints">03 · Pins, bores & guides</option><option value="connectivity">04 · Mechanical connectivity</option><option value="hardware">05 · Hardware dimensions</option><option value="interference">06 · Collision checks</option><option value="assembly">07 · Fastener access</option><option value="masses">08 · CAD–simulation masses</option><option value="assemble">09 · Assembly sequence</option><option value="rules">10 · Spring realization</option><option value="joint_audit">11 · Motion constraints</option><option value="strength">12 · Task & jam strength</option><option value="kinematics">13 · Input–output motion</option><option value="execution">14 · Task execution</option></select><div class="verification-nav"><button type="button" data-verification-prev aria-label="Previous verification figure">←</button><button type="button" data-verification-next aria-label="Next verification figure">→</button></div></div>
-      <p class="sr-only" id="verification-status" role="status">1 of 14: Solid geometry</p>
-      <figure class="verification-figure" id="verification-figure">
-        <a id="verification-full" href="assets/verification/parts.png" target="_blank" rel="noopener" aria-label="Open verification figure at full resolution"><img id="verification-image" src="assets/verification/parts.webp" width="2380" height="1360" loading="lazy" alt="Solid geometry check on the medicine-cap opener yoke, with measured walls, bores and envelope."></a>
-        <figcaption><strong id="verification-example">Medicine-cap opener</strong><p id="verification-caption">A printable part must be one closed solid, fit the build volume, and meet feature-size checks.</p><p id="verification-note">Saved check measurements; CAD view illustrates the tested features.</p><div class="verification-downloads"><a href="assets/verification/parts.pdf" data-format="pdf" download>PDF ↓</a><a href="assets/verification/parts.svg" data-format="svg" download>SVG ↓</a><a href="assets/verification/parts.png" data-format="png" download>PNG ↓</a><a href="assets/verification/parts.json" data-format="json" download>Measurements &amp; sources ↓</a></div></figcaption>
-      </figure>
-      <p class="verification-all"><a href="assets/verification/verification-figures.zip" download>Download all 14 figures and their source records ↓</a></p>
-      <noscript><p>Use the complete figure download to browse every verification example without JavaScript.</p></noscript>
+      <div class="section-heading"><h2 id="verification-title">Mechanical verification</h2><p>Three examples show how geometric checks evaluate motion, assembly access, and mechanical constraints. Each view pairs the actual CAD with measurements from its saved verification report.</p></div>
+      <div class="verification-tabs" role="tablist" aria-label="Mechanical verification examples">
+        <button type="button" role="tab" id="verification-tab-motion" aria-controls="verification-motion" aria-selected="true" tabindex="0" data-verification-tab="motion"><span class="verification-number">01</span>Motion & clearance</button>
+        <button type="button" role="tab" id="verification-tab-access" aria-controls="verification-access" aria-selected="false" tabindex="-1" data-verification-tab="access"><span class="verification-number">02</span>Assembly access</button>
+        <button type="button" role="tab" id="verification-tab-guides" aria-controls="verification-guides" aria-selected="false" tabindex="-1" data-verification-tab="guides"><span class="verification-number">03</span>Guide constraints</button>
+      </div>
+      <div class="verification-panel" id="verification-motion" role="tabpanel" aria-labelledby="verification-tab-motion" tabindex="0">
+        <div class="verification-layout">
+          <figure class="verification-film">
+            <video controls muted playsinline preload="none" data-manual-play data-src="assets/verification/highlights/motion.mp4" poster="assets/verification/highlights/motion-poster.webp" width="1200" height="1080" aria-label="Narrow-tip nutcracker: motion & clearance">Your browser does not support video. <a href="assets/verification/highlights/motion.mp4">Download the video.</a></video>
+            <figcaption>Complete 29-part mechanism in recorded motion. Blue: linkage and ram; gold: task object.</figcaption>
+          </figure>
+          <div class="verification-explanation">
+            <p class="verification-example">Narrow-tip nutcracker</p>
+            <h3>Interference across configurations</h3>
+            <p>The toggle linkage drives the narrow contact tip toward the nut. CAD intersection checks evaluate the mechanism across free motion and recorded task configurations.</p>
+            <dl class="verification-results">
+              <div><dt>configurations checked</dt><dd>150</dd></div>
+              <div><dt>overlaps above 1 mm³</dt><dd>0</dd></div>
+            </dl>
+            <p class="verification-evidence">Saved check for the revised narrow-tip design: 13 free-sweep poses, 137 task poses, and 8,180 part-pair tests. Shell separation illustrates the recorded crack threshold; it is not a fracture simulation.</p>
+            <div class="verification-downloads"><a href="assets/verification/highlights/motion.pdf" download>Figure PDF ↓</a><a href="assets/verification/highlights/motion.mp4" download>Video ↓</a><a href="assets/verification/highlights/motion.json" download>Source record ↓</a></div>
+          </div>
+        </div>
+        <details class="verification-stills"><summary>Compare key configurations <span>Figure · PNG / PDF</span></summary><a href="assets/verification/highlights/motion.png" target="_blank" rel="noopener"><img src="assets/verification/highlights/motion.webp" width="2400" height="1140" loading="lazy" alt="Open and compressed configurations of the complete narrow-tip nutcracker."></a></details>
+      </div>
+      <div class="verification-panel" id="verification-access" role="tabpanel" aria-labelledby="verification-tab-access" tabindex="0" hidden>
+        <div class="verification-layout">
+          <figure class="verification-film">
+            <video controls muted playsinline preload="none" data-manual-play data-src="assets/verification/highlights/access.mp4" poster="assets/verification/highlights/access-poster.webp" width="1200" height="1080" aria-label="Padlock key-turner: assembly access">Your browser does not support video. <a href="assets/verification/highlights/access.mp4">Download the video.</a></video>
+            <figcaption>Gold: the inserting shaft. This detail shows the bench subassembly at the shaft-insertion step.</figcaption>
+          </figure>
+          <div class="verification-explanation">
+            <p class="verification-example">Padlock key-turner</p>
+            <h3>Shaft insertion direction</h3>
+            <p>The key and holder obstruct insertion from the front. Approaching from the rear gives the shaft a clear path through the carrier, drum, and holder.</p>
+            <dl class="verification-results">
+              <div><dt>blocked approach</dt><dd>Front</dd></div>
+              <div><dt>clear approach</dt><dd>Rear</dd></div>
+            </dl>
+            <p class="verification-evidence">Prescribed CAD motion illustrates the saved insertion probe. The retaining clip and collar are fitted after this step; the rest of the gripper is outside this subassembly view.</p>
+            <div class="verification-downloads"><a href="assets/verification/highlights/access.pdf" download>Figure PDF ↓</a><a href="assets/verification/highlights/access.mp4" download>Video ↓</a><a href="assets/verification/highlights/access.json" download>Source record ↓</a></div>
+          </div>
+        </div>
+        <details class="verification-stills"><summary>Compare key configurations <span>Figure · PNG / PDF</span></summary><a href="assets/verification/highlights/access.png" target="_blank" rel="noopener"><img src="assets/verification/highlights/access.webp" width="2400" height="1140" loading="lazy" alt="Two shaft approaches: the front is obstructed by the key; the rear path is clear."></a></details>
+      </div>
+      <div class="verification-panel" id="verification-guides" role="tabpanel" aria-labelledby="verification-tab-guides" tabindex="0" hidden>
+        <div class="verification-layout">
+          <figure class="verification-film">
+            <video controls muted playsinline preload="none" data-manual-play data-src="assets/verification/highlights/guides.mp4" poster="assets/verification/highlights/guides-poster.webp" width="1200" height="1080" aria-label="Ethernet gripper: guide constraints">Your browser does not support video. <a href="assets/verification/highlights/guides.mp4">Download the video.</a></video>
+            <figcaption>Blue: moving carriage. Gray: fixed adapter; silver: two guide rods and their retaining collars.</figcaption>
+          </figure>
+          <div class="verification-explanation">
+            <p class="verification-example">Ethernet gripper</p>
+            <h3>Guide engagement over travel</h3>
+            <p>Two rods guide the floating carriage along its intended axis. Perturbation tests check transverse constraints and guide engagement at the travel limits.</p>
+            <dl class="verification-results">
+              <div><dt>audited travel limits</dt><dd>±8 mm</dd></div>
+              <div><dt>reported loose DOFs</dt><dd>0</dd></div>
+            </dl>
+            <p class="verification-evidence">Isolated six-part guide with prescribed motion between the audited limits. The saved audit reports four constrained transverse sides and 16.64 / 16.55 mm engagement at the lower / upper limits.</p>
+            <div class="verification-downloads"><a href="assets/verification/highlights/guides.pdf" download>Figure PDF ↓</a><a href="assets/verification/highlights/guides.mp4" download>Video ↓</a><a href="assets/verification/highlights/guides.json" download>Source record ↓</a></div>
+          </div>
+        </div>
+        <details class="verification-stills"><summary>Compare key configurations <span>Figure · PNG / PDF</span></summary><a href="assets/verification/highlights/guides.png" target="_blank" rel="noopener"><img src="assets/verification/highlights/guides.webp" width="2400" height="1140" loading="lazy" alt="The Ethernet gripper guide at its minus eight and plus eight millimeter travel limits."></a></details>
+      </div>
     </section>
 
     <section class="section container" id="iterations" aria-labelledby="iterations-title">
