@@ -106,13 +106,30 @@ The narrow-tip revision reached 400.19 N in its nominal run, with a 35 N servo c
 
 ## Verification highlights
 
-The **Mechanical verification** section now features three accessible tabs instead of the former fourteen-check gallery:
+The **Mechanical verification** section features four accessible tabs, with FEM selected initially instead of the former fourteen-check gallery:
 
+- **Finite-element analysis:** the card-pickup floating carriage under the saved lifting and jam load cases, freshly recomputed without overwriting research outputs. Task / jam averaged von Mises peaks: 17.11 / 18.91 MPa; maximum displacements: 0.022 / 0.025 mm. Two mesh levels converge with 1.7% change. Both views use the same logarithmic 0.1–30 MPa scale. The default surface is undeformed; the optional ×200 deformation view has an undeformed outline. The interactive viewer also provides a pin-bore close-up, mesh overlay, load arrows, and full CAD assembly context. This is a selected-component analysis, separate from the paper evaluation and any full-design strength gate.
 - **Motion & clearance:** the complete 29-part revised narrow-tip nutcracker, bound to its recorded body poses. The saved report checks 13 free-sweep and 137 task configurations (8,180 part pairs, no overlaps above 1 mm³). The rendered shell separation illustrates the recorded crack threshold, not fracture physics.
 - **Assembly access:** the actual nine-part key-turner bench subassembly at shaft insertion. The front candidate is blocked; the shaft enters from the rear. The retaining clip and collar belong to the subsequent assembly operations. This is prescribed CAD motion illustrating the saved insertion probe.
 - **Guide constraints:** the actual six-part Ethernet-gripper slide detail, moving between its audited ±8 mm limits. The report records four constrained transverse sides, no loose DOFs, and 16.64 / 16.55 mm engagement at the two limits. This is prescribed motion, not a new task rollout.
 
-Each tab has a manually controlled video, concise measurements, an expandable two-view figure, and PDF / MP4 / source JSON downloads. Switching tabs pauses the outgoing video; arrow keys and Home/End select tabs. Source JSON includes mesh inventories, exact input hashes, saved measurements, and rendering scope. Figures are 2400 × 1140 raster PNG/WebP/PDF; videos are 1200 × 1080, 25 fps. New assets are under `assets/verification/highlights/`. The earlier figures remain archived under `assets/verification/` but are no longer featured; in particular, the archived FEM image does not validate the current geometry.
+The three geometric examples have manually controlled videos and expandable two-view figures. FEM opens with a stress figure, task/jam selectors, and a close-up button; its 3D module and 1.3 MB field/CAD buffer load only when requested. The FEM video and comparison figure are expandable. Switching tabs pauses outgoing video; arrow keys and Home/End select tabs. Source records include exact input hashes and rendering scope. Earlier figures remain archived under `assets/verification/` but are no longer featured.
+
+The FEM export retains numerical nodal stresses and displacements from `fem.analyse_part`, with the real tetrahedral boundary mesh and actual CAD context. Colors use the same `turbo` palette and logarithmic normalization in browser, figures, and video. Values below 0.1 MPa use the lowest color. Displayed peak metrics use the solver’s 0.3 mm critical-distance averaging, while surface colors use nodal values (unclipped maxima 23.88 / 26.65 MPa). The 12-second video shows task and jam fields, then varies deformation magnification from ×0 to ×200 while retaining the full jam stress field. It is a visualization of static solutions, not a transient simulation. These fields use inertia relief with a numerical 3–2–1 hold, not an invented physical clamp.
+
+FEM reproduction (research root unless indicated):
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python website/scripts/prepare_fem_highlight.py
+.venv/bin/python website/scripts/export_fem_viewer.py
+npm --prefix website run build:fem
+# Serve website/ at 127.0.0.1:8765. In website/, with Playwright available:
+node scripts/render_fem_browser.cjs
+# Back in the research root:
+.venv/bin/python website/scripts/compose_fem_highlight.py
+```
+
+Numerical intermediate results remain in `outputs/verification_fem/`; published figures, field buffers, video, and provenance are in `assets/verification/fem/`. No research reports, CAD exports, or paper benchmark results are modified.
 
 Reproduce from the research repository root with the research Python environment, FFmpeg, and a separate `bpy==4.5.3` environment:
 

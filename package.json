@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build:viewer": "esbuild src/mechanism-viewer.js --bundle --format=esm --minify --legal-comments=linked --outfile=assets/mechanism-viewer.js"
+    "build:viewer": "esbuild src/mechanism-viewer.js --bundle --format=esm --minify --legal-comments=linked --outfile=assets/mechanism-viewer.js",
+    "build:fem": "esbuild src/fem-viewer.js --bundle --format=esm --minify --legal-comments=linked --outfile=assets/fem-viewer.js"
   },
   "devDependencies": {
     "esbuild": "0.25.10",

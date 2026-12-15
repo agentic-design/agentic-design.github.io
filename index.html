@@ -26,9 +26,9 @@
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/viewer.css">
   <link rel="stylesheet" href="assets/method.css">
-  <link rel="stylesheet" href="assets/verification.css?v=focused-verification-1">
+  <link rel="stylesheet" href="assets/verification.css?v=fem-highlight-1">
   <link rel="stylesheet" href="assets/iterations.css?v=optimization-tabs-1">
-  <script type="module" src="assets/app.js?v=focused-verification-1"></script>
+  <script type="module" src="assets/app.js?v=fem-highlight-1"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -113,13 +113,40 @@
     </section>
 
     <section class="section container" id="verification" aria-labelledby="verification-title">
-      <div class="section-heading"><h2 id="verification-title">Mechanical verification</h2><p>Three examples show how geometric checks evaluate motion, assembly access, and mechanical constraints. Each view pairs the actual CAD with measurements from its saved verification report.</p></div>
+      <div class="section-heading"><h2 id="verification-title">Mechanical verification</h2><p>Finite-element analysis evaluates stress under task and jam loads. Geometric checks assess motion, assembly access, and mechanical constraints. Explore the actual CAD and numerical results below.</p></div>
       <div class="verification-tabs" role="tablist" aria-label="Mechanical verification examples">
-        <button type="button" role="tab" id="verification-tab-motion" aria-controls="verification-motion" aria-selected="true" tabindex="0" data-verification-tab="motion"><span class="verification-number">01</span>Motion & clearance</button>
-        <button type="button" role="tab" id="verification-tab-access" aria-controls="verification-access" aria-selected="false" tabindex="-1" data-verification-tab="access"><span class="verification-number">02</span>Assembly access</button>
-        <button type="button" role="tab" id="verification-tab-guides" aria-controls="verification-guides" aria-selected="false" tabindex="-1" data-verification-tab="guides"><span class="verification-number">03</span>Guide constraints</button>
+        <button type="button" role="tab" id="verification-tab-fem" aria-controls="verification-fem" aria-selected="true" tabindex="0" data-verification-tab="fem"><span class="verification-number">01</span>Finite-element analysis</button>
+        <button type="button" role="tab" id="verification-tab-motion" aria-controls="verification-motion" aria-selected="false" tabindex="-1" data-verification-tab="motion"><span class="verification-number">02</span>Motion & clearance</button>
+        <button type="button" role="tab" id="verification-tab-access" aria-controls="verification-access" aria-selected="false" tabindex="-1" data-verification-tab="access"><span class="verification-number">03</span>Assembly access</button>
+        <button type="button" role="tab" id="verification-tab-guides" aria-controls="verification-guides" aria-selected="false" tabindex="-1" data-verification-tab="guides"><span class="verification-number">04</span>Guide constraints</button>
       </div>
-      <div class="verification-panel" id="verification-motion" role="tabpanel" aria-labelledby="verification-tab-motion" tabindex="0">
+      <div class="verification-panel" id="verification-fem" role="tabpanel" aria-labelledby="verification-tab-fem" tabindex="0">
+        <div class="verification-layout fem-layout">
+          <figure class="fem-figure">
+            <div class="fem-case-controls" role="group" aria-label="FEM load case"><button type="button" data-fem-case="task" aria-pressed="true">Task load</button><button type="button" data-fem-case="jam" aria-pressed="false">Jam load</button><span id="fem-shape-note">Undeformed geometry</span></div>
+            <div class="fem-stage"><img id="fem-poster" src="assets/verification/fem/task.webp" alt="Computed stress field on the card-pickup carriage, with the largest concentration around the pin bore." width="1200" height="850" loading="lazy"><canvas id="fem-canvas" hidden tabindex="0" aria-label="Interactive finite-element stress field. Drag to rotate; arrow keys rotate; plus and minus zoom."></canvas></div>
+            <div class="fem-scale" aria-label="Von Mises stress in megapascals, logarithmic scale from 0.1 or less to 30"><span>von Mises stress <span class="fem-unit">MPa · log scale</span></span><div class="fem-colorbar"></div><div class="fem-scale-ticks"><span>≤0.1</span><span>1</span><span>10</span><span>30</span></div></div>
+            <div class="fem-actions"><button type="button" id="fem-start">Explore FEM in 3D</button><button type="button" id="fem-detail" aria-pressed="false">Inspect pin bore</button></div>
+            <div class="fem-tools" id="fem-tools" hidden>
+              <label>View <select id="fem-view"><option value="stress">Stress field</option><option value="deformation">Deformation ×200</option><option value="assembly">Part in assembly</option></select></label>
+              <label><input type="checkbox" id="fem-mesh"> Mesh</label><label><input type="checkbox" id="fem-loads"> Load arrows</label><button type="button" id="fem-reset">Reset view</button>
+            </div>
+            <figcaption id="fem-status" role="status">Select a load case or inspect the pin bore. Both cases use the same stress scale.</figcaption>
+          </figure>
+          <div class="verification-explanation">
+            <p class="verification-example">Card pickup · floating carriage</p>
+            <h3>Stress at the load-bearing features</h3>
+            <p>Joint and contact forces concentrate stress around the pin bore. The task case uses recorded lifting loads; the jam case holds the output while each carriage applies 31.5 N.</p>
+            <dl class="verification-results"><div><dt>averaged peak stress</dt><dd id="fem-peak">17.11 <small>MPa</small></dd></div><div><dt>maximum displacement</dt><dd id="fem-displacement">0.022 <small>mm</small></dd></div></dl>
+            <p class="verification-evidence">Linear-elastic FEM of printed PLA. This component uses inertia relief with a numerical 3–2–1 restraint. The displayed field is nodal stress; the reported peak is averaged over a 0.3 mm radius. The stress view uses undeformed geometry; the deformation view magnifies displacement ×200.</p>
+            <p class="verification-evidence fem-scope">Recomputed for this component and two selected load cases; mesh refinement changed the governing result by <span id="fem-convergence">1.7</span>%. This example is separate from the paper’s aggregate evaluation.</p>
+            <div class="verification-downloads"><a href="assets/verification/fem/comparison.pdf" download>Figure PDF ↓</a><a href="assets/verification/fem/fem.mp4" download>Video ↓</a><a href="assets/verification/fem/sources.json" download>Source record ↓</a></div>
+          </div>
+        </div>
+        <details class="verification-stills"><summary>Compare task and jam stress <span>Figure · PNG / PDF</span></summary><a href="assets/verification/fem/comparison.png" target="_blank" rel="noopener"><img src="assets/verification/fem/comparison.webp" width="2400" height="1360" loading="lazy" alt="Task and jam stress fields on the card-pickup carriage, displayed with a shared logarithmic stress scale and measured peak stress and displacement."></a></details>
+        <details class="verification-stills fem-video"><summary>Watch the stress and deformation visualization <span>12 seconds</span></summary><video controls muted playsinline preload="none" data-manual-play data-src="assets/verification/fem/fem.mp4" width="1200" height="1160" aria-label="Task and jam FEM fields, followed by explicitly magnified deformation"></video><p>The final segment varies the displacement magnification from ×0 to ×200 while holding the jam stress field fixed. It illustrates a static FEM solution.</p></details>
+      </div>
+      <div class="verification-panel" id="verification-motion" role="tabpanel" aria-labelledby="verification-tab-motion" tabindex="0" hidden>
         <div class="verification-layout">
           <figure class="verification-film">
             <video controls muted playsinline preload="none" data-manual-play data-src="assets/verification/highlights/motion.mp4" poster="assets/verification/highlights/motion-poster.webp" width="1200" height="1080" aria-label="Narrow-tip nutcracker: motion & clearance">Your browser does not support video. <a href="assets/verification/highlights/motion.mp4">Download the video.</a></video>

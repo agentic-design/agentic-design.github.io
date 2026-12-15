@@ -1,5 +1,5 @@
 import { setupIterations } from './iterations.js?v=optimization-tabs-1';
-import { setupVerification } from './verification.js?v=focused-verification-1';
+import { setupVerification } from './verification.js?v=fem-highlight-1';
 import { tasks, mechanisms } from './data.js';
 import { setupMethodFigure } from './method.js';
 
