@@ -1,11 +1,11 @@
 """Export full CAD from the exact historical revision used in each replay.
 Fresh interpreter per case, run from the research root. No current CAD substitution.
 """
-import sys, json, pickle, importlib.util, dataclasses
+import os, sys, json, pickle, importlib.util, dataclasses
 from pathlib import Path
 import numpy as np
 ROOT=Path.cwd();spec=importlib.util.spec_from_file_location('iteration_throughput',ROOT/'dexdesigner/throughput.py');T=importlib.util.module_from_spec(spec);spec.loader.exec_module(T)
-task,condition=sys.argv[1:3];out=ROOT/f'outputs/iteration_renders/{task}_{condition}';meta=json.loads((out/'evidence.json').read_text());ref=meta['study']['commit'];wt=T.use(ref)
+task,condition=sys.argv[1:3];out=Path(os.environ.get('CAD_REPLAY_ROOT',ROOT/'outputs/iteration_renders'))/f'{task}_{condition}';meta=json.loads((out/'evidence.json').read_text());ref=meta['study']['commit'];wt=T.use(ref)
 import trimesh
 from types import SimpleNamespace
 def to_trimesh(solid,tolerance=.05):
@@ -49,6 +49,20 @@ elif task=='card':
   direct=trees[0].query(a)[0]+trees[1].query(b)[0];reverse=trees[0].query(b)[0]+trees[1].query(a)[0]
   if reverse<direct:seats.reverse()
   springs.append(dict(name=sp.name,bodies=[parts[n]['body'] for n in seats],**item))
+ joints=[dataclasses.asdict(j) for j in rec.joints];bonds=[dataclasses.asdict(b) for b in rec.bonds]
+elif task=='plug':
+ from dexdesigner.usecases.rj45_unplug import cad
+ from dexdesigner.usecases.rj45_unplug.design import RJ45Unplug
+ design=RJ45Unplug();rec=cad.build_record(design)
+ for name,part in rec.parts.items():
+  mesh=cp.to_trimesh(part.solid,tolerance=.05);parts[name]=dict(v=np.asarray(mesh.vertices),f=np.asarray(mesh.faces),body=part.body,color=part.colour,kind=part.kind)
+ drawn=cad.spring_ends();shift=(design.stroke-design.q_contact)*1000
+ for side,sign in cad.SIDES:
+  for base,(spring,short,long_,over,inside,seats,duty) in cad.springs(design).items():
+   if base not in drawn:continue  # enclosed centring spring has no explicit CAD solid in this revision
+   ends=np.array(drawn[base],float);ends[:,1]=sign*(ends[:,1]+shift)
+   names=[n+'_'+side for n in seats]
+   springs.append(dict(name=base+'_'+side,ends=ends,bodies=[parts[n]['body'] for n in names],wire=spring.wire*1000,diameter=spring.mean_diameter*1000,turns=spring.active_coils+2))
  joints=[dataclasses.asdict(j) for j in rec.joints];bonds=[dataclasses.asdict(b) for b in rec.bonds]
 else:raise ValueError(task)
 raw=dict(task=task,condition=condition,commit=ref,parts=parts,springs=springs,joints=joints,bonds=bonds)

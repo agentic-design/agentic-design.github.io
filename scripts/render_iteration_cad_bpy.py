@@ -8,7 +8,7 @@ import _cycles
 _cycles.set_device_override("CUDA")
 from mathutils import Vector,Matrix
 ROOT=Path.cwd();case=sys.argv[1];mode=sys.argv[2] if len(sys.argv)>2 else 'preview';samples=int(sys.argv[3]) if len(sys.argv)>3 else 48
-folder=ROOT/'outputs/iteration_renders'/case/'cad-scene';job=json.loads((folder/'scene.json').read_text());data=np.load(folder/'scene.npz');task=job['task'];condition=job['condition']
+folder=Path(os.environ.get('CAD_REPLAY_ROOT',ROOT/'outputs/iteration_renders'))/case/'cad-scene';job=json.loads((folder/'scene.json').read_text());data=np.load(folder/'scene.npz');task=job['task'];condition=job['condition']
 bpy.ops.wm.read_factory_settings(use_empty=True);sc=bpy.context.scene;sc.render.engine='CYCLES';prefs=bpy.context.preferences.addons['cycles'].preferences;prefs.compute_device_type='CUDA';prefs.get_devices()
 for d in prefs.devices:d.use=d.type=='CUDA'
 sc.cycles.device='GPU';sc.cycles.samples=samples;sc.cycles.use_denoising=True;sc.cycles.denoiser='OPENIMAGEDENOISE';sc.cycles.denoising_use_gpu=True;sc.cycles.transparent_max_bounces=24;sc.cycles.max_bounces=6;sc.render.use_persistent_data=True

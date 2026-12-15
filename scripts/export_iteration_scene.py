@@ -1,11 +1,11 @@
 """Bind complete historical CAD, robot visuals and task fixtures to the saved replay.
 Fails on unresolved bodies. Output is a Blender scene packet with explicit part inventory.
 """
-import sys,json,pickle,hashlib,xml.etree.ElementTree as ET
+import os,sys,json,pickle,hashlib,xml.etree.ElementTree as ET
 from pathlib import Path
 import numpy as np, mujoco, trimesh
 from scipy.spatial.transform import Rotation
-ROOT=Path.cwd();case=sys.argv[1];p=ROOT/'outputs/iteration_renders'/case;task,condition=case.split('_');out=p/'cad-scene';out.mkdir(exist_ok=True)
+ROOT=Path.cwd();case=sys.argv[1];p=Path(os.environ.get('CAD_REPLAY_ROOT',ROOT/'outputs/iteration_renders'))/case;task,condition=case.split('_');out=p/'cad-scene';out.mkdir(exist_ok=True)
 m=mujoco.MjModel.from_binary_path(str(p/'model.mjb'));d=mujoco.MjData(m);z=np.load(p/'record.npz');rm=mujoco.MjModel.from_xml_path(str(p/'robot.xml'));rd=mujoco.MjData(rm);mujoco.mj_forward(rm,rd)
 rg=rd.xmat[rm.body('right_gripper').id].reshape(3,3);tg=rd.xpos[rm.body('right_gripper').id]
 refs={rm.body(i).name:(rg.T@rd.xmat[i].reshape(3,3),rg.T@(rd.xpos[i]-tg)) for i in range(rm.nbody)}
@@ -39,6 +39,7 @@ if condition!='stock':
   if part['kind']!='printed':mat='steel'
   if any(s in name for s in ('jaw_finger','jaw_lever','nail','shim_nail')) or (condition=='nolatch' and name in ['link_P3','link_N3']):mat='output' if part['kind']=='printed' else 'steel'
   if name.startswith('adapter'):mat='mount'
+  if task=='plug' and name.startswith(('carrier','presser','foot','blade')):mat='output' if part['kind']=='printed' else 'steel'
   add(name,v,part['f'],mat,bodyid(body))
   # Preserve the simulated pad deflection of the printed compliant fingers.
   if task=='tank' and name.startswith('jaw_finger_'):
@@ -67,10 +68,17 @@ for name in robotnames:
   add(name+f'_visual{j}',v,mesh.faces,'housing' if name in ['right_gripper','right_tip_left','right_tip_right'] else 'arm',bodyid(name))
 for i in range(m.ngeom):
  n=m.geom(i).name
- if not n or '/' in n or 'yam_' in n or n.startswith('right_'):continue
+ if not n or 'yam_' in n or n.startswith('right_'):continue
+ if '/' in n:
+  if task=='plug' and n.startswith('rj45_jack/'):n=n.split('/')[-1]
+  else:continue
  if m.geom_type[i]==mujoco.mjtGeom.mjGEOM_BOX:
   mesh=trimesh.creation.box(extents=2*m.geom_size[i])
  elif m.geom_type[i]==mujoco.mjtGeom.mjGEOM_PLANE:mesh=trimesh.creation.box(extents=[10,10,.02]);mesh.vertices[:,2]-=.01
+ elif m.geom_type[i]==mujoco.mjtGeom.mjGEOM_CAPSULE:
+  radius,half=m.geom_size[i,:2];mesh=trimesh.creation.capsule(radius=radius,height=2*half,count=[12,16]);mesh.vertices-=mesh.bounds.mean(0)
+ elif m.geom_type[i]==mujoco.mjtGeom.mjGEOM_CYLINDER:mesh=trimesh.creation.cylinder(radius=m.geom_size[i,0],height=2*m.geom_size[i,1],sections=24)
+ elif m.geom_type[i]==mujoco.mjtGeom.mjGEOM_SPHERE:mesh=trimesh.creation.icosphere(subdivisions=2,radius=m.geom_size[i,0])
  else:raise ValueError((n,'unsupported task geometry',m.geom_type[i]))
  mat='fixture'
  if n.startswith('table'):mat='table'
@@ -79,15 +87,22 @@ for i in range(m.ngeom):
  elif n.startswith(('cube','card')):mat='object'
  elif n.startswith('tank_'):mat='glass' if any(k in n for k in ['_xp','_xn','_yp','_yn']) else 'tankbase'
  elif n.startswith('tray'):mat='tray'
+ elif task=='plug':
+  body=m.body(m.geom_bodyid[i]).name
+  mat='object' if 'rj45_plug' in body else 'fixture'
  add(n,mesh.vertices,mesh.faces,mat,geom=i)
 if task=='card':
  # Pedestal used in the paper's scene illustration (world.card_objects);
  # the historical contact model fixes the holder surfaces directly to world.
  mesh=trimesh.creation.box(extents=[.030,.046,.014]);mesh.vertices+=np.array([.561,-.2,.759]);add('stand_pedestal',mesh.vertices,mesh.faces,'fixture')
+if task=='plug':
+ # Display-only pedestal under the fixed port row, as with the card holder.
+ mesh=trimesh.creation.box(extents=[.025,.09,.07]);mesh.vertices+=np.array([.411,-.30,.785]);add('port_fixture_support',mesh.vertices,mesh.faces,'fixture')
 if task=='tank':
  mesh=trimesh.creation.box(extents=[.14,.23,.0008]);mesh.vertices+=np.array([.2,-.575,.52]);add('water_level',mesh.vertices,mesh.faces,'water')
 # No silent identity transforms: every part has a recorded body or explicit fixture pose.
 report=dict(case=case,cad_parts=len(raw['parts']) if raw else 0,rendered_cad_parts=(len(raw['parts'])-len(springs)) if raw else 0,animated_springs=len(springs),robot_visual_parts=sum(o['name'].startswith('right_') for o in objects),housing_present=any(o['name']=='right_gripper_visual0' for o in objects),unmapped_parts=[],record_sha256=hashlib.sha256((p/'record.npz').read_bytes()).hexdigest(),cad_sha256=hashlib.sha256((p/'full-cad.pkl').read_bytes()).hexdigest() if raw else None,notes='Full CAD bodies and original robot visual meshes bound to recorded poses. Springs follow both seats. Flexible finger surfaces follow simulated pad deflection; no new gripper mechanics are invented. The card stand pedestal is the display-only support used in the paper scene illustration.')
+if task=='plug':report['notes']=report['notes'].replace('The card stand pedestal is the display-only support used in the paper scene illustration.','A display-only pedestal supports the fixed port row; it does not alter the contact model. The historical CAD explicitly models twelve visible coils; two enclosed centring springs have no separate solid.')
 if condition=='nolatch':report['notes']='New direct-scissor mechanism study: complete CAD including integral terminal gripping fingers and all pivot hardware. All rendered parts follow the simulated bodies. This is not a historical benchmark condition.'
 assert report['housing_present'];assert report['rendered_cad_parts']+len(springs)==report['cad_parts']
 # Verify both spring endpoints remain on their assigned moving seats, throughout the recording.

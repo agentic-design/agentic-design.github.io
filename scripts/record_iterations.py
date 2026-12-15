@@ -4,6 +4,7 @@ Run in a fresh interpreter from the research repository root:
   .venv/bin/python website/scripts/record_iterations.py card stock 0
 The saved rollout is a new replay, compared explicitly with the historical log.
 """
+import os
 import importlib.util
 import json
 import sys
@@ -28,7 +29,7 @@ info['hang'] = calibration.get('hang')
 worktree = T.use(world)
 import mujoco
 
-out = ROOT/f'outputs/iteration_renders/{task}_{condition}'
+out = Path(os.environ.get('CAD_REPLAY_ROOT', ROOT/'outputs/iteration_renders'))/f'{task}_{condition}'
 out.mkdir(parents=True,exist_ok=True)
 # Historical MJCFs may reference a temporary checkout that no longer exists.
 # Resolve only file locations; retain all geometry and physical parameters.

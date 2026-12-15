@@ -27,14 +27,14 @@
   <link rel="stylesheet" href="assets/viewer.css">
   <link rel="stylesheet" href="assets/method.css">
   <link rel="stylesheet" href="assets/verification.css?v=fem-highlight-1">
-  <link rel="stylesheet" href="assets/iterations.css?v=optimization-tabs-1">
-  <script type="module" src="assets/app.js?v=fem-highlight-1"></script>
+  <link rel="stylesheet" href="assets/iterations.css?v=baseline-showcase-1">
+  <script type="module" src="assets/app.js?v=baseline-showcase-1"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <nav class="nav" aria-label="Main navigation">
-      <div class="nav-links"><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#verification">Verification</a><a href="#iterations">Optimization</a><a href="#tasks">Videos</a><a href="#explore">3D models</a><a href="#results">Results</a><a href="assets/paper/agccd.pdf">Paper ↗</a></div>
+      <div class="nav-links"><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#verification">Verification</a><a href="#comparisons">Comparisons</a><a href="#iterations">Optimization</a><a href="#tasks">Videos</a><a href="#explore">3D models</a><a href="#results">Results</a><a href="assets/paper/agccd.pdf">Paper ↗</a></div>
     </nav>
   </header>
   <main id="main">
@@ -206,6 +206,43 @@
         </div>
         <details class="verification-stills"><summary>Compare key configurations <span>Figure · PNG / PDF</span></summary><a href="assets/verification/highlights/guides.png" target="_blank" rel="noopener"><img src="assets/verification/highlights/guides.webp" width="2400" height="1140" loading="lazy" alt="The Ethernet gripper guide at its minus eight and plus eight millimeter travel limits."></a></details>
       </div>
+    </section>
+
+    <section class="section container" id="comparisons" aria-labelledby="comparisons-title">
+      <div class="section-heading"><h2 id="comparisons-title">Task performance</h2><p>Stock fingers and AGCCD receive the same policy-search budget and are evaluated on the same 40 held-out placements per task in simulation. These selected paired trials illustrate improvements in completion and speed.</p></div>
+      <div class="comparison-tabs" role="tablist" aria-label="Stock gripper comparisons">
+        <button type="button" role="tab" id="comparison-tab-plug" aria-controls="comparison-plug" aria-selected="true" tabindex="0" data-comparison-tab="plug">Ethernet unplugging</button>
+        <button type="button" role="tab" id="comparison-tab-card" aria-controls="comparison-card" aria-selected="false" tabindex="-1" data-comparison-tab="card">Card pickup</button>
+        <button type="button" role="tab" id="comparison-tab-tank" aria-controls="comparison-tank" aria-selected="false" tabindex="-1" data-comparison-tab="tank">Water retrieval</button>
+      </div>
+      <div class="comparison-panel" id="comparison-plug" role="tabpanel" aria-labelledby="comparison-tab-plug" tabindex="0">
+        <div class="comparison-intro"><p>Both grippers extract the connector; AGCCD completes the selected trial faster.</p><div class="comparison-playback"><button type="button" data-play-pair aria-label="Play both ethernet unplugging videos from the beginning">Play both</button><button type="button" data-pause-pair disabled>Pause</button><span>2× playback</span></div></div>
+        <div class="comparison-pair">
+          <figure><div class="comparison-column-title"><h3>Stock gripper</h3><span>Stock parallel fingers</span></div><video controls muted playsinline preload="none" data-manual-play data-src="assets/comparisons/plug_stock.mp4" poster="assets/comparisons/plug_stock.webp" width="960" height="960" aria-label="Ethernet unplugging: Stock gripper, selected matched trial">Your browser does not support video. <a href="assets/comparisons/plug_stock.mp4">Download this clip.</a></video><figcaption><p><strong>Successful extraction.</strong> Selected trial: 17.84 s.</p><div class="comparison-metrics"><span><strong>9/40</strong> held-out successes</span><span><strong>29.1</strong> successes/hour</span></div><a href="assets/comparisons/plug_stock.mp4" download>Download video ↓</a></figcaption></figure>
+          <figure><div class="comparison-column-title"><h3>AGCCD</h3><span>Task-specific mechanism + controller</span></div><video controls muted playsinline preload="none" data-manual-play data-src="assets/comparisons/plug_coopt.mp4" poster="assets/comparisons/plug_coopt.webp" width="960" height="960" aria-label="Ethernet unplugging: AGCCD, selected matched trial">Your browser does not support video. <a href="assets/comparisons/plug_coopt.mp4">Download this clip.</a></video><figcaption><p><strong>Successful extraction.</strong> Selected trial: 10.96 s.</p><div class="comparison-metrics"><span><strong>37/40</strong> held-out successes</span><span><strong>158.9</strong> successes/hour</span></div><a href="assets/comparisons/plug_coopt.mp4" download>Download video ↓</a></figcaption></figure>
+        </div>
+        <p class="comparison-selection">Stock selection: successful trial with the greatest extraction distance, after ties in completion time. Both videos use held-out placement 22.</p><p class="comparison-status sr-only" role="status"></p>
+        <details class="performance-data"><summary>Selection and full evaluation data</summary><p>Clips are replays of the saved design, controller, and placement. All replay outcomes match the historical logs. The rates above include all 40 held-out trials; throughput includes failed attempts and a 10-second reset. Clips are illustrative selections, not additional evaluation trials.</p><a href="assets/comparisons/plug.json" download>Selection rule, all trial outcomes, and CAD inventory ↓</a></details>
+      </div>
+      <div class="comparison-panel" id="comparison-card" role="tabpanel" aria-labelledby="comparison-tab-card" tabindex="0" hidden>
+        <div class="comparison-intro"><p>The task-specific mechanism lifts the card and seats it in the holder.</p><div class="comparison-playback"><button type="button" data-play-pair aria-label="Play both card pickup videos from the beginning">Play both</button><button type="button" data-pause-pair disabled>Pause</button><span>2× playback</span></div></div>
+        <div class="comparison-pair">
+          <figure><div class="comparison-column-title"><h3>Stock gripper</h3><span>Stock parallel fingers</span></div><video controls muted playsinline preload="none" data-manual-play data-src="assets/comparisons/card_stock.mp4" poster="assets/comparisons/card_stock.webp" width="960" height="960" aria-label="Card pickup: Stock gripper, selected matched trial">Your browser does not support video. <a href="assets/comparisons/card_stock.mp4">Download this clip.</a></video><figcaption><p><strong>Card not seated.</strong> Selected trial: 11.68 s.</p><div class="comparison-metrics"><span><strong>0/40</strong> held-out successes</span><span><strong>0</strong> successes/hour</span></div><a href="assets/comparisons/card_stock.mp4" download>Download video ↓</a></figcaption></figure>
+          <figure><div class="comparison-column-title"><h3>AGCCD</h3><span>Task-specific mechanism + controller</span></div><video controls muted playsinline preload="none" data-manual-play data-src="assets/comparisons/card_coopt.mp4" poster="assets/comparisons/card_coopt.webp" width="960" height="960" aria-label="Card pickup: AGCCD, selected matched trial">Your browser does not support video. <a href="assets/comparisons/card_coopt.mp4">Download this clip.</a></video><figcaption><p><strong>Card picked up and seated.</strong> Selected trial: 15.00 s.</p><div class="comparison-metrics"><span><strong>37/40</strong> held-out successes</span><span><strong>135.1</strong> successes/hour</span></div><a href="assets/comparisons/card_coopt.mp4" download>Download video ↓</a></figcaption></figure>
+        </div>
+        <p class="comparison-selection">Stock selection: closest final alignment with the slot plane among the 40 trials. This does not indicate a successful grasp. Both videos use held-out placement 13.</p><p class="comparison-status sr-only" role="status"></p>
+        <details class="performance-data"><summary>Selection and full evaluation data</summary><p>Clips are replays of the saved design, controller, and placement. All replay outcomes match the historical logs. The rates above include all 40 held-out trials; throughput includes failed attempts and a 10-second reset. Clips are illustrative selections, not additional evaluation trials.</p><a href="assets/comparisons/card.json" download>Selection rule, all trial outcomes, and CAD inventory ↓</a></details>
+      </div>
+      <div class="comparison-panel" id="comparison-tank" role="tabpanel" aria-labelledby="comparison-tab-tank" tabindex="0" hidden>
+        <div class="comparison-intro"><p>The extended mechanism reaches the cube, retains it during retraction, and delivers it to the tray.</p><div class="comparison-playback"><button type="button" data-play-pair aria-label="Play both water retrieval videos from the beginning">Play both</button><button type="button" data-pause-pair disabled>Pause</button><span>2× playback</span></div></div>
+        <div class="comparison-pair">
+          <figure><div class="comparison-column-title"><h3>Stock gripper</h3><span>Stock parallel fingers</span></div><video controls muted playsinline preload="none" data-manual-play data-src="assets/comparisons/tank_stock.mp4" poster="assets/comparisons/tank_stock.webp" width="960" height="960" aria-label="Water retrieval: Stock gripper, selected matched trial">Your browser does not support video. <a href="assets/comparisons/tank_stock.mp4">Download this clip.</a></video><figcaption><p><strong>Target approach unreachable.</strong> Selected trial: 6.30 s.</p><div class="comparison-metrics"><span><strong>0/40</strong> held-out successes</span><span><strong>0</strong> successes/hour</span></div><a href="assets/comparisons/tank_stock.mp4" download>Download video ↓</a></figcaption></figure>
+          <figure><div class="comparison-column-title"><h3>AGCCD</h3><span>Task-specific mechanism + controller</span></div><video controls muted playsinline preload="none" data-manual-play data-src="assets/comparisons/tank_coopt.mp4" poster="assets/comparisons/tank_coopt.webp" width="960" height="960" aria-label="Water retrieval: AGCCD, selected matched trial">Your browser does not support video. <a href="assets/comparisons/tank_coopt.mp4">Download this clip.</a></video><figcaption><p><strong>Cube delivered to the tray.</strong> Selected trial: 30.02 s.</p><div class="comparison-metrics"><span><strong>21/40</strong> held-out successes</span><span><strong>44.9</strong> successes/hour</span></div><a href="assets/comparisons/tank_coopt.mp4" download>Download video ↓</a></figcaption></figure>
+        </div>
+        <p class="comparison-selection">All stock trials tie at zero cube lift. Placement 6 is shown alongside a successful AGCCD run at the same placement; the stock clip is not uniquely better than the other attempts.</p><p class="comparison-status sr-only" role="status"></p>
+        <details class="performance-data"><summary>Selection and full evaluation data</summary><p>Clips are replays of the saved design, controller, and placement. All replay outcomes match the historical logs. The rates above include all 40 held-out trials; throughput includes failed attempts and a 10-second reset. Clips are illustrative selections, not additional evaluation trials.</p><a href="assets/comparisons/tank.json" download>Selection rule, all trial outcomes, and CAD inventory ↓</a></details>
+      </div>
+      <noscript><style>.comparison-tabs,.comparison-playback{display:none}.comparison-panel[hidden]{display:block!important}.comparison-panel+.comparison-panel{margin-top:40px}</style></noscript>
     </section>
 
     <section class="section container" id="iterations" aria-labelledby="iterations-title">

@@ -1,3 +1,4 @@
+import { setupComparisons } from './comparisons.js?v=baseline-showcase-1';
 import { setupIterations } from './iterations.js?v=optimization-tabs-1';
 import { setupVerification } from './verification.js?v=fem-highlight-1';
 import { tasks, mechanisms } from './data.js';
@@ -236,3 +237,5 @@ $('#copy-citation').addEventListener('click', async () => {
 setupVerification();
 
 setupIterations();
+
+setupComparisons();
