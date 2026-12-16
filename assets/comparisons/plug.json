@@ -132,6 +132,15 @@
       "source": {
         "path": "outputs/paper/throughput_no_effort/plug/stock_124d40d_in_124d40d/episodes.jsonl",
         "sha256": "5ff3a79af13343eae9720d937ea9fe7608459d4e778e5d04050c5e5abd76bc38"
+      },
+      "render_finish": {
+        "scope": "Rendering treatment only; no new simulation or evaluation trial.",
+        "cables": "Five continuous 6 mm cable jackets interpolate the seven recorded segments of each cable. The additional trailing sections curve to fixed resting points on the tabletop; these extensions are illustrative and have no simulated contact or force.",
+        "connector_finish": "Polycarbonate finish on the original connector geometry, eight decorative contact strips per plug, shallow relief ribs within the existing cable envelope, and small edge bevels.",
+        "scene_finish": "Nickel socket surfaces, a powder-coated display fixture, neutral worktop, blue target cable and grey neighbouring cables.",
+        "preserved": "Historical gripper CAD, all mechanism parts, recorded body and connector poses, timing, selected placements, task outcomes, and benchmark rates.",
+        "script": "scripts/ethernet_render_finish.py",
+        "scene_packet_sha256": "08865d34b25cfc989894ad93b4b8eb331982b39ef31a0c4f01731b9f9d3bcf09"
       }
     },
     "coopt": {
@@ -264,6 +273,15 @@
       "source": {
         "path": "outputs/paper/throughput_no_effort/plug/coopt_124d40d_in_124d40d/episodes.jsonl",
         "sha256": "7a5ed50bfe1f524cade1bdd04b96744a0893637ad292480626f0920ac0a9aaa7"
+      },
+      "render_finish": {
+        "scope": "Rendering treatment only; no new simulation or evaluation trial.",
+        "cables": "Five continuous 6 mm cable jackets interpolate the seven recorded segments of each cable. The additional trailing sections curve to fixed resting points on the tabletop; these extensions are illustrative and have no simulated contact or force.",
+        "connector_finish": "Polycarbonate finish on the original connector geometry, eight decorative contact strips per plug, shallow relief ribs within the existing cable envelope, and small edge bevels.",
+        "scene_finish": "Nickel socket surfaces, a powder-coated display fixture, neutral worktop, blue target cable and grey neighbouring cables.",
+        "preserved": "Historical gripper CAD, all mechanism parts, recorded body and connector poses, timing, selected placements, task outcomes, and benchmark rates.",
+        "script": "scripts/ethernet_render_finish.py",
+        "scene_packet_sha256": "ec670b4921e0a4870ce4e96340f024a93eb32f465fa4f9df8ea6ed2975ecd08c"
       }
     }
   },
@@ -3444,5 +3462,5 @@
       }
     }
   },
-  "scope": "Selected illustrative simulation replays, not additional benchmark trials. Full 40-placement rates are shown alongside. Matching recorded design, task world, policy and placement; exact CAD geometry. All outcomes agree with historical logs."
+  "scope": "Selected illustrative simulation replays, not additional benchmark trials. Full 40-placement rates are shown alongside. Matching recorded design, task world, policy and placement; exact historical gripper CAD. Connector finishes and cable rendering are described in render_finish. All outcomes agree with historical logs."
 }

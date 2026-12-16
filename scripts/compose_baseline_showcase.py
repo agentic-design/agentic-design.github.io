@@ -1,10 +1,10 @@
 """Encode selected matched baseline replays as independent native-control videos."""
 from pathlib import Path
-import json,sys
+import json,sys,os
 import numpy as np
 from PIL import Image,ImageDraw
 from render_iterations import font,encoder
-ROOT=Path.cwd();BASE=ROOT/'outputs/baseline_showcase';OUT=ROOT/'website/assets/comparisons'
+ROOT=Path.cwd();BASE=Path(os.environ.get('CAD_REPLAY_ROOT', ROOT/'outputs/baseline_showcase'));OUT=ROOT/'website/assets/comparisons'
 PHASE={'pick':'Pick up card','place':'Seat card in holder','enter':'Approach tank','catch':'Grasp and retract','lift':'Raise from tank','deliver':'Deliver to tray','approach':'Approach connector','unplug':'Extract connector','release':'Release','end':'Trial complete'}
 POSTERS={'card_stock':200,'card_coopt':352,'tank_stock':150,'tank_coopt':520,'plug_stock':320,'plug_coopt':180}
 for case,poster in POSTERS.items():

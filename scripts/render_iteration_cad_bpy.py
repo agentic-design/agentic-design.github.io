@@ -32,6 +32,10 @@ for i,desc in enumerate(job['objects']):
  mesh=bpy.data.meshes.new(desc['name']);mesh.from_pydata(data[f'v{i}'].tolist(),[],data[f'f{i}'].tolist());mesh.update();mesh.shade_smooth();mesh.set_sharp_from_angle(angle=math.radians(32));mesh.materials.append(mats[desc['mat']]);obj=bpy.data.objects.new(desc['name'],mesh);sc.collection.objects.link(obj);objects.append(obj)
  if job.get('hide_robot_arm') and (desc['name'].startswith('right_link') or desc['name'].startswith('right_base')):obj.hide_render=True
  if job.get('hide_task_background') and desc['name'].startswith(('table','ground')):obj.hide_render=True
+finish_update = None
+if task == 'plug' and job.get('ethernet_finish'):
+ from ethernet_render_finish import setup_ethernet_finish
+ finish_update = setup_ethernet_finish(sc, job, data, objects, mats, rgb)
 # Coils retain wire diameter; only pitch changes between the recorded seats.
 springobjects=[]
 for s in job['springs']:
@@ -65,6 +69,7 @@ def setframe(k):
   aa,bb=[poses[b][:3,:3]@pt+poses[b][:3,3] for b,pt in zip(s['bodies'],s['ends'])];axis=bb-aa;length=np.linalg.norm(axis);axis/=length;x=poses[s['bodies'][0]][:3,0].copy();x-=axis*np.dot(x,axis);x/=np.linalg.norm(x);y=np.cross(axis,x)
   t=np.linspace(0,1,n);phase=t*2*np.pi*s['turns'];v=aa+t[:,None]*(bb-aa)+s['diameter']/2*(np.cos(phase)[:,None]*x+np.sin(phase)[:,None]*y)
   sp.points.foreach_set('co',np.c_[v,np.ones(n)].astype(np.float32).ravel())
+ if finish_update:finish_update(k)
 frames=folder/'frames';frames.mkdir(exist_ok=True)
 print('DEVICE',sc.cycles.device,prefs.compute_device_type,[(d.type,d.use) for d in prefs.devices],flush=True)
 indices=[int(len(data['time'])*.5)] if mode=='preview' else list(range(job.get('start_frame',0),len(data['time']),job.get('frame_step',2)))
