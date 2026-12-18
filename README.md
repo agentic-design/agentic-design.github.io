@@ -26,7 +26,7 @@ Push to `main`. `.github/workflows/pages.yml` uploads the static assets and depl
 - `assets/paper/agccd.pdf`: supplied manuscript `_RSS_2027__Agentic_Design (16).pdf`.
 - `assets/media-manifest.json`: all 45 clips, source paths and SHA-256 hashes, rendering notes, sizes, and codec metadata.
 
-The opening illustration annotates the padlock CAD rendering and links to its simulation. The page leads from a short overview and the full abstract to six tasks and paired comparisons. The method, revisions and mechanical checks explain how the designs evolved. Preliminary results and the physical demonstration precede the 3D models, mechanism library and citation.
+The opening illustration annotates the padlock CAD rendering and links to its simulation. The page leads from a short overview and the full abstract to six simulated tasks, a dry-tabletop demonstration of the physical prototype and paired comparisons. The method, revisions and mechanical checks explain how the designs evolved. Preliminary results precede the 3D models, mechanism library and citation.
 
 Task selection draws on [VABAR](https://berkeleyautomation.github.io/vabar-website/). The footer uses the unmodified [UC Berkeley wordmark](https://brand.berkeley.edu/wp-content/themes/gallantry/dist/imgs/logo-uc-berkeley.svg). The header credits the lab with the [official AUTOLAB logo](https://autolab.berkeley.edu/assets/header/logo.svg). Figure 1’s hand-lettered labels, grouped stages, and forward/feedback arrows draw visual inspiration from [Agentic Robotics, Figure 2](https://berkeleyautomation.github.io/agentic-robotics/). Its diagram and code are original; its content adapts AGCCD manuscript version (16), Figure 1 and §IV.
 

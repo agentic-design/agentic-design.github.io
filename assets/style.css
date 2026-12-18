@@ -117,7 +117,7 @@ h4 { font-size: 15px; font-weight: 600; }
 .text-button:hover { text-decoration: underline; }
 
 /* Framework and figures */
-#method, #explore { border-top: 1px solid var(--line); }
+#method { border-top: 1px solid var(--line); }
 figcaption, .media-caption { color: var(--muted); font-size: 13px; line-height: 1.7; margin-top: 14px; }
 .failure-layout { display: grid; grid-template-columns: 1fr 1.1fr; gap: 50px; align-items: center; margin-top: 55px; }
 .failure-layout h3 { margin-bottom: 16px; }
@@ -174,7 +174,7 @@ figcaption, .media-caption { color: var(--muted); font-size: 13px; line-height: 
 .library-caption-separator { margin-inline: 8px; }
 
 /* Evaluation and resources */
-.hardware-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 28px; }
+.hardware-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; }
 .figure-label { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; font-size: 12px; color: var(--muted); }
 .figure-label span:first-child { font-weight: 600; color: var(--ink); }
 .hardware-grid video { height: 340px; width: 100%; object-fit: contain; background: var(--wash); }

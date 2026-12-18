@@ -131,7 +131,9 @@
 
     <section class="section task-section" id="tasks" aria-labelledby="tasks-title">
       <div class="container">
-        <div class="section-heading"><h2 id="tasks-title">Six tasks in simulation</h2><p>Each tool uses a single parallel-jaw actuator. Choose a task to see the full motion or inspect the mechanism up close. <a href="#comparisons">Compare with stock fingers ↓</a></p></div>
+        <div class="section-heading"><h2 id="tasks-title">Six tasks in simulation</h2><p>Each tool uses a single parallel-jaw actuator. Choose a task to see the full motion or inspect the mechanism up close.</p>
+          <div class="related"><a href="#hardware">Physical prototype ↓</a><a href="#comparisons">Compare with stock fingers ↓</a></div>
+        </div>
         <noscript><a href="assets/videos/overview.mp4">Watch the six simulated tasks</a></noscript>
         <div class="task-tabs" id="task-tabs" role="tablist" aria-label="Manipulation tasks"></div>
         <div class="task-panel" id="task-panel" role="tabpanel" aria-labelledby="tab-advil_cap">
@@ -142,6 +144,25 @@
           <div class="task-story" aria-live="polite"><span class="tag" id="task-category"></span><h3 id="task-title"></h3><p id="task-goal"></p><h4>How the mechanism works</h4><p id="task-mechanism"></p><ol id="task-steps"></ol></div>
         </div>
         <p class="media-caption task-note" id="task-note"></p>
+      </div>
+    </section>
+
+    <section class="section container" id="hardware" aria-labelledby="hardware-title">
+      <div class="section-heading">
+        <h2 id="hardware-title">Physical prototype</h2>
+        <p>The team built the gripper from the <a href="#task-scissor_latch">water retrieval simulation</a> and tested it on a dry tabletop. Watch the linkage extend, grasp a block and retract while the latch holds the jaws closed.</p>
+      </div>
+      <div class="hardware-grid">
+        <figure>
+          <div class="figure-label"><span>Physical demonstration</span><span>2× speed</span></div>
+          <video data-src="assets/videos/hardware.mp4" controls muted loop playsinline preload="none" poster="assets/posters/hardware.webp" aria-label="Fabricated retrieval mechanism operating on a dry tabletop"></video>
+          <figcaption>The robot lifts a block from the tabletop. The underwater retrieval results come from simulation.</figcaption>
+        </figure>
+        <figure>
+          <div class="figure-label"><span>Component assembly</span><span>Illustration</span></div>
+          <video data-src="assets/videos/assembly.mp4" controls muted loop playsinline preload="none" poster="assets/posters/assembly.webp" aria-label="Illustrated assembly of the scissor linkage, latch, jaws, and spring"></video>
+          <figcaption>The scissor linkage extends the gripper’s reach. A latch, jaws and spring work together to retain the object.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -395,14 +416,10 @@
       </div>
     </section>
 
-    <section class="section results-section" id="results" aria-labelledby="results-title"><div class="container"><div class="section-heading"><h2 id="results-title">Preliminary simulation results</h2><p>AGCCD completed all six tasks with an average success rate of 83% over 40 held-out placements per task. Stock fingers succeeded only on Ethernet unplugging, where AGCCD increased throughput by 446%. <a href="#hardware">See the physical prototype ↓</a></p></div>
+    <section class="section results-section" id="results" aria-labelledby="results-title"><div class="container"><div class="section-heading"><h2 id="results-title">Preliminary simulation results</h2><p>AGCCD completed all six tasks with an average success rate of 83% over 40 held-out placements per task. Stock fingers succeeded only on Ethernet unplugging, where AGCCD increased throughput by 446%. <a href="#hardware">See the physical prototype ↑</a></p></div>
       <div class="results-figures"><figure><h3>Successful executions per hour</h3><a href="assets/images/throughput.webp" target="_blank" rel="noopener"><img src="assets/images/throughput.webp" width="1130" height="730" loading="lazy" alt="Paper chart comparing stock fingers and AGCCD on six tasks. Stock fingers succeed only on Ethernet unplugging. AGCCD succeeds on all six; error bars are 95% confidence intervals."></a><figcaption>Throughput counts successful executions per hour. Error bars show 95% confidence intervals.</figcaption></figure><figure><h3>Peak stress before and after FEM feedback</h3><a href="assets/images/stress.webp" target="_blank" rel="noopener"><img src="assets/images/stress.webp" width="1130" height="710" loading="lazy" alt="Paper chart showing lower peak stress after finite-element feedback for all six grippers. Tank retrieval remains above the PLA strength threshold."></a><figcaption>Peak stress fell by 56–96% across designs, with a median reduction of 91%. The dotted line marks the strength of PLA.</figcaption></figure></div>
       <p class="results-note"><strong>Strength limit.</strong> Under jam loads, peak stress in the water-retrieval design still exceeded the strength of PLA by 13%. Broader co-design comparisons, failure-diagnosis ablations, and physical evaluation across the six tasks remain future work.</p>
     </div></section>
-
-    <section class="section container" id="hardware" aria-labelledby="hardware-title"><div class="section-heading"><h2 id="hardware-title">Physical prototype</h2><p>The team built the water-retrieval mechanism and tested its motion on a dry tabletop. The first clip illustrates assembly. The second shows the robot grasping a block.</p></div>
-      <div class="hardware-grid"><figure><div class="figure-label"><span>Component assembly</span><span>Assembly illustration</span></div><video data-src="assets/videos/assembly.mp4" controls muted loop playsinline preload="none" poster="assets/posters/assembly.webp" aria-label="Illustrated assembly of the scissor linkage, latch, jaws, and spring"></video><figcaption>A scissor linkage, latch, jaws, and spring turn gripper actuation into reach and object retention.</figcaption></figure><figure><div class="figure-label"><span>Physical demonstration</span><span>Physical robot · 2× speed</span></div><video data-src="assets/videos/hardware.mp4" controls muted loop playsinline preload="none" poster="assets/posters/hardware.webp" aria-label="Fabricated retrieval mechanism operating on a dry tabletop"></video><figcaption>The physical demonstration covers extension, grasping and retraction. The underwater retrieval results come from simulation.</figcaption></figure></div>
-    </section>
 
     <section class="section container" id="explore" aria-labelledby="explore-title">
       <div class="section-heading"><h2 id="explore-title">Interactive 3D models</h2><p>Rotate each assembly and step through its recorded motion to see where the mechanism makes contact with the object. <a href="#library">Browse the mechanism library ↓</a></p></div>
