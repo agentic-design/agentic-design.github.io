@@ -1,6 +1,6 @@
 # AGCCD project website
 
-Static academic project page for **AGCCD: Agentic Gripper and Controller Co-Design with Causal Failure Tracing**. Canonical URL: https://agentic-design.github.io/.
+Static academic project page for **AGCCD: Agentic Gripper and Controller Co-Design with Causal Failure Tracing**. [Project website](https://agentic-design.github.io/) · [arXiv:2612.23116](https://arxiv.org/abs/2612.23116)
 
 ## Preview
 
@@ -26,9 +26,9 @@ Push to `main`. `.github/workflows/pages.yml` uploads the static assets and depl
 - `assets/paper/agccd.pdf`: supplied manuscript `_RSS_2027__Agentic_Design (16).pdf`.
 - `assets/media-manifest.json`: all 45 clips, source paths and SHA-256 hashes, rendering notes, sizes, and codec metadata.
 
-The publication layout uses a video-backed title treatment inspired by [ImPress](https://vr-impress.github.io/), with the supplied manuscript abstract and descriptive scientific section headings. Task selection also draws on [VABAR](https://berkeleyautomation.github.io/vabar-website/). Layout and code are original. The UC Berkeley wordmark is the unmodified official white SVG from [Berkeley’s brand site](https://brand.berkeley.edu/wp-content/themes/gallantry/dist/imgs/logo-uc-berkeley.svg).
+The opening illustration annotates the padlock CAD rendering and links to its simulation. The page leads from a short overview and the full abstract to six tasks and paired comparisons. The method, revisions and mechanical checks explain how the designs evolved. Preliminary results and the physical demonstration precede the 3D models, mechanism library and citation.
 
-The authors appear directly below the title, followed by the Berkeley wordmark and the unmodified [official AUTOLAB logo](https://autolab.berkeley.edu/assets/header/logo.svg) side by side. Figure 1’s hand-lettered labels, grouped stages, and forward/feedback arrows draw visual inspiration from [Agentic Robotics, Figure 2](https://berkeleyautomation.github.io/agentic-robotics/). Its diagram and code are original; its content adapts AGCCD manuscript version (16), Figure 1 and §IV.
+Task selection draws on [VABAR](https://berkeleyautomation.github.io/vabar-website/). The footer uses the unmodified [UC Berkeley wordmark](https://brand.berkeley.edu/wp-content/themes/gallantry/dist/imgs/logo-uc-berkeley.svg). The header credits the lab with the [official AUTOLAB logo](https://autolab.berkeley.edu/assets/header/logo.svg). Figure 1’s hand-lettered labels, grouped stages, and forward/feedback arrows draw visual inspiration from [Agentic Robotics, Figure 2](https://berkeleyautomation.github.io/agentic-robotics/). Its diagram and code are original; its content adapts AGCCD manuscript version (16), Figure 1 and §IV.
 
 ## Interactive method figure
 
@@ -36,12 +36,11 @@ The eight selectable stages explain task inputs, the motion program, mechanism d
 
 The original paper figure remains linked below the interactive adaptation. The controller detail explicitly identifies the padlock graph as a different task example; the physical clip is labeled as a dry-tabletop demonstration. The website diagram illustrates the method and does not run the agent or physics simulation.
 
-## Updating the paper for arXiv
+## Paper and citation
 
-1. Replace `assets/paper/agccd.pdf` with the release PDF.
-2. Add the real arXiv link to both resource areas in `index.html`, replacing the forthcoming text.
-3. Update the citation year, identifier, archive fields, and social metadata as appropriate. The current citation is a 2026 preprint citation, not an accepted-conference claim.
-4. Update results, captions, and figures if they change in the paper. Add a public research-code URL when available; the development repository is currently private.
+The preprint record is [arXiv:2612.23116](https://arxiv.org/abs/2612.23116), first submitted December 14, 2026. The local PDF is the supplied manuscript. The citation in `index.html` follows the [arXiv BibTeX export](https://arxiv.org/bibtex/2612.23116) with braces to preserve the capitalization of AGCCD. Both the copy button and the downloadable `.bib` use the text of `#bibtex`.
+
+When updating the paper, check the scholarly metadata, links, abstract and BibTeX in `index.html` together. Verify results, figure crops, captions and qualification limits against the new manuscript before publishing.
 
 ## Rebuilding the videos and figures
 
@@ -98,9 +97,9 @@ The exporter reads trusted local `outputs/figures_work/frozen/` files, with the 
 
 Research assets are provided as project supplementary material. This repository does not declare a new license over the paper or media.
 
-## Header video
+## Overview video
 
-Run `python scripts/build_hero.py` to rebuild the 24-second, silent title-background montage from the six existing task videos. Source cut points are in `assets/hero-manifest.json`. The background has a static poster and respects the global animation control and reduced-motion preference.
+Run `python scripts/build_hero.py` to rebuild the 24-second, silent overview montage from the six existing task videos. Source cut points are in `assets/hero-manifest.json`. The overview plays on request in a dialog. The video download next to the citation retains the original simultaneous six-task view.
 
 The narrow-tip revision reached 400.19 N in its nominal run, with a 35 N servo cap, no post-crack kernel squeeze, and the kernel remaining on the table. This is a single simulated run, separate from the paper’s reported evaluation; revised FEM and physical validation are not included. Parts, coverage, connectivity, hardware, free/task collision checks, assembly, and masses passed; this is not a full strength gate. The **Contact detail** camera fades surrounding mechanism parts to reveal the tip and shell. The research CAD exports are in `outputs/website_model_revisions/nut_tip/cad/`.
 
@@ -145,7 +144,7 @@ Inputs are the trusted CAD caches in `outputs/verification_visuals/`, the revise
 
 ## Selected stock-gripper comparisons
 
-The **Task performance** section (`#comparisons`) presents Ethernet unplugging, card pickup, and water retrieval in accessible tabs. Each has two independent native video players and a “Play both” control that starts the pair together. Every pair shares its recorded held-out placement; AGCCD succeeds in each selected clip. Full 40-placement rates and throughput remain alongside the examples.
+The **How do stock fingers compare?** section (`#comparisons`) presents Ethernet unplugging, card pickup, and water retrieval in accessible tabs. Each has two independent native video players and a “Play both” control that starts the pair together. Every pair shares its recorded held-out placement; AGCCD succeeds in each selected clip. Full 40-placement rates and throughput remain alongside the examples.
 
 Selections are specified and asserted by `scripts/prepare_baseline_showcase.py`:
 
@@ -165,7 +164,7 @@ The Ethernet comparison videos use continuous cable jackets through the seven re
 
 ## Design optimization and controller recovery
 
-The **Design optimization** section (`#iterations`) presents Water retrieval and Card pickup in accessible task tabs, with Water retrieval selected initially. Switching tabs pauses the outgoing videos. Arrow keys and Home/End switch between examples. Each task labels the baseline or initial design on the left and the revised mechanism on the right. Each tab has two independent video players side by side (stacked on small screens), compact panel captions, and source links. Videos play only when requested and have individual controls. Water retrieval shows a new unlatched scissor-gripper mechanism study beside the recorded final design; card pickup shows recorded stock fingers beside the final mechanism. Success rates remain 0/40 → 20/40 → 37/40 for card pickup and 0/40 → 8/40 → 21/40 for water retrieval, as reported in `docs/ablation_data/throughput.json`. These are three evaluated conditions, not consecutive single-trial optimization scores or a global optimum.
+The **Revising the design after a failure** section (`#iterations`) presents Water retrieval and Card pickup in accessible task tabs, with Water retrieval selected initially. Switching tabs pauses the outgoing videos. Arrow keys and Home/End switch between examples. Each task labels the baseline or initial design on the left and the revised mechanism on the right. Each tab has two independent video players side by side (stacked on small screens), compact panel captions, and source links. Videos play only when requested and have individual controls. Water retrieval shows a new unlatched scissor-gripper mechanism study beside the recorded final design; card pickup shows recorded stock fingers beside the final mechanism. Success rates remain 0/40 → 20/40 → 37/40 for card pickup and 0/40 → 8/40 → 21/40 for water retrieval, as reported in `docs/ablation_data/throughput.json`. These are three evaluated conditions, not consecutive single-trial optimization scores or a global optimum.
 
 The replacement comparison videos render **complete historical CAD** in Blender Cycles: 46 parts for the early latched retrieval assembly, 95 for its M2.5/625-bearing revision, and 49 for the evaluated card mechanism. Original robot visual meshes supply the motor housing, carriages, and stock fingers. Every rigid part is bound to a recorded simulation body; unresolved bindings fail the export. Springs follow both recorded seats, with unchanged wire diameter; the retrieval fingers follow the simulated compliant pad displacement. This restores the visual assembly without modifying contact geometry, dynamics, or outcomes. The card stand pedestal is the display-only support used in the paper scene illustration; the historical contact model fixes the holder surfaces to world.
 

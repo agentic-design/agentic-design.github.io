@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#173b55">
-  <title>AGCCD — Agentic Gripper and Controller Co-Design</title>
+  <meta name="theme-color" content="#ffffff">
+  <title>AGCCD: Agentic Gripper and Controller Co-Design with Causal Failure Tracing</title>
   <meta name="description" content="AGCCD co-designs underactuated robot grippers and closed-loop controllers through causal failure tracing. Six manipulation tasks, 28 mechanisms, and a physical prototype. UC Berkeley.">
   <meta property="og:title" content="AGCCD: Agentic Gripper and Controller Co-Design with Causal Failure Tracing">
-  <meta property="og:description" content="Agentic gripper and controller co-design with causal failure tracing. Research from UC Berkeley.">
+  <meta property="og:description" content="How UC Berkeley researchers use simulated failures to design robot grippers and their controllers together. Explore six tasks and a physical prototype.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://agentic-design.github.io/">
   <meta property="og:image" content="https://agentic-design.github.io/assets/images/social.jpg">
@@ -20,51 +20,171 @@
   <meta name="citation_author" content="Shuangyu Xie">
   <meta name="citation_author" content="Cael Magner">
   <meta name="citation_author" content="Ken Goldberg">
+  <meta name="citation_publication_date" content="2026/12/14">
+  <meta name="citation_arxiv_id" content="2612.23116">
+  <meta name="citation_abstract_html_url" content="https://arxiv.org/abs/2612.23116">
   <meta name="citation_pdf_url" content="https://agentic-design.github.io/assets/paper/agccd.pdf">
   <link rel="canonical" href="https://agentic-design.github.io/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/style.css">
-  <link rel="stylesheet" href="assets/viewer.css">
-  <link rel="stylesheet" href="assets/method.css">
-  <link rel="stylesheet" href="assets/verification.css?v=fem-highlight-1">
-  <link rel="stylesheet" href="assets/iterations.css?v=baseline-showcase-1">
-  <script type="module" src="assets/app.js?v=baseline-showcase-1"></script>
+  <link rel="stylesheet" href="assets/style.css?v=arxiv-1">
+  <link rel="stylesheet" href="assets/viewer.css?v=arxiv-1">
+  <link rel="stylesheet" href="assets/method.css?v=arxiv-1">
+  <link rel="stylesheet" href="assets/verification.css?v=arxiv-1">
+  <link rel="stylesheet" href="assets/iterations.css?v=arxiv-1">
+  <noscript><style>
+    #menu-toggle, #motion-toggle, #copy-citation { display: none; }
+    @media(max-width: 800px) {
+      .site-header { position: static; }
+      .nav { flex-wrap: wrap; padding-block: 12px; }
+      #menu-toggle + #nav-links { display: flex; position: static; box-shadow: none; border: 0; flex-wrap: wrap; padding: 0; }
+    }
+  </style></noscript>
+  <script type="module" src="assets/app.js?v=arxiv-1"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
-    <nav class="nav" aria-label="Main navigation">
-      <div class="nav-links"><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#verification">Verification</a><a href="#comparisons">Comparisons</a><a href="#iterations">Optimization</a><a href="#tasks">Videos</a><a href="#explore">3D models</a><a href="#results">Results</a><a href="assets/paper/agccd.pdf">Paper ↗</a></div>
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#main"><img src="assets/favicon.svg" width="35" height="35" alt="">AGCCD</a>
+      <button id="menu-toggle" aria-expanded="false" aria-controls="nav-links">Menu <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      <div class="nav-links" id="nav-links">
+        <a href="#abstract">Overview</a>
+        <a href="#tasks">Demos</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#explore">3D models</a>
+        <a href="#paper">Citation</a>
+      </div>
+      <button id="motion-toggle" aria-pressed="false" title="Pause animations">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="pause-icon" d="M8 5v14M16 5v14" stroke-width="3"/><path class="play-icon" d="m6 4 14 8-14 8z"/></svg>
+        <span>Pause animations</span>
+      </button>
     </nav>
   </header>
   <main id="main">
     <section class="hero" aria-labelledby="paper-title">
-      <video class="hero-video" muted loop playsinline preload="none" poster="assets/posters/hero.webp" data-src="assets/videos/hero.mp4" aria-hidden="true" tabindex="-1"></video>
-      <div class="hero-shade" aria-hidden="true"></div>
-      <div class="hero-content">
-        <h1 id="paper-title"><span class="paper-acronym">AGCCD<span class="sr-only">:</span></span><span class="paper-title">Agentic Gripper and Controller Co-Design<br> with Causal Failure Tracing</span></h1>
-        <div class="hero-authorship" aria-label="Authors and affiliation">
-          <p class="authors">Uksang Yoo, Anton Kourakin, Alvin Zhu, Kaiyuan Chen,<br class="author-break"> Shuangyu Xie, Cael Magner, and Ken Goldberg</p>
-          <div class="affiliation"><div class="affiliation-logos"><a class="berkeley-brand" href="https://www.berkeley.edu/" aria-label="University of California, Berkeley"><img src="assets/images/berkeley.svg" width="225" height="42" alt="UC Berkeley"></a><a class="autolab-brand" href="https://autolab.berkeley.edu/" aria-label="UC Berkeley AUTOLAB"><img src="assets/images/autolab.svg" width="295" height="90" alt="AUTOLAB"></a></div><p>University of California, Berkeley</p></div>
+      <div class="container hero-content">
+        <div class="hero-copy">
+          <div class="affiliation">
+            <a href="https://autolab.berkeley.edu/"><img src="assets/images/autolab.svg" width="295" height="90" alt="AUTOLAB"></a>
+            <a href="https://www.berkeley.edu/">University of California, Berkeley</a>
+          </div>
+          <h1 id="paper-title"><span class="sr-only">AGCCD: </span>Agentic Gripper and<br> Controller Co-Design<br> <span class="title-accent">with Causal Failure Tracing</span></h1>
+          <p class="authors"><span>Uksang Yoo</span>, <span>Anton Kourakin</span>, <span>Alvin Zhu</span>, <span>Kaiyuan Chen</span>, <span>Shuangyu Xie</span>, <span>Cael Magner</span>, <span>Ken Goldberg</span></p>
+          <div class="resource-links">
+            <a class="button primary" href="https://arxiv.org/abs/2612.23116">arXiv <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            <a class="button" href="assets/paper/agccd.pdf"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H5v20h14V7l-5-5v6h5M9 12h6m-6 4h4"/></svg> Paper PDF</a>
+            <a class="button" id="watch-overview" aria-haspopup="dialog" href="assets/videos/hero.mp4"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 4 14 8-14 8z"/></svg> Overview</a>
+            <a class="button" href="#paper"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H3v7h5c0 3-1 5-4 7M21 5h-6v7h5c0 3-1 5-4 7"/></svg> Cite</a>
+          </div>
         </div>
-        <div class="resource-links">
-          <a class="button" href="assets/paper/agccd.pdf">Paper PDF ↗</a>
-          <a class="button" href="#tasks">Videos</a>
-          <a class="button" href="#explore">Interactive models</a>
-        </div>
-        <p class="publication-status">arXiv submission forthcoming</p>
+        <figure class="hero-figure">
+          <div class="drawing">
+            <img src="assets/images/padlock_key.webp" width="1000" height="728" fetchpriority="high" alt="CAD rendering of the gripper holding a key in a padlock">
+            <svg viewBox="0 0 820 600" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M365 158 265 58H56M276 392 166 502H24M583 501l55 55h142"/>
+              <g fill="currentColor" stroke="white" stroke-width="3">
+                <circle cx="365" cy="158" r="7"/><circle cx="276" cy="392" r="7"/><circle cx="583" cy="501" r="7"/>
+              </g>
+            </svg>
+            <span class="label-base">Gripper base</span>
+            <span class="label-spring">Spring-loaded carriage</span>
+            <span class="label-lock">Padlock</span>
+          </div>
+          <figcaption><a href="#task-padlock_key"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 4 14 8-14 8z"/></svg> Watch the padlock demo</a></figcaption>
+        </figure>
       </div>
-      <div class="hero-caption"><p>Recorded simulation rollouts · Source playback speeds retained</p><button class="text-button" id="motion-toggle" aria-pressed="false">Pause animations Ⅱ</button></div>
     </section>
 
+    <dialog id="overview" aria-labelledby="overview-title">
+      <div class="film-heading">
+        <h2 id="overview-title">Six tasks in simulation</h2>
+        <form method="dialog"><button aria-label="Close video" autofocus><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+      </div>
+      <video data-src="assets/videos/hero.mp4" data-manual-play controls playsinline muted preload="none" poster="assets/posters/hero.webp" aria-label="Montage of the six simulated tasks"></video>
+      <p>Selected clips from six separate simulations at the indicated playback speeds.</p>
+    </dialog>
 
-    <section class="section abstract-section container" id="abstract" aria-labelledby="abstract-title">
-      <h2 id="abstract-title">Abstract</h2>
-      <p class="abstract-text">The manipulation capabilities of a robot depend jointly on its gripper design and controller. Task-level performance provides limited information about how to revise either. We propose AGCCD, an agentic AI framework that designs both a gripper and its controller, synthesizing a multi-part underactuated mechanism for a single-actuator parallel-jaw gripper together with the closed-loop control code that operates it. Given a natural language task description, models of the objects and environment, and success criteria, AGCCD uses a design harness comprising a library of 28 parametric mechanisms, reusable CAD components, physics simulation, and mechanical verification tools. Agents specify the desired mechanism motions, forces, and contact events with respect to gripper actuation as a motion program, synthesize mechanisms and executable control code, trace failures in simulated execution to their causes, and iteratively revise the mechanical design and controller. We evaluate AGCCD on six manipulation tasks that require mechanical sequencing, alignment, force amplification, and reach extension. In preliminary simulation experiments, AGCCD completes all six tasks, whereas stock gripper fingers succeed only on Ethernet cable unplugging, for which AGCCD improves throughput by 446%. Revisions guided by finite-element feedback reduce peak stress by a median of 91%. We also demonstrate a synthesized mechanism on a physical robot.</p>
+    <section class="section container abstract-section" id="abstract" aria-labelledby="abstract-title">
+      <div>
+        <h2 id="abstract-title">Overview</h2>
+        <p>AGCCD designs a gripper and its controller together. When a simulated task fails, the agent traces the failure to the first interaction that went wrong. In the <a href="#iterations">retrieval example</a>, the gripper catches a cube but drops it as it retracts. A latch keeps the jaws closed during the lift.</p>
+        <details class="abstract-text">
+          <summary>Full abstract</summary>
+          <div>
+            <p>The manipulation capabilities of a robot depend jointly on its gripper design and controller. Task-level performance provides limited information about how to revise either. We propose AGCCD, an agentic AI framework that designs both a gripper and its controller, synthesizing a multi-part underactuated mechanism for a single-actuator parallel-jaw gripper together with the closed-loop control code that operates it.</p>
+            <p>Given a natural language task description, models of the objects and environment, and success criteria, AGCCD uses a design harness comprising a library of 28 parametric mechanisms, reusable CAD components, physics simulation, and mechanical verification tools. Agents specify the desired mechanism motions, forces, and contact events with respect to gripper actuation as a motion program, synthesize mechanisms and executable control code, trace failures in simulated execution to their causes, and iteratively revise the mechanical design and controller.</p>
+            <p>We evaluate AGCCD on six manipulation tasks that require mechanical sequencing, alignment, force amplification, and reach extension. In preliminary simulation experiments, AGCCD completes all six tasks, whereas stock gripper fingers succeed only on Ethernet cable unplugging, for which AGCCD improves throughput by 446%. Revisions guided by finite-element feedback reduce peak stress by a median of 91%. We also demonstrate a synthesized mechanism on a physical robot.</p>
+          </div>
+        </details>
+      </div>
+      <aside class="highlights" aria-labelledby="highlights-title">
+        <h3 id="highlights-title">Preliminary simulation results</h3>
+        <dl>
+          <div><dt>Average success across six tasks</dt><dd>83%</dd></div>
+          <div><dt>Ethernet unplugging throughput vs. stock fingers</dt><dd>+446%</dd></div>
+          <div><dt>Median reduction in peak stress</dt><dd>91%</dd></div>
+        </dl>
+        <a href="#results">See results and limitations <span aria-hidden="true">↓</span></a>
+      </aside>
+    </section>
+
+    <section class="section task-section" id="tasks" aria-labelledby="tasks-title">
+      <div class="container">
+        <div class="section-heading"><h2 id="tasks-title">Six tasks in simulation</h2><p>Each tool uses a single parallel-jaw actuator. Choose a task to see the full motion or inspect the mechanism up close. <a href="#comparisons">Compare with stock fingers ↓</a></p></div>
+        <noscript><a href="assets/videos/overview.mp4">Watch the six simulated tasks</a></noscript>
+        <div class="task-tabs" id="task-tabs" role="tablist" aria-label="Manipulation tasks"></div>
+        <div class="task-panel" id="task-panel" role="tabpanel" aria-labelledby="tab-advil_cap">
+          <div class="task-media"><div class="view-toolbar"><div class="view-switch" role="group" aria-label="Video view"><button data-view="wide" aria-pressed="true">Full task</button><button data-view="detail" aria-pressed="false">Mechanism close-up</button><button data-view="below" aria-pressed="false" hidden>Underside</button></div><span class="simulation-label">Simulation</span></div>
+            <video id="task-video" controls muted loop playsinline preload="none" poster="assets/posters/advil_cap.webp" aria-label="Selected task demonstration"></video>
+            <div class="video-footer"><span id="task-speed">1× playback</span><a id="task-download" href="assets/videos/advil_cap.mp4" download>Download clip <span aria-hidden="true">↓</span></a></div>
+          </div>
+          <div class="task-story" aria-live="polite"><span class="tag" id="task-category"></span><h3 id="task-title"></h3><p id="task-goal"></p><h4>How the mechanism works</h4><p id="task-mechanism"></p><ol id="task-steps"></ol></div>
+        </div>
+        <p class="media-caption task-note" id="task-note"></p>
+      </div>
+    </section>
+
+    <section class="section container" id="comparisons" aria-labelledby="comparisons-title">
+      <div class="section-heading"><h2 id="comparisons-title">How do stock fingers compare?</h2><p>Both controllers had the same search budget. These paired clips show selected trials from the same 40 held-out placements per task. <a href="#results">See results across all six tasks ↓</a></p></div>
+      <div class="comparison-tabs" role="tablist" aria-label="Stock gripper comparisons">
+        <button type="button" role="tab" id="comparison-tab-plug" aria-controls="comparison-plug" aria-selected="true" tabindex="0" data-comparison-tab="plug">Ethernet unplugging</button>
+        <button type="button" role="tab" id="comparison-tab-card" aria-controls="comparison-card" aria-selected="false" tabindex="-1" data-comparison-tab="card">Card pickup</button>
+        <button type="button" role="tab" id="comparison-tab-tank" aria-controls="comparison-tank" aria-selected="false" tabindex="-1" data-comparison-tab="tank">Water retrieval</button>
+      </div>
+      <div class="comparison-panel" id="comparison-plug" role="tabpanel" aria-labelledby="comparison-tab-plug" tabindex="0">
+        <div class="comparison-intro"><p>Both grippers extract the blue target cable; AGCCD completes the selected trial faster.</p><div class="comparison-playback"><button type="button" data-play-pair aria-label="Play both ethernet unplugging videos from the beginning">Play both</button><button type="button" data-pause-pair disabled>Pause</button><span>2× playback</span></div></div>
+        <div class="comparison-pair">
+          <figure><div class="comparison-column-title"><h3>Stock gripper</h3><span>Stock parallel fingers</span></div><video controls muted playsinline preload="none" data-manual-play data-src="assets/comparisons/plug_stock.mp4?v=ethernet-2" poster="assets/comparisons/plug_stock.webp?v=ethernet-2" width="960" height="960" aria-label="Ethernet unplugging: Stock gripper, selected matched trial">Your browser does not support video. <a href="assets/comparisons/plug_stock.mp4?v=ethernet-2">Download this clip.</a></video><figcaption><p><strong>Successful extraction.</strong> Selected trial: 17.84 s.</p><div class="comparison-metrics"><span><strong>9/40</strong> held-out successes</span><span><strong>29.1</strong> successes/hour</span></div><a href="assets/comparisons/plug_stock.mp4?v=ethernet-2" download>Download video ↓</a></figcaption></figure>
+          <figure><div class="comparison-column-title"><h3>AGCCD</h3><span>Task-specific mechanism + controller</span></div><video controls muted playsinline preload="none" data-manual-play data-src="assets/comparisons/plug_coopt.mp4?v=ethernet-2" poster="assets/comparisons/plug_coopt.webp?v=ethernet-2" width="960" height="960" aria-label="Ethernet unplugging: AGCCD, selected matched trial">Your browser does not support video. <a href="assets/comparisons/plug_coopt.mp4?v=ethernet-2">Download this clip.</a></video><figcaption><p><strong>Successful extraction.</strong> Selected trial: 10.96 s.</p><div class="comparison-metrics"><span><strong>37/40</strong> held-out successes</span><span><strong>158.9</strong> successes/hour</span></div><a href="assets/comparisons/plug_coopt.mp4?v=ethernet-2" download>Download video ↓</a></figcaption></figure>
+        </div>
+        <p class="comparison-selection">Stock selection: successful trial with the greatest extraction distance, after ties in completion time. Both videos use held-out placement 22.</p><p class="comparison-status sr-only" role="status"></p>
+        <details class="performance-data"><summary>Selection and full evaluation data</summary><p>Clips are replays of the saved design, controller, and placement. All replay outcomes match the historical logs. The rates above include all 40 held-out trials; throughput includes failed attempts and a 10-second reset. Clips are illustrative selections, not additional evaluation trials. Cable jackets interpolate the recorded segments; extended slack tails and connector finishes are visual detail.</p><a href="assets/comparisons/plug.json?v=ethernet-2" download>Selection rule, all trial outcomes, and CAD inventory ↓</a></details>
+      </div>
+      <div class="comparison-panel" id="comparison-card" role="tabpanel" aria-labelledby="comparison-tab-card" tabindex="0" hidden>
+        <div class="comparison-intro"><p>The task-specific mechanism lifts the card and seats it in the holder.</p><div class="comparison-playback"><button type="button" data-play-pair aria-label="Play both card pickup videos from the beginning">Play both</button><button type="button" data-pause-pair disabled>Pause</button><span>2× playback</span></div></div>
+        <div class="comparison-pair">
+          <figure><div class="comparison-column-title"><h3>Stock gripper</h3><span>Stock parallel fingers</span></div><video controls muted playsinline preload="none" data-manual-play data-src="assets/comparisons/card_stock.mp4" poster="assets/comparisons/card_stock.webp" width="960" height="960" aria-label="Card pickup: Stock gripper, selected matched trial">Your browser does not support video. <a href="assets/comparisons/card_stock.mp4">Download this clip.</a></video><figcaption><p><strong>Card not seated.</strong> Selected trial: 11.68 s.</p><div class="comparison-metrics"><span><strong>0/40</strong> held-out successes</span><span><strong>0</strong> successes/hour</span></div><a href="assets/comparisons/card_stock.mp4" download>Download video ↓</a></figcaption></figure>
+          <figure><div class="comparison-column-title"><h3>AGCCD</h3><span>Task-specific mechanism + controller</span></div><video controls muted playsinline preload="none" data-manual-play data-src="assets/comparisons/card_coopt.mp4" poster="assets/comparisons/card_coopt.webp" width="960" height="960" aria-label="Card pickup: AGCCD, selected matched trial">Your browser does not support video. <a href="assets/comparisons/card_coopt.mp4">Download this clip.</a></video><figcaption><p><strong>Card picked up and seated.</strong> Selected trial: 15.00 s.</p><div class="comparison-metrics"><span><strong>37/40</strong> held-out successes</span><span><strong>135.1</strong> successes/hour</span></div><a href="assets/comparisons/card_coopt.mp4" download>Download video ↓</a></figcaption></figure>
+        </div>
+        <p class="comparison-selection">Stock selection: closest final alignment with the slot plane among the 40 trials. This does not indicate a successful grasp. Both videos use held-out placement 13.</p><p class="comparison-status sr-only" role="status"></p>
+        <details class="performance-data"><summary>Selection and full evaluation data</summary><p>Clips are replays of the saved design, controller, and placement. All replay outcomes match the historical logs. The rates above include all 40 held-out trials; throughput includes failed attempts and a 10-second reset. Clips are illustrative selections, not additional evaluation trials.</p><a href="assets/comparisons/card.json" download>Selection rule, all trial outcomes, and CAD inventory ↓</a></details>
+      </div>
+      <div class="comparison-panel" id="comparison-tank" role="tabpanel" aria-labelledby="comparison-tab-tank" tabindex="0" hidden>
+        <div class="comparison-intro"><p>The extended mechanism reaches the cube, retains it during retraction, and delivers it to the tray.</p><div class="comparison-playback"><button type="button" data-play-pair aria-label="Play both water retrieval videos from the beginning">Play both</button><button type="button" data-pause-pair disabled>Pause</button><span>2× playback</span></div></div>
+        <div class="comparison-pair">
+          <figure><div class="comparison-column-title"><h3>Stock gripper</h3><span>Stock parallel fingers</span></div><video controls muted playsinline preload="none" data-manual-play data-src="assets/comparisons/tank_stock.mp4" poster="assets/comparisons/tank_stock.webp" width="960" height="960" aria-label="Water retrieval: Stock gripper, selected matched trial">Your browser does not support video. <a href="assets/comparisons/tank_stock.mp4">Download this clip.</a></video><figcaption><p><strong>Target approach unreachable.</strong> Selected trial: 6.30 s.</p><div class="comparison-metrics"><span><strong>0/40</strong> held-out successes</span><span><strong>0</strong> successes/hour</span></div><a href="assets/comparisons/tank_stock.mp4" download>Download video ↓</a></figcaption></figure>
+          <figure><div class="comparison-column-title"><h3>AGCCD</h3><span>Task-specific mechanism + controller</span></div><video controls muted playsinline preload="none" data-manual-play data-src="assets/comparisons/tank_coopt.mp4" poster="assets/comparisons/tank_coopt.webp" width="960" height="960" aria-label="Water retrieval: AGCCD, selected matched trial">Your browser does not support video. <a href="assets/comparisons/tank_coopt.mp4">Download this clip.</a></video><figcaption><p><strong>Cube delivered to the tray.</strong> Selected trial: 30.02 s.</p><div class="comparison-metrics"><span><strong>21/40</strong> held-out successes</span><span><strong>44.9</strong> successes/hour</span></div><a href="assets/comparisons/tank_coopt.mp4" download>Download video ↓</a></figcaption></figure>
+        </div>
+        <p class="comparison-selection">All stock trials tie at zero cube lift. Placement 6 is shown alongside a successful AGCCD run at the same placement; the stock clip is not uniquely better than the other attempts.</p><p class="comparison-status sr-only" role="status"></p>
+        <details class="performance-data"><summary>Selection and full evaluation data</summary><p>Clips are replays of the saved design, controller, and placement. All replay outcomes match the historical logs. The rates above include all 40 held-out trials; throughput includes failed attempts and a 10-second reset. Clips are illustrative selections, not additional evaluation trials.</p><a href="assets/comparisons/tank.json" download>Selection rule, all trial outcomes, and CAD inventory ↓</a></details>
+      </div>
+      <noscript><style>.comparison-tabs,.comparison-playback{display:none}.comparison-panel[hidden]{display:block!important}.comparison-panel+.comparison-panel{margin-top:40px}</style></noscript>
     </section>
 
     <section class="section container" id="method" aria-labelledby="method-title">
-      <div class="section-heading"><h2 id="method-title">Method</h2><p>AGCCD jointly synthesizes an underactuated gripper mechanism and its closed-loop controller. Mechanical verification and simulated execution provide feedback for revisions to the design, controller, and manipulation strategy.</p></div>
+      <div class="section-heading"><h2 id="method-title">How AGCCD works</h2><p>The agent starts with a task description, models of the objects and environment, and criteria for success. It plans the contacts and forces the task requires, then designs a mechanism and writes the control code to produce them.</p>
+        <div class="related"><a href="#iterations">Design revisions ↓</a><a href="#verification">Mechanical checks ↓</a></div></div>
       <figure class="method-figure" id="method-figure" aria-labelledby="method-figure-title" aria-describedby="method-figure-caption">
         <div class="method-figure-heading"><h3 id="method-figure-title">Gripper and controller co-design</h3><p>Select a stage to inspect its role and the retrieval example.</p></div>
         <div class="method-diagram" aria-label="Interactive AGCCD pipeline">
@@ -106,14 +226,81 @@
             <p id="method-media-caption">Component assembly illustration</p>
           </div>
         </div>
-        <figcaption id="method-figure-caption"><strong>Figure 1.</strong> Interactive adaptation of the paper’s overview. The agent jointly revises the mechanism and its controller using mechanical verification and simulated execution. The physical prototype is demonstrated on a dry tabletop. <a href="assets/images/overview.webp" target="_blank" rel="noopener">View the original paper figure ↗</a></figcaption>
+        <figcaption id="method-figure-caption"><strong>Figure 1.</strong> Interactive adaptation of the paper’s overview. <a href="assets/images/overview.webp" target="_blank" rel="noopener">View the original paper figure ↗</a></figcaption>
         <noscript><p>Stage selection requires JavaScript. <a href="assets/images/overview.webp">Open the complete paper figure</a>.</p></noscript>
       </figure>
-      <div class="failure-layout" id="failure-tracing"><div><h3>Causal failure tracing</h3><p>The agent identifies the earliest failed interaction and tests candidate causes through targeted modifications and repeated simulation. The framework distinguishes four categories of limitations.</p><div class="failure-list"><div><b>Mechanical</b><span>Change geometry, topology, motion range, or force transmission.</span></div><div><b>Controller</b><span>Adjust robot motion, actuation, or observation-conditioned recovery.</span></div><div><b>Strategy</b><span>Revise the motion program and, when needed, both design and control.</span></div><div><b>Observability</b><span>Constrain uncertain states or make mechanical events detectable.</span></div></div></div><figure class="controller-figure"><a href="assets/images/controller.webp" target="_blank" rel="noopener"><img src="assets/images/controller.webp" width="1004" height="864" loading="lazy" alt="Padlock control graph with observation, insertion, turning, success checks, and retry branches."></a><figcaption>Closed-loop control for padlock unlocking. Checks and conditional branches let the robot retry after a failed interaction.</figcaption></figure></div>
+      <div class="failure-layout" id="failure-tracing"><div><h3>Causal failure tracing</h3><p>If a key misses the keyway, the tool may need better alignment or the controller may need to retry. The agent tests possible causes by changing the design or controller and rerunning the simulation.</p><div class="failure-list"><div><b>Mechanical</b><span>Change geometry, topology, motion range, or force transmission.</span></div><div><b>Controller</b><span>Adjust robot motion, actuation, or observation-conditioned recovery.</span></div><div><b>Strategy</b><span>Revise the motion program and, when needed, both design and control.</span></div><div><b>Observability</b><span>Constrain uncertain states or make mechanical events detectable.</span></div></div></div><figure class="controller-figure"><a href="assets/images/controller.webp" target="_blank" rel="noopener"><img src="assets/images/controller.webp" width="1004" height="864" loading="lazy" alt="Padlock control graph with observation, insertion, turning, success checks, and retry branches."></a><figcaption>Closed-loop control for padlock unlocking. Checks and conditional branches let the robot retry after a failed interaction.</figcaption></figure></div>
+    </section>
+
+    <section class="section container" id="iterations" aria-labelledby="iterations-title">
+      <div class="section-heading performance-heading"><h2 id="iterations-title">Revising the design after a failure</h2><p>Compare two mechanical revisions, then follow the controller as it recovers from a missed grasp.</p></div>
+      <div class="optimization-tabs" role="tablist" aria-label="Design optimization examples">
+        <button type="button" role="tab" id="optimization-tab-water" aria-controls="optimization-water" aria-selected="true" tabindex="0" data-optimization-tab="water"><span aria-hidden="true">01</span> Water retrieval</button>
+        <button type="button" role="tab" id="optimization-tab-card" aria-controls="optimization-card" aria-selected="false" tabindex="-1" data-optimization-tab="card"><span aria-hidden="true">02</span> Card pickup</button>
+      </div>
+      <article class="performance-task" id="optimization-water" role="tabpanel" aria-labelledby="optimization-tab-water">
+        <div class="performance-task-heading"><h3 id="retrieval-performance-title">Retaining the grasp during retraction</h3><p>The initial scissor gripper releases the cube as it folds. The revised mechanism adds a latch to keep the jaws closed.</p></div>
+        <div class="performance-pair">
+          <figure class="design-panel design-panel-initial">
+            <div class="design-stage"><span class="stage-index" aria-hidden="true">01</span><div><span class="stage-label">Initial design</span><h4>Scissor gripper · no latch</h4></div></div>
+            <video id="unlatched-video" controls muted playsinline preload="none" data-manual-play data-src="assets/iterations/water-unlatched.mp4" poster="assets/iterations/water-unlatched.webp" width="920" height="1020" aria-label="Scissor gripper without a latch: grasp, lift, and drop during retraction"></video>
+            <figcaption><p><strong>Grasp lost.</strong> The jaws reopen during retraction, dropping the cube back into the tank.</p><span class="performance-source">Mechanism study · 1× playback</span></figcaption>
+            <a class="performance-download" href="assets/iterations/water-unlatched.mp4" download>Download video ↓</a>
+          </figure>
+          <figure class="design-panel design-panel-revised">
+            <div class="design-stage"><span class="stage-index" aria-hidden="true">02</span><div><span class="stage-label">Revised design</span><h4>Latch added</h4></div></div>
+            <video id="latched-video" controls muted playsinline preload="none" data-manual-play data-src="assets/iterations/water-final.mp4" poster="assets/iterations/water-final.webp" width="920" height="1020" aria-label="Final scissor-latch gripper retaining the cube during retraction and delivering it to the tray"></video>
+            <figcaption><p><strong>Grasp retained.</strong> The latch holds the jaws closed through retraction; the cube is delivered to the tray.</p><span class="performance-source">Recorded evaluation rollout · 2× playback · 21/40 successes</span></figcaption>
+            <a class="performance-download" href="assets/iterations/water-final.mp4" download>Download video ↓</a>
+          </figure>
+        </div>
+        <p class="performance-note">Initial: an illustrative unlatched variant. Revised: the recorded final design. Each video has independent playback controls.</p>
+        <details class="performance-data"><summary>Evaluation data and rendering sources</summary><p>The paper’s water-retrieval benchmark reports 0/40 successes with stock fingers, 8/40 with an early latched design, and 21/40 with the final design, using the same placements and policy-search budget. The unlatched study above has no benchmark score.</p><div class="iteration-downloads"><a href="assets/iterations/water-unlatched.json" download>Unlatched study &amp; CAD checks ↓</a><a href="assets/iterations/tank-cad-comparison.json" download>Recorded evaluation data ↓</a><a href="assets/iterations/cad-render-audit.json" download>Historical CAD inventory ↓</a></div></details>
+      </article>
+      <article class="performance-task" id="optimization-card" role="tabpanel" aria-labelledby="optimization-tab-card" hidden>
+        <div class="performance-task-heading"><h3 id="card-performance-title">Picking up a card from a flat surface</h3><p>Stock fingers leave the card on the mat. A slider-crank mechanism introduces a thin contact surface beneath the card.</p></div>
+        <div class="performance-pair">
+          <figure class="design-panel design-panel-initial">
+            <div class="design-stage"><span class="stage-index" aria-hidden="true">01</span><div><span class="stage-label">Baseline</span><h4>Stock parallel fingers</h4></div></div>
+            <video id="card-stock-video" controls muted playsinline preload="none" data-manual-play data-src="assets/iterations/card-stock.mp4" poster="assets/iterations/card-stock.webp" width="920" height="764" aria-label="Stock parallel fingers leaving the card on the mat"></video>
+            <figcaption><p><strong>Card remains on the mat.</strong> The stock fingers fail to lift it from the surface.</p><span class="performance-source">Recorded evaluation rollout · 0/40 held-out successes</span></figcaption>
+            <a class="performance-download" href="assets/iterations/card-stock.mp4" download>Download video ↓</a>
+          </figure>
+          <figure class="design-panel design-panel-revised">
+            <div class="design-stage"><span class="stage-index" aria-hidden="true">02</span><div><span class="stage-label">Task-specific design</span><h4>Slider-crank pickup</h4></div></div>
+            <video id="card-final-video" controls muted playsinline preload="none" data-manual-play data-src="assets/iterations/card-final.mp4" poster="assets/iterations/card-final.webp" width="920" height="764" aria-label="Final card-pickup mechanism lifting the card and seating it in the holder"></video>
+            <figcaption><p><strong>Card picked up and placed.</strong> The mechanism slides beneath the card, tips it into a grasp, and seats it in the holder.</p><span class="performance-source">Recorded evaluation rollout · 37/40 held-out successes</span></figcaption>
+            <a class="performance-download" href="assets/iterations/card-final.mp4" download>Download video ↓</a>
+          </figure>
+        </div>
+        <p class="performance-note">Matched placement from the held-out evaluation; success rates use all 40 placements with the same policy-search budget. Recorded rollouts are shown at 2× speed.</p>
+        <div class="iteration-downloads"><a href="assets/iterations/card-cad-comparison.json" download>Evaluation data &amp; sources ↓</a></div>
+      </article>
+      <noscript><style>.optimization-tabs{display:none}.performance-task[hidden]{display:block!important}.performance-task+.performance-task{margin-top:40px}</style></noscript>
+      <figure class="recovery-figure" aria-labelledby="recovery-title">
+        <div class="recovery-heading"><h3 id="recovery-title">Controller recovery after a missed grasp</h3><p>A fixed sequence proceeds after the grasp. The feedback graph checks whether the cube rose, and can open, shift, and try again. Select a recorded configuration to follow the executed branch.</p></div>
+        <div class="recovery-layout">
+          <a id="recovery-full" href="assets/iterations/recovery-3.png" target="_blank" rel="noopener" aria-label="Open the selected CAD rendering at full resolution"><img id="recovery-image" src="assets/iterations/recovery-3.webp" width="900" height="1394" loading="lazy" alt="The retrieval mechanism retracts after a missed grasp; the cube remains at the bottom of the tank."></a>
+          <div class="recovery-detail">
+            <div class="recovery-readout" aria-live="polite"><span id="recovery-number">03 / 07</span><h4 id="recovery-step-title">Check: cube did not rise</h4><p id="recovery-description">The empty result selects the retry branch.</p></div>
+            <svg class="recovery-graph" viewBox="0 0 600 270" role="img" aria-labelledby="recovery-graph-title recovery-graph-desc"><title id="recovery-graph-title">Water retrieval controller</title><desc id="recovery-graph-desc">Enter, catch, then raise and check. An empty grasp goes to retry and back to catch. A caught cube goes to deliver. The active recorded node is highlighted.</desc><defs><marker id="recovery-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke"/></marker></defs>
+              <g fill="none" stroke="#8b99a5" stroke-width="2" marker-end="url(#recovery-arrow)"><path d="M 140 62 H 224"/><path d="M 354 62 H 438"/><path data-recovery-edge="empty" d="M 503 88 V 135 H 289 V 176"/><path data-recovery-edge="retry" d="M 224 203 H 190 V 62 H 224"/><path data-recovery-edge="caught" d="M 568 62 H 587 V 203 H 568"/></g>
+              <text x="343" y="124" class="graph-label">empty → retry</text><text x="486" y="163" class="graph-label">caught</text>
+              <g data-recovery-node="enter"><rect x="10" y="35" width="130" height="54" rx="5"/><text x="75" y="68">enter</text></g><g data-recovery-node="catch"><rect x="224" y="35" width="130" height="54" rx="5"/><text x="289" y="68">catch</text></g><g data-recovery-node="raise" class="active"><rect x="438" y="35" width="130" height="54" rx="5"/><text x="503" y="68">raise / check</text></g><g data-recovery-node="retry"><rect x="224" y="176" width="130" height="54" rx="5"/><text x="289" y="209">retry</text></g><g data-recovery-node="deliver"><rect x="438" y="176" width="130" height="54" rx="5"/><text x="503" y="209">deliver</text></g>
+            </svg>
+            <div class="recovery-values"><p>Recorded time <strong id="recovery-time">25.64 s</strong></p><p>Cube rise <strong id="recovery-height">0.0 mm</strong></p></div>
+            <label class="recovery-slider-label" for="recovery-step">Recorded configuration</label><input id="recovery-step" type="range" min="0" max="6" step="1" value="2" aria-valuetext="3 of 7: Check: cube did not rise">
+            <div class="recovery-steps" role="group" aria-label="Recorded recovery configurations"><button type="button" data-recovery-step="0" aria-pressed="false">1 · Lower</button><button type="button" data-recovery-step="1" aria-pressed="false">2 · Miss</button><button type="button" data-recovery-step="2" aria-pressed="true">3 · Check</button><button type="button" data-recovery-step="3" aria-pressed="false">4 · Shift</button><button type="button" data-recovery-step="4" aria-pressed="false">5 · Catch</button><button type="button" data-recovery-step="5" aria-pressed="false">6 · Check</button><button type="button" data-recovery-step="6" aria-pressed="false">7 · Deliver</button></div>
+          </div>
+        </div>
+        <figcaption>CAD renders of seven configurations from one archived graph execution, separate from the evaluation rollouts above. The height check reads the cube’s position directly from the simulator and requires a rise of 30 mm. This example does not test camera sensing. The diagram shows the task path; error and abort branches are included in the downloadable graph. The video presents these configurations as a storyboard, with each held for three seconds.</figcaption>
+        <div class="iteration-downloads"><a href="assets/iterations/controller-recovery.mp4" download>Recovery video ↓</a><a href="assets/iterations/controller-recovery.pdf" download>Figure PDF ↓</a><a href="assets/iterations/controller-graph.json" download>Full controller graph ↓</a><a href="assets/iterations/recovery-trace.csv" download>Recorded trace ↓</a><a href="assets/iterations/recovery.json" download>Sources ↓</a></div>
+        <noscript><p>The rendering above shows the empty-grasp check. Download the recovery video to view all seven configurations.</p></noscript>
+      </figure>
     </section>
 
     <section class="section container" id="verification" aria-labelledby="verification-title">
-      <div class="section-heading"><h2 id="verification-title">Mechanical verification</h2><p>Finite-element analysis evaluates stress under task and jam loads. Geometric checks assess motion, assembly access, and mechanical constraints. Explore the actual CAD and numerical results below.</p></div>
+      <div class="section-heading"><h2 id="verification-title">Mechanical verification</h2><p>Can the parts move freely and be assembled? Will they withstand a jam? Explore the CAD checks and finite-element analysis used to answer these questions.</p></div>
       <div class="verification-tabs" role="tablist" aria-label="Mechanical verification examples">
         <button type="button" role="tab" id="verification-tab-fem" aria-controls="verification-fem" aria-selected="true" tabindex="0" data-verification-tab="fem"><span class="verification-number">01</span>Finite-element analysis</button>
         <button type="button" role="tab" id="verification-tab-motion" aria-controls="verification-motion" aria-selected="false" tabindex="-1" data-verification-tab="motion"><span class="verification-number">02</span>Motion & clearance</button>
@@ -208,127 +395,17 @@
       </div>
     </section>
 
-    <section class="section container" id="comparisons" aria-labelledby="comparisons-title">
-      <div class="section-heading"><h2 id="comparisons-title">Task performance</h2><p>Stock fingers and AGCCD receive the same policy-search budget and are evaluated on the same 40 held-out placements per task in simulation. These selected paired trials illustrate improvements in completion and speed.</p></div>
-      <div class="comparison-tabs" role="tablist" aria-label="Stock gripper comparisons">
-        <button type="button" role="tab" id="comparison-tab-plug" aria-controls="comparison-plug" aria-selected="true" tabindex="0" data-comparison-tab="plug">Ethernet unplugging</button>
-        <button type="button" role="tab" id="comparison-tab-card" aria-controls="comparison-card" aria-selected="false" tabindex="-1" data-comparison-tab="card">Card pickup</button>
-        <button type="button" role="tab" id="comparison-tab-tank" aria-controls="comparison-tank" aria-selected="false" tabindex="-1" data-comparison-tab="tank">Water retrieval</button>
-      </div>
-      <div class="comparison-panel" id="comparison-plug" role="tabpanel" aria-labelledby="comparison-tab-plug" tabindex="0">
-        <div class="comparison-intro"><p>Both grippers extract the blue target cable; AGCCD completes the selected trial faster.</p><div class="comparison-playback"><button type="button" data-play-pair aria-label="Play both ethernet unplugging videos from the beginning">Play both</button><button type="button" data-pause-pair disabled>Pause</button><span>2× playback</span></div></div>
-        <div class="comparison-pair">
-          <figure><div class="comparison-column-title"><h3>Stock gripper</h3><span>Stock parallel fingers</span></div><video controls muted playsinline preload="none" data-manual-play data-src="assets/comparisons/plug_stock.mp4?v=ethernet-2" poster="assets/comparisons/plug_stock.webp?v=ethernet-2" width="960" height="960" aria-label="Ethernet unplugging: Stock gripper, selected matched trial">Your browser does not support video. <a href="assets/comparisons/plug_stock.mp4?v=ethernet-2">Download this clip.</a></video><figcaption><p><strong>Successful extraction.</strong> Selected trial: 17.84 s.</p><div class="comparison-metrics"><span><strong>9/40</strong> held-out successes</span><span><strong>29.1</strong> successes/hour</span></div><a href="assets/comparisons/plug_stock.mp4?v=ethernet-2" download>Download video ↓</a></figcaption></figure>
-          <figure><div class="comparison-column-title"><h3>AGCCD</h3><span>Task-specific mechanism + controller</span></div><video controls muted playsinline preload="none" data-manual-play data-src="assets/comparisons/plug_coopt.mp4?v=ethernet-2" poster="assets/comparisons/plug_coopt.webp?v=ethernet-2" width="960" height="960" aria-label="Ethernet unplugging: AGCCD, selected matched trial">Your browser does not support video. <a href="assets/comparisons/plug_coopt.mp4?v=ethernet-2">Download this clip.</a></video><figcaption><p><strong>Successful extraction.</strong> Selected trial: 10.96 s.</p><div class="comparison-metrics"><span><strong>37/40</strong> held-out successes</span><span><strong>158.9</strong> successes/hour</span></div><a href="assets/comparisons/plug_coopt.mp4?v=ethernet-2" download>Download video ↓</a></figcaption></figure>
-        </div>
-        <p class="comparison-selection">Stock selection: successful trial with the greatest extraction distance, after ties in completion time. Both videos use held-out placement 22.</p><p class="comparison-status sr-only" role="status"></p>
-        <details class="performance-data"><summary>Selection and full evaluation data</summary><p>Clips are replays of the saved design, controller, and placement. All replay outcomes match the historical logs. The rates above include all 40 held-out trials; throughput includes failed attempts and a 10-second reset. Clips are illustrative selections, not additional evaluation trials. Cable jackets interpolate the recorded segments; extended slack tails and connector finishes are visual detail.</p><a href="assets/comparisons/plug.json?v=ethernet-2" download>Selection rule, all trial outcomes, and CAD inventory ↓</a></details>
-      </div>
-      <div class="comparison-panel" id="comparison-card" role="tabpanel" aria-labelledby="comparison-tab-card" tabindex="0" hidden>
-        <div class="comparison-intro"><p>The task-specific mechanism lifts the card and seats it in the holder.</p><div class="comparison-playback"><button type="button" data-play-pair aria-label="Play both card pickup videos from the beginning">Play both</button><button type="button" data-pause-pair disabled>Pause</button><span>2× playback</span></div></div>
-        <div class="comparison-pair">
-          <figure><div class="comparison-column-title"><h3>Stock gripper</h3><span>Stock parallel fingers</span></div><video controls muted playsinline preload="none" data-manual-play data-src="assets/comparisons/card_stock.mp4" poster="assets/comparisons/card_stock.webp" width="960" height="960" aria-label="Card pickup: Stock gripper, selected matched trial">Your browser does not support video. <a href="assets/comparisons/card_stock.mp4">Download this clip.</a></video><figcaption><p><strong>Card not seated.</strong> Selected trial: 11.68 s.</p><div class="comparison-metrics"><span><strong>0/40</strong> held-out successes</span><span><strong>0</strong> successes/hour</span></div><a href="assets/comparisons/card_stock.mp4" download>Download video ↓</a></figcaption></figure>
-          <figure><div class="comparison-column-title"><h3>AGCCD</h3><span>Task-specific mechanism + controller</span></div><video controls muted playsinline preload="none" data-manual-play data-src="assets/comparisons/card_coopt.mp4" poster="assets/comparisons/card_coopt.webp" width="960" height="960" aria-label="Card pickup: AGCCD, selected matched trial">Your browser does not support video. <a href="assets/comparisons/card_coopt.mp4">Download this clip.</a></video><figcaption><p><strong>Card picked up and seated.</strong> Selected trial: 15.00 s.</p><div class="comparison-metrics"><span><strong>37/40</strong> held-out successes</span><span><strong>135.1</strong> successes/hour</span></div><a href="assets/comparisons/card_coopt.mp4" download>Download video ↓</a></figcaption></figure>
-        </div>
-        <p class="comparison-selection">Stock selection: closest final alignment with the slot plane among the 40 trials. This does not indicate a successful grasp. Both videos use held-out placement 13.</p><p class="comparison-status sr-only" role="status"></p>
-        <details class="performance-data"><summary>Selection and full evaluation data</summary><p>Clips are replays of the saved design, controller, and placement. All replay outcomes match the historical logs. The rates above include all 40 held-out trials; throughput includes failed attempts and a 10-second reset. Clips are illustrative selections, not additional evaluation trials.</p><a href="assets/comparisons/card.json" download>Selection rule, all trial outcomes, and CAD inventory ↓</a></details>
-      </div>
-      <div class="comparison-panel" id="comparison-tank" role="tabpanel" aria-labelledby="comparison-tab-tank" tabindex="0" hidden>
-        <div class="comparison-intro"><p>The extended mechanism reaches the cube, retains it during retraction, and delivers it to the tray.</p><div class="comparison-playback"><button type="button" data-play-pair aria-label="Play both water retrieval videos from the beginning">Play both</button><button type="button" data-pause-pair disabled>Pause</button><span>2× playback</span></div></div>
-        <div class="comparison-pair">
-          <figure><div class="comparison-column-title"><h3>Stock gripper</h3><span>Stock parallel fingers</span></div><video controls muted playsinline preload="none" data-manual-play data-src="assets/comparisons/tank_stock.mp4" poster="assets/comparisons/tank_stock.webp" width="960" height="960" aria-label="Water retrieval: Stock gripper, selected matched trial">Your browser does not support video. <a href="assets/comparisons/tank_stock.mp4">Download this clip.</a></video><figcaption><p><strong>Target approach unreachable.</strong> Selected trial: 6.30 s.</p><div class="comparison-metrics"><span><strong>0/40</strong> held-out successes</span><span><strong>0</strong> successes/hour</span></div><a href="assets/comparisons/tank_stock.mp4" download>Download video ↓</a></figcaption></figure>
-          <figure><div class="comparison-column-title"><h3>AGCCD</h3><span>Task-specific mechanism + controller</span></div><video controls muted playsinline preload="none" data-manual-play data-src="assets/comparisons/tank_coopt.mp4" poster="assets/comparisons/tank_coopt.webp" width="960" height="960" aria-label="Water retrieval: AGCCD, selected matched trial">Your browser does not support video. <a href="assets/comparisons/tank_coopt.mp4">Download this clip.</a></video><figcaption><p><strong>Cube delivered to the tray.</strong> Selected trial: 30.02 s.</p><div class="comparison-metrics"><span><strong>21/40</strong> held-out successes</span><span><strong>44.9</strong> successes/hour</span></div><a href="assets/comparisons/tank_coopt.mp4" download>Download video ↓</a></figcaption></figure>
-        </div>
-        <p class="comparison-selection">All stock trials tie at zero cube lift. Placement 6 is shown alongside a successful AGCCD run at the same placement; the stock clip is not uniquely better than the other attempts.</p><p class="comparison-status sr-only" role="status"></p>
-        <details class="performance-data"><summary>Selection and full evaluation data</summary><p>Clips are replays of the saved design, controller, and placement. All replay outcomes match the historical logs. The rates above include all 40 held-out trials; throughput includes failed attempts and a 10-second reset. Clips are illustrative selections, not additional evaluation trials.</p><a href="assets/comparisons/tank.json" download>Selection rule, all trial outcomes, and CAD inventory ↓</a></details>
-      </div>
-      <noscript><style>.comparison-tabs,.comparison-playback{display:none}.comparison-panel[hidden]{display:block!important}.comparison-panel+.comparison-panel{margin-top:40px}</style></noscript>
-    </section>
+    <section class="section results-section" id="results" aria-labelledby="results-title"><div class="container"><div class="section-heading"><h2 id="results-title">Preliminary simulation results</h2><p>AGCCD completed all six tasks with an average success rate of 83% over 40 held-out placements per task. Stock fingers succeeded only on Ethernet unplugging, where AGCCD increased throughput by 446%. <a href="#hardware">See the physical prototype ↓</a></p></div>
+      <div class="results-figures"><figure><h3>Successful executions per hour</h3><a href="assets/images/throughput.webp" target="_blank" rel="noopener"><img src="assets/images/throughput.webp" width="1130" height="730" loading="lazy" alt="Paper chart comparing stock fingers and AGCCD on six tasks. Stock fingers succeed only on Ethernet unplugging. AGCCD succeeds on all six; error bars are 95% confidence intervals."></a><figcaption>Throughput counts successful executions per hour. Error bars show 95% confidence intervals.</figcaption></figure><figure><h3>Peak stress before and after FEM feedback</h3><a href="assets/images/stress.webp" target="_blank" rel="noopener"><img src="assets/images/stress.webp" width="1130" height="710" loading="lazy" alt="Paper chart showing lower peak stress after finite-element feedback for all six grippers. Tank retrieval remains above the PLA strength threshold."></a><figcaption>Peak stress fell by 56–96% across designs, with a median reduction of 91%. The dotted line marks the strength of PLA.</figcaption></figure></div>
+      <p class="results-note"><strong>Strength limit.</strong> Under jam loads, peak stress in the water-retrieval design still exceeded the strength of PLA by 13%. Broader co-design comparisons, failure-diagnosis ablations, and physical evaluation across the six tasks remain future work.</p>
+    </div></section>
 
-    <section class="section container" id="iterations" aria-labelledby="iterations-title">
-      <div class="section-heading performance-heading"><h2 id="iterations-title">Design optimization</h2><p>From an initial mechanism to a revised design that addresses its observed failure.</p></div>
-      <div class="optimization-tabs" role="tablist" aria-label="Design optimization examples">
-        <button type="button" role="tab" id="optimization-tab-water" aria-controls="optimization-water" aria-selected="true" tabindex="0" data-optimization-tab="water"><span aria-hidden="true">01</span> Water retrieval</button>
-        <button type="button" role="tab" id="optimization-tab-card" aria-controls="optimization-card" aria-selected="false" tabindex="-1" data-optimization-tab="card"><span aria-hidden="true">02</span> Card pickup</button>
-      </div>
-      <article class="performance-task" id="optimization-water" role="tabpanel" aria-labelledby="optimization-tab-water">
-        <div class="performance-task-heading"><h3 id="retrieval-performance-title">Retaining the grasp during retraction</h3><p>The initial scissor gripper releases the cube as it folds. The revised mechanism adds a latch to keep the jaws closed.</p></div>
-        <div class="performance-pair">
-          <figure class="design-panel design-panel-initial">
-            <div class="design-stage"><span class="stage-index" aria-hidden="true">01</span><div><span class="stage-label">Initial design</span><h4>Scissor gripper · no latch</h4></div></div>
-            <video id="unlatched-video" controls muted playsinline preload="none" data-manual-play data-src="assets/iterations/water-unlatched.mp4" poster="assets/iterations/water-unlatched.webp" width="920" height="1020" aria-label="Scissor gripper without a latch: grasp, lift, and drop during retraction"></video>
-            <figcaption><p><strong>Grasp lost.</strong> The jaws reopen during retraction, dropping the cube back into the tank.</p><span class="performance-source">Mechanism study · 1× playback</span></figcaption>
-            <a class="performance-download" href="assets/iterations/water-unlatched.mp4" download>Download video ↓</a>
-          </figure>
-          <figure class="design-panel design-panel-revised">
-            <div class="design-stage"><span class="stage-index" aria-hidden="true">02</span><div><span class="stage-label">Revised design</span><h4>Latch added</h4></div></div>
-            <video id="latched-video" controls muted playsinline preload="none" data-manual-play data-src="assets/iterations/water-final.mp4" poster="assets/iterations/water-final.webp" width="920" height="1020" aria-label="Final scissor-latch gripper retaining the cube during retraction and delivering it to the tray"></video>
-            <figcaption><p><strong>Grasp retained.</strong> The latch holds the jaws closed through retraction; the cube is delivered to the tray.</p><span class="performance-source">Recorded evaluation rollout · 2× playback · 21/40 successes</span></figcaption>
-            <a class="performance-download" href="assets/iterations/water-final.mp4" download>Download video ↓</a>
-          </figure>
-        </div>
-        <p class="performance-note">Initial: an illustrative unlatched variant. Revised: the recorded final design. Each video has independent playback controls.</p>
-        <details class="performance-data"><summary>Evaluation data and rendering sources</summary><p>The paper’s water-retrieval benchmark reports 0/40 successes with stock fingers, 8/40 with an early latched design, and 21/40 with the final design, using the same placements and policy-search budget. The unlatched study above has no benchmark score.</p><div class="iteration-downloads"><a href="assets/iterations/water-unlatched.json" download>Unlatched study &amp; CAD checks ↓</a><a href="assets/iterations/tank-cad-comparison.json" download>Recorded evaluation data ↓</a><a href="assets/iterations/cad-render-audit.json" download>Historical CAD inventory ↓</a></div></details>
-      </article>
-      <article class="performance-task" id="optimization-card" role="tabpanel" aria-labelledby="optimization-tab-card" hidden>
-        <div class="performance-task-heading"><h3 id="card-performance-title">Picking up a card from a flat surface</h3><p>Stock fingers leave the card on the mat. A slider-crank mechanism introduces a thin contact surface beneath the card.</p></div>
-        <div class="performance-pair">
-          <figure class="design-panel design-panel-initial">
-            <div class="design-stage"><span class="stage-index" aria-hidden="true">01</span><div><span class="stage-label">Baseline</span><h4>Stock parallel fingers</h4></div></div>
-            <video id="card-stock-video" controls muted playsinline preload="none" data-manual-play data-src="assets/iterations/card-stock.mp4" poster="assets/iterations/card-stock.webp" width="920" height="764" aria-label="Stock parallel fingers leaving the card on the mat"></video>
-            <figcaption><p><strong>Card remains on the mat.</strong> The stock fingers fail to lift it from the surface.</p><span class="performance-source">Recorded evaluation rollout · 0/40 held-out successes</span></figcaption>
-            <a class="performance-download" href="assets/iterations/card-stock.mp4" download>Download video ↓</a>
-          </figure>
-          <figure class="design-panel design-panel-revised">
-            <div class="design-stage"><span class="stage-index" aria-hidden="true">02</span><div><span class="stage-label">Task-specific design</span><h4>Slider-crank pickup</h4></div></div>
-            <video id="card-final-video" controls muted playsinline preload="none" data-manual-play data-src="assets/iterations/card-final.mp4" poster="assets/iterations/card-final.webp" width="920" height="764" aria-label="Final card-pickup mechanism lifting the card and seating it in the holder"></video>
-            <figcaption><p><strong>Card picked up and placed.</strong> The mechanism slides beneath the card, tips it into a grasp, and seats it in the holder.</p><span class="performance-source">Recorded evaluation rollout · 37/40 held-out successes</span></figcaption>
-            <a class="performance-download" href="assets/iterations/card-final.mp4" download>Download video ↓</a>
-          </figure>
-        </div>
-        <p class="performance-note">Matched placement from the held-out evaluation; success rates use all 40 placements with the same policy-search budget. Recorded rollouts are shown at 2× speed.</p>
-        <div class="iteration-downloads"><a href="assets/iterations/card-cad-comparison.json" download>Evaluation data &amp; sources ↓</a></div>
-      </article>
-      <noscript><style>.optimization-tabs{display:none}.performance-task[hidden]{display:block!important}.performance-task+.performance-task{margin-top:40px}</style></noscript>
-      <figure class="recovery-figure" aria-labelledby="recovery-title">
-        <div class="recovery-heading"><h3 id="recovery-title">Controller recovery after a missed grasp</h3><p>A fixed sequence proceeds after the grasp. The feedback graph checks whether the cube rose, and can open, shift, and try again. Select a recorded configuration to follow the executed branch.</p></div>
-        <div class="recovery-layout">
-          <a id="recovery-full" href="assets/iterations/recovery-3.png" target="_blank" rel="noopener" aria-label="Open the selected CAD rendering at full resolution"><img id="recovery-image" src="assets/iterations/recovery-3.webp" width="900" height="1394" loading="lazy" alt="The retrieval mechanism retracts after a missed grasp; the cube remains at the bottom of the tank."></a>
-          <div class="recovery-detail">
-            <div class="recovery-readout" aria-live="polite"><span id="recovery-number">03 / 07</span><h4 id="recovery-step-title">Check: cube did not rise</h4><p id="recovery-description">The empty result selects the retry branch.</p></div>
-            <svg class="recovery-graph" viewBox="0 0 600 270" role="img" aria-labelledby="recovery-graph-title recovery-graph-desc"><title id="recovery-graph-title">Water retrieval controller</title><desc id="recovery-graph-desc">Enter, catch, then raise and check. An empty grasp goes to retry and back to catch. A caught cube goes to deliver. The active recorded node is highlighted.</desc><defs><marker id="recovery-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke"/></marker></defs>
-              <g fill="none" stroke="#8b99a5" stroke-width="2" marker-end="url(#recovery-arrow)"><path d="M 140 62 H 224"/><path d="M 354 62 H 438"/><path data-recovery-edge="empty" d="M 503 88 V 135 H 289 V 176"/><path data-recovery-edge="retry" d="M 224 203 H 190 V 62 H 224"/><path data-recovery-edge="caught" d="M 568 62 H 587 V 203 H 568"/></g>
-              <text x="343" y="124" class="graph-label">empty → retry</text><text x="486" y="163" class="graph-label">caught</text>
-              <g data-recovery-node="enter"><rect x="10" y="35" width="130" height="54" rx="5"/><text x="75" y="68">enter</text></g><g data-recovery-node="catch"><rect x="224" y="35" width="130" height="54" rx="5"/><text x="289" y="68">catch</text></g><g data-recovery-node="raise" class="active"><rect x="438" y="35" width="130" height="54" rx="5"/><text x="503" y="68">raise / check</text></g><g data-recovery-node="retry"><rect x="224" y="176" width="130" height="54" rx="5"/><text x="289" y="209">retry</text></g><g data-recovery-node="deliver"><rect x="438" y="176" width="130" height="54" rx="5"/><text x="503" y="209">deliver</text></g>
-            </svg>
-            <div class="recovery-values"><p>Recorded time <strong id="recovery-time">25.64 s</strong></p><p>Cube rise <strong id="recovery-height">0.0 mm</strong></p></div>
-            <label class="recovery-slider-label" for="recovery-step">Recorded configuration</label><input id="recovery-step" type="range" min="0" max="6" step="1" value="2" aria-valuetext="3 of 7: Check: cube did not rise">
-            <div class="recovery-steps" role="group" aria-label="Recorded recovery configurations"><button type="button" data-recovery-step="0" aria-pressed="false">1 · Lower</button><button type="button" data-recovery-step="1" aria-pressed="false">2 · Miss</button><button type="button" data-recovery-step="2" aria-pressed="true">3 · Check</button><button type="button" data-recovery-step="3" aria-pressed="false">4 · Shift</button><button type="button" data-recovery-step="4" aria-pressed="false">5 · Catch</button><button type="button" data-recovery-step="5" aria-pressed="false">6 · Check</button><button type="button" data-recovery-step="6" aria-pressed="false">7 · Deliver</button></div>
-          </div>
-        </div>
-        <figcaption>CAD renders of seven configurations from one archived graph execution, separate from the evaluation rollouts above. The height check uses a simulator-state camera stub with a 30 mm cube-rise threshold. The diagram shows the task path; error and abort branches are included in the downloadable graph. The video presents these configurations as a storyboard, with each held for three seconds.</figcaption>
-        <div class="iteration-downloads"><a href="assets/iterations/controller-recovery.mp4" download>Recovery video ↓</a><a href="assets/iterations/controller-recovery.pdf" download>Figure PDF ↓</a><a href="assets/iterations/controller-graph.json" download>Full controller graph ↓</a><a href="assets/iterations/recovery-trace.csv" download>Recorded trace ↓</a><a href="assets/iterations/recovery.json" download>Sources ↓</a></div>
-        <noscript><p>The rendering above shows the empty-grasp check. Download the recovery video to view all seven configurations.</p></noscript>
-      </figure>
-    </section>
-
-    <section class="section task-section" id="tasks" aria-labelledby="tasks-title">
-      <div class="container">
-        <div class="section-heading"><h2 id="tasks-title">Task demonstrations</h2><p>Six manipulation tasks evaluated in simulation. Select a task, then switch between the full rollout and a close-up of its mechanism.</p></div>
-        <div class="task-tabs" id="task-tabs" role="tablist" aria-label="Manipulation tasks"></div>
-        <div class="task-panel" id="task-panel" role="tabpanel" aria-labelledby="tab-advil_cap">
-          <div class="task-media"><div class="view-toolbar"><div class="view-switch" role="group" aria-label="Video view"><button data-view="wide" aria-pressed="true">Full task</button><button data-view="detail" aria-pressed="false">Mechanism close-up</button><button data-view="below" aria-pressed="false" hidden>Underside</button></div><span class="simulation-label">Simulation</span></div>
-            <video id="task-video" controls muted loop playsinline preload="none" poster="assets/posters/advil_cap.webp" aria-label="Selected task demonstration"></video>
-            <div class="video-footer"><span id="task-speed">1× playback</span><a id="task-download" href="assets/videos/advil_cap.mp4" download>Download clip <span aria-hidden="true">↓</span></a></div>
-          </div>
-          <div class="task-story" aria-live="polite"><span class="tag" id="task-category"></span><h3 id="task-title"></h3><p id="task-goal"></p><h4>How the mechanism works</h4><p id="task-mechanism"></p><ol id="task-steps"></ol></div>
-        </div>
-        <p class="media-caption task-note" id="task-note"></p>
-      </div>
+    <section class="section container" id="hardware" aria-labelledby="hardware-title"><div class="section-heading"><h2 id="hardware-title">Physical prototype</h2><p>The team built the water-retrieval mechanism and tested its motion on a dry tabletop. The first clip illustrates assembly. The second shows the robot grasping a block.</p></div>
+      <div class="hardware-grid"><figure><div class="figure-label"><span>Component assembly</span><span>Assembly illustration</span></div><video data-src="assets/videos/assembly.mp4" controls muted loop playsinline preload="none" poster="assets/posters/assembly.webp" aria-label="Illustrated assembly of the scissor linkage, latch, jaws, and spring"></video><figcaption>A scissor linkage, latch, jaws, and spring turn gripper actuation into reach and object retention.</figcaption></figure><figure><div class="figure-label"><span>Physical demonstration</span><span>Physical robot · 2× speed</span></div><video data-src="assets/videos/hardware.mp4" controls muted loop playsinline preload="none" poster="assets/posters/hardware.webp" aria-label="Fabricated retrieval mechanism operating on a dry tabletop"></video><figcaption>The physical demonstration covers extension, grasping and retraction. The underwater retrieval results come from simulation.</figcaption></figure></div>
     </section>
 
     <section class="section container" id="explore" aria-labelledby="explore-title">
-      <div class="section-heading"><h2 id="explore-title">Interactive mechanism models</h2><p>Inspect each mechanism together with the object it manipulates. Scrub the recorded motion to see how the parts engage, move, and release the object.</p></div>
+      <div class="section-heading"><h2 id="explore-title">Interactive 3D models</h2><p>Rotate each assembly and step through its recorded motion to see where the mechanism makes contact with the object. <a href="#library">Browse the mechanism library ↓</a></p></div>
       <div class="explorer" id="explorer">
         <div class="explorer-visual">
           <div class="explorer-toolbar"><span id="model-title">Water retrieval mechanism</span><div role="group" aria-label="Camera views"><button data-camera="contact" hidden>Contact detail</button><button data-camera="home" title="Reset camera">Reset</button><button data-camera="front">Front</button><button data-camera="side">Side</button><button data-camera="below">Under</button></div></div>
@@ -366,30 +443,44 @@
     </section>
 
     <section class="section library-section" id="library" aria-labelledby="library-title"><div class="container">
-      <div class="section-heading"><h2 id="library-title">Parametric mechanism library</h2><p>The design harness includes 28 mechanisms for motion transmission, force amplification, sequencing, state retention, and adaptive contact.</p></div>
+      <div class="section-heading"><h2 id="library-title">Mechanism library</h2><p>Explore the 28 mechanisms that agents can combine to transmit motion, amplify force, sequence contacts, or hold a position.</p></div>
       <div class="library-layout"><div class="library-browser"><label for="mechanism-filter">Find a mechanical function</label><select id="mechanism-filter"><option value="all">All mechanisms (28)</option></select><div id="mechanism-list" class="mechanism-list" role="group" aria-label="Choose a mechanism"></div></div><div class="library-player"><div class="library-player-title"><h3 id="mechanism-name">Toggle linkage</h3><span class="tag" id="mechanism-category">Amplify force</span></div><video id="mechanism-video" controls muted loop playsinline preload="none" poster="assets/posters/library-toggle.webp" aria-label="Annotated toggle mechanism animation"></video><p class="media-caption"><span class="legend-dot input-dot"></span> Blue: input <span class="legend-dot output-dot"></span> Orange: output <span class="library-caption-separator">·</span> Annotated mechanism simulation</p></div></div>
     </div></section>
 
-    <section class="section container" id="hardware" aria-labelledby="hardware-title"><div class="section-heading"><h2 id="hardware-title">Physical prototype</h2><p>The retrieval mechanism is fabricated and mounted on the physical robot. The following videos show the component assembly and a dry-tabletop demonstration.</p></div>
-      <div class="hardware-grid"><figure><div class="figure-label"><span>Component assembly</span><span>Assembly illustration</span></div><video data-src="assets/videos/assembly.mp4" controls muted loop playsinline preload="none" poster="assets/posters/assembly.webp" aria-label="Illustrated assembly of the scissor linkage, latch, jaws, and spring"></video><figcaption>A scissor linkage, latch, jaws, and spring turn gripper actuation into reach and object retention.</figcaption></figure><figure><div class="figure-label"><span>Physical demonstration</span><span>Physical robot · 2× speed</span></div><video data-src="assets/videos/hardware.mp4" controls muted loop playsinline preload="none" poster="assets/posters/hardware.webp" aria-label="Fabricated retrieval mechanism operating on a dry tabletop"></video><figcaption>The printed mechanism operates on a dry tabletop. This clip demonstrates physical motion and object handling; it is not an underwater trial.</figcaption></figure></div>
-    </section>
-
-    <section class="section results-section" id="results" aria-labelledby="results-title"><div class="container"><div class="section-heading"><h2 id="results-title">Preliminary simulation results</h2><p>Throughput is measured over 40 held-out placements per task. AGCCD achieves an average success rate of 83% across the six tasks. Stock gripper fingers succeed only on Ethernet cable unplugging, where AGCCD improves throughput by 446%.</p></div>
-      <div class="results-figures"><figure><h3>Successful executions per hour</h3><a href="assets/images/throughput.webp" target="_blank" rel="noopener"><img src="assets/images/throughput.webp" width="1130" height="730" loading="lazy" alt="Paper chart comparing stock fingers and AGCCD on six tasks. Stock fingers succeed only on Ethernet unplugging. AGCCD succeeds on all six; error bars are 95% confidence intervals."></a><figcaption>Higher is better. Same task specifications; 40 held-out placements per task, with 95% confidence intervals.</figcaption></figure><figure><h3>Peak stress before and after FEM feedback</h3><a href="assets/images/stress.webp" target="_blank" rel="noopener"><img src="assets/images/stress.webp" width="1130" height="710" loading="lazy" alt="Paper chart showing lower peak stress after finite-element feedback for all six grippers. Tank retrieval remains above the PLA strength threshold."></a><figcaption>Lower is better. Peak stress falls by 56–96%. The dotted line marks the strength of PLA.</figcaption></figure></div>
-      <p class="results-note"><strong>Scope of these results.</strong> These are the paper’s preliminary simulation findings. The water-retrieval design remains 13% above PLA strength under jam loads. Broader co-design comparisons, failure-diagnosis ablations, and physical evaluation across the six tasks remain future work.</p>
-    </div></section>
-
-    <section class="section container paper-section" id="paper" aria-labelledby="paper-section-title"><div><h2 id="paper-section-title">Paper and citation</h2><p>AGCCD: Agentic Gripper and Controller Co-Design<br> with Causal Failure Tracing</p><div class="resource-links"><a class="button primary" href="assets/paper/agccd.pdf">Paper PDF <span aria-hidden="true">↗</span></a><a class="button" href="assets/videos/overview.mp4" download>Video overview <span aria-hidden="true">↓</span></a></div><p class="release-note">arXiv submission forthcoming. Research code is not yet public.</p></div><div class="citation"><div class="citation-heading"><h3>Citation</h3><button class="text-button" id="copy-citation">Copy BibTeX</button></div><pre id="bibtex" tabindex="0" role="region" aria-label="BibTeX citation">@misc{yoo2026agccd,
-  title = {AGCCD: Agentic Gripper and Controller
+    <section class="section container paper-section" id="paper" aria-labelledby="paper-section-title">
+      <div>
+        <h2 id="paper-section-title">Paper and citation</h2>
+        <p>AGCCD: Agentic Gripper and Controller Co-Design with Causal Failure Tracing</p>
+        <p class="release-note">arXiv:2612.23116 · <time datetime="2026-12-14">December 14, 2026</time></p>
+        <div class="resource-links">
+          <a class="button primary" href="https://arxiv.org/abs/2612.23116">arXiv <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          <a class="button" href="assets/paper/agccd.pdf"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H5v20h14V7l-5-5v6h5M9 12h6m-6 4h4"/></svg> Paper PDF</a>
+          <a class="button" href="assets/videos/overview.mp4" download>Video overview ↓</a>
+        </div>
+      </div>
+      <div class="citation">
+        <div class="citation-heading">
+          <h3>BibTeX</h3>
+          <div class="citation-actions">
+            <a id="download-citation" download="agccd.bib" hidden>Download .bib</a>
+            <button class="text-button" id="copy-citation">Copy BibTeX</button>
+          </div>
+        </div>
+        <pre id="bibtex" tabindex="0" role="region" aria-label="BibTeX citation">@misc{yoo2026agccdagenticgrippercontroller,
+  title = {{AGCCD}: Agentic Gripper and Controller
            Co-Design with Causal Failure Tracing},
-  author = {Yoo, Uksang and Kourakin, Anton and
-            Zhu, Alvin and Chen, Kaiyuan and
-            Xie, Shuangyu and Magner, Cael and
-            Goldberg, Ken},
+  author = {Uksang Yoo and Anton Kourakin and Alvin Zhu and
+            Kaiyuan Chen and Shuangyu Xie and Cael Magner and
+            Ken Goldberg},
   year = {2026},
-  note = {Preprint},
-  url = {https://agentic-design.github.io/}
-}</pre><p class="citation-note">Preprint citation. The arXiv identifier will be added after submission.</p><span id="copy-status" class="sr-only" role="status"></span></div></section>
+  eprint = {2612.23116},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.RO},
+  url = {https://arxiv.org/abs/2612.23116}
+}</pre>
+        <span id="copy-status" class="sr-only" role="status"></span>
+      </div>
+    </section>
   </main>
   <footer class="site-footer"><div class="container footer-content"><a href="https://www.berkeley.edu/"><img src="assets/images/berkeley.svg" width="225" height="42" alt="UC Berkeley"></a><div><p>AGCCD · University of California, Berkeley</p><a href="https://github.com/agentic-design/agentic-design.github.io">Website source</a><span aria-hidden="true"> · </span><a href="assets/media-manifest.json">Media provenance</a></div></div></footer>
 </body>

@@ -22,6 +22,55 @@ document.querySelector('#start-viewer').addEventListener('click', async function
 });
 
 const $ = (selector) => document.querySelector(selector);
+const menu = $('#menu-toggle');
+const nav = $('.nav');
+const links = [...document.querySelectorAll('.nav-links a')];
+function closeMenu() {
+  menu.setAttribute('aria-expanded', 'false');
+}
+menu.addEventListener('click', () => {
+  menu.setAttribute('aria-expanded', String(menu.getAttribute('aria-expanded') !== 'true'));
+});
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) closeMenu();
+});
+nav.addEventListener('focusout', event => {
+  if (!nav.contains(event.relatedTarget)) closeMenu();
+});
+nav.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    closeMenu();
+    menu.focus();
+  }
+});
+
+// Each link covers its section and the supporting examples that follow it.
+const chapters = links.map(link => $(link.hash));
+let currentChapter;
+function markChapter() {
+  const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+  const active = atEnd ? links.length - 1 : chapters.findLastIndex(section => section.getBoundingClientRect().top <= 120);
+  if (active === currentChapter) return;
+  currentChapter = active;
+  links.forEach((link, i) => {
+    if (i === active) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+}
+window.addEventListener('scroll', markChapter, { passive: true });
+markChapter();
+
+const overview = $('#overview');
+const film = overview.querySelector('video');
+$('#watch-overview').addEventListener('click', event => {
+  if (!overview.showModal) return;
+  event.preventDefault();
+  overview.showModal();
+  hydrate(film);
+  film.play().catch(() => {}); // Native controls remain available.
+});
+overview.addEventListener('close', () => film.pause());
+
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let paused = reducedMotion.matches || Boolean(navigator.connection?.saveData);
 const visible = new Set();
@@ -82,7 +131,9 @@ document.querySelectorAll('video').forEach(video => {
   observer.observe(video);
 });
 function updateMotionButton() {
-  $('#motion-toggle').textContent = paused ? 'Play animations ▷' : 'Pause animations Ⅱ';
+  const label = paused ? 'Play animations' : 'Pause animations';
+  $('#motion-toggle span').textContent = label;
+  $('#motion-toggle').title = label;
   $('#motion-toggle').setAttribute('aria-pressed', String(paused));
 }
 $('#motion-toggle').addEventListener('click', () => {
@@ -176,18 +227,24 @@ $('#task-tabs').addEventListener('keydown', event => {
   else return;
   event.preventDefault(); buttons[next].focus(); buttons[next].click();
 });
-document.querySelectorAll('.showcase-tile').forEach(tile => tile.addEventListener('click', event => {
-  event.preventDefault(); selectTask(tile.dataset.task, true); $('#tasks').scrollIntoView();
-}));
 document.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', () => selectView(button.dataset.view)));
 function readHash() {
   if (location.hash.startsWith('#task-')) {
+    currentView = 'wide';
     selectTask(location.hash.slice(6));
     $('#tasks').scrollIntoView({ behavior: 'instant' });
   }
 }
 selectTask(tasks[0].id);
 window.addEventListener('hashchange', readHash);
+// The address may already point at this task after a reader scrolls back up.
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#task-"]');
+  if (link && link.hash === location.hash && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
+    event.preventDefault();
+    readHash();
+  }
+});
 if (location.hash.startsWith('#task-')) requestAnimationFrame(readHash);
 
 let selectedMechanism = mechanisms[0].id;
@@ -221,9 +278,12 @@ function renderMechanisms(category = 'all') {
 $('#mechanism-filter').addEventListener('change', event => renderMechanisms(event.target.value));
 renderMechanisms();
 
+const bibtex = $('#bibtex').textContent;
+$('#download-citation').href = 'data:application/x-bibtex;charset=utf-8,' + encodeURIComponent(bibtex + '\n');
+$('#download-citation').hidden = false;
 $('#copy-citation').addEventListener('click', async () => {
   try {
-    await navigator.clipboard.writeText($('#bibtex').textContent);
+    await navigator.clipboard.writeText(bibtex);
     $('#copy-citation').textContent = 'Copied ✓';
     $('#copy-status').textContent = 'BibTeX copied to clipboard.';
     setTimeout(() => { $('#copy-citation').textContent = 'Copy BibTeX'; }, 2200);
@@ -231,6 +291,8 @@ $('#copy-citation').addEventListener('click', async () => {
     const range = document.createRange(); range.selectNodeContents($('#bibtex'));
     const selection = window.getSelection(); selection.removeAllRanges(); selection.addRange(range);
     $('#copy-status').textContent = 'Citation selected. Use your browser’s Copy command.';
+    $('#copy-citation').textContent = 'Selected · Copy manually';
+    setTimeout(() => { $('#copy-citation').textContent = 'Copy BibTeX'; }, 3000);
   }
 });
 
