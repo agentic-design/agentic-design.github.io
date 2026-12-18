@@ -26,7 +26,7 @@
   <meta name="citation_pdf_url" content="https://agentic-design.github.io/assets/paper/agccd.pdf">
   <link rel="canonical" href="https://agentic-design.github.io/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/style.css?v=arxiv-1">
+  <link rel="stylesheet" href="assets/style.css?v=padlock-1">
   <link rel="stylesheet" href="assets/viewer.css?v=arxiv-1">
   <link rel="stylesheet" href="assets/method.css?v=arxiv-1">
   <link rel="stylesheet" href="assets/verification.css?v=arxiv-1">
@@ -39,7 +39,7 @@
       #menu-toggle + #nav-links { display: flex; position: static; box-shadow: none; border: 0; flex-wrap: wrap; padding: 0; }
     }
   </style></noscript>
-  <script type="module" src="assets/app.js?v=arxiv-1"></script>
+  <script type="module" src="assets/app.js?v=padlock-1"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -70,7 +70,15 @@
             <a href="https://www.berkeley.edu/">University of California, Berkeley</a>
           </div>
           <h1 id="paper-title"><span class="sr-only">AGCCD: </span>Agentic Gripper and<br> Controller Co-Design<br> <span class="title-accent">with Causal Failure Tracing</span></h1>
-          <p class="authors"><span>Uksang Yoo</span>, <span>Anton Kourakin</span>, <span>Alvin Zhu</span>, <span>Kaiyuan Chen</span>, <span>Shuangyu Xie</span>, <span>Cael Magner</span>, <span>Ken Goldberg</span></p>
+          <p class="authors">
+            <a href="https://uksangyoo.github.io/" target="_blank" rel="noopener">Uksang Yoo</a>,
+            <a href="https://github.com/akourakin" target="_blank" rel="noopener">Anton Kourakin</a>,
+            <a href="https://alvinzhu.org/" target="_blank" rel="noopener">Alvin Zhu</a>,
+            <a href="https://keplerc.github.io/" target="_blank" rel="noopener">Kaiyuan Chen</a>,
+            <a href="https://ehehee.github.io/" target="_blank" rel="noopener">Shuangyu Xie</a>,
+            <a href="https://www.ocf.berkeley.edu/~cael/" target="_blank" rel="noopener">Cael Magner</a>,
+            <a href="https://goldberg.berkeley.edu/" target="_blank" rel="noopener">Ken Goldberg</a>
+          </p>
           <div class="resource-links">
             <a class="button primary" href="https://arxiv.org/abs/2612.23116">arXiv <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
             <a class="button" href="assets/paper/agccd.pdf"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H5v20h14V7l-5-5v6h5M9 12h6m-6 4h4"/></svg> Paper PDF</a>
@@ -79,19 +87,26 @@
           </div>
         </div>
         <figure class="hero-figure">
-          <div class="drawing">
-            <img src="assets/images/padlock_key.webp" width="1000" height="728" fetchpriority="high" alt="CAD rendering of the gripper holding a key in a padlock">
-            <svg viewBox="0 0 820 600" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">
-              <path d="M365 158 265 58H56M276 392 166 502H24M583 501l55 55h142"/>
-              <g fill="currentColor" stroke="white" stroke-width="3">
-                <circle cx="365" cy="158" r="7"/><circle cx="276" cy="392" r="7"/><circle cx="583" cy="501" r="7"/>
-              </g>
-            </svg>
-            <span class="label-base">Gripper base</span>
-            <span class="label-spring">Spring-loaded carriage</span>
-            <span class="label-lock">Padlock</span>
+          <figcaption>
+            <span>Padlock unlocking <span class="simulation">· Simulation</span></span>
+            <a href="#task-padlock_key">Full demo <span aria-hidden="true">↓</span></a>
+          </figcaption>
+          <video id="padlock-film" data-src="assets/videos/padlock-highlight.mp4" muted loop playsinline preload="none"
+                 width="1080" height="720" poster="assets/posters/padlock-highlight.webp"
+                 aria-label="Simulated padlock mechanism seen from below. The hood aligns the lock, the key slides in, and the blue helical drum turns the key to release the shackle."></video>
+          <div class="film-controls" role="group" aria-label="Padlock highlight playback" hidden>
+            <button id="padlock-play" aria-label="Play padlock highlight" aria-controls="padlock-film">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path class="play-icon" d="M6 3.5 21 12 6 20.5z"/>
+                <path class="pause-icon" d="M5 4h5v16H5zM14 4h5v16h-5z"/>
+              </svg>
+            </button>
+            <button data-start="0" aria-current="step" aria-controls="padlock-film" title="The hood guides the padlock into position.">Align</button>
+            <button data-start="2" aria-controls="padlock-film" title="The key slides into the keyway.">Insert</button>
+            <button data-start="4.2" aria-controls="padlock-film" title="The pin follows the helical groove, rotating the blue drum.">Turn</button>
+            <button data-start="6.55" aria-controls="padlock-film" title="The shackle releases and the gripper reopens.">Unlock</button>
           </div>
-          <figcaption><a href="#task-padlock_key"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 4 14 8-14 8z"/></svg> Watch the padlock demo</a></figcaption>
+          <noscript><a href="assets/videos/padlock-highlight.mp4">Play the underside view</a></noscript>
         </figure>
       </div>
     </section>

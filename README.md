@@ -8,7 +8,7 @@ Static academic project page for **AGCCD: Agentic Gripper and Controller Co-Desi
 python3 -m http.server 8000
 ```
 
-Open http://localhost:8000. The checked-in site needs no installation or build step to serve. There are no analytics or third-party runtime requests. Inter and Patrick Hand are self-hosted under their included SIL Open Font Licenses.
+Open http://localhost:8000. To test seeking in videos, use a server with HTTP byte-range support like GitHub Pages. For example, run `npx serve@14 -l 8000` in place of the Python preview server. The checked-in site needs no installation or build step to serve. There are no analytics or third-party runtime requests. Inter and Patrick Hand are self-hosted under their included SIL Open Font Licenses.
 
 ## Publish
 
@@ -24,9 +24,9 @@ Push to `main`. `.github/workflows/pages.yml` uploads the static assets and depl
 - `src/mechanism-viewer.js`: the interactive 3D viewer source; bundled locally with Three.js into `assets/mechanism-viewer.js`.
 - `assets/models/`: six GLB assemblies, recorded per-part poses, and source provenance.
 - `assets/paper/agccd.pdf`: supplied manuscript `_RSS_2027__Agentic_Design (16).pdf`.
-- `assets/media-manifest.json`: all 45 clips, source paths and SHA-256 hashes, rendering notes, sizes, and codec metadata.
+- `assets/media-manifest.json`: the original 45 clips, source paths and SHA-256 hashes, rendering notes, sizes, and codec metadata.
 
-The opening illustration annotates the padlock CAD rendering and links to its simulation. The page leads from a short overview and the full abstract to six simulated tasks, a dry-tabletop demonstration of the physical prototype and paired comparisons. The method, revisions and mechanical checks explain how the designs evolved. Preliminary results precede the 3D models, mechanism library and citation.
+The opening video follows the padlock mechanism from below and links to the full simulation. Author links point to personal sites and to the [AUTOLAB-listed profile](https://autolab.berkeley.edu/people) for Anton Kourakin. The page leads from a short overview and the full abstract to six simulated tasks, a dry-tabletop demonstration of the physical prototype and paired comparisons. The method, revisions and mechanical checks explain how the designs evolved. Preliminary results precede the 3D models, mechanism library and citation.
 
 Task selection draws on [VABAR](https://berkeleyautomation.github.io/vabar-website/). The footer uses the unmodified [UC Berkeley wordmark](https://brand.berkeley.edu/wp-content/themes/gallantry/dist/imgs/logo-uc-berkeley.svg). The header credits the lab with the [official AUTOLAB logo](https://autolab.berkeley.edu/assets/header/logo.svg). Figure 1’s hand-lettered labels, grouped stages, and forward/feedback arrows draw visual inspiration from [Agentic Robotics, Figure 2](https://berkeleyautomation.github.io/agentic-robotics/). Its diagram and code are original; its content adapts AGCCD manuscript version (16), Figure 1 and §IV.
 
@@ -96,6 +96,14 @@ The exporter reads trusted local `outputs/figures_work/frozen/` files, with the 
 - Figures and numerical results come from the supplied manuscript. Results remain labeled preliminary; the tank design's 13% overload under jam conditions is stated.
 
 Research assets are provided as project supplementary material. This repository does not declare a new license over the paper or media.
+
+## Padlock highlight
+
+The 10-second muted loop on the front page interpolates the 44 sampled poses of the padlock task. It uses the same [CAD meshes](assets/models/padlock_key.glb) and [part poses](assets/models/padlock_key.json) as the interactive viewer. The camera moves underneath the gripper and fades the housing to reveal the key, pin and helical groove. Playback is retimed for inspection, with linear position interpolation and spherical interpolation of rotations. Timing in this clip cannot be used to measure task throughput.
+
+The colors, cutaway and four visible spring coils are illustrative. Coil pitch follows the relative motion of the attachment parts using the archived cylindrical envelopes. The lock and shackle retain the viewer’s simplified geometry. The clip adds no new simulation or experimental results.
+
+Run `python scripts/render_padlock_highlight.py` from the site checkout to rebuild `assets/videos/padlock-highlight.mp4` and `assets/posters/padlock-highlight.webp`. Rendering uses Python 3.11, bpy 4.5.3, NumPy 1.26 and ffmpeg with libx264 and libwebp. Set chapter times in the `data-start` attributes in `index.html` if you change the camera path. The local pause button and the site-wide motion control both work with the highlight. With reduced motion or data saver enabled, only the poster loads until a reader interacts.
 
 ## Overview video
 

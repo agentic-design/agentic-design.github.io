@@ -154,6 +154,63 @@ document.addEventListener('visibilitychange', () => {
 });
 updateMotionButton();
 
+// The chapter times follow the camera moves in render_padlock_highlight.py.
+function setupPadlockFilm() {
+  const video = $('#padlock-film');
+  const toggle = $('#padlock-play');
+  const controls = $('.film-controls');
+  const chapters = [...controls.querySelectorAll('[data-start]')];
+  const starts = chapters.map(button => Number(button.dataset.start));
+  let frame;
+  let active = -1;
+  function updateProgress() {
+    const time = video.currentTime;
+    const index = starts.findLastIndex(start => time >= start);
+    if (index !== active) {
+      chapters.forEach((button, i) => {
+        if (i === index) button.setAttribute('aria-current', 'step');
+        else button.removeAttribute('aria-current');
+        button.style.setProperty('--progress', i < index ? 1 : 0);
+      });
+      active = index;
+    }
+    const end = starts[index + 1] ?? video.duration;
+    const progress = (time - starts[index]) / (end - starts[index]);
+    chapters[index].style.setProperty('--progress', progress);
+  }
+  function tick() {
+    updateProgress();
+    if (!video.paused) frame = requestAnimationFrame(tick);
+  }
+  function updatePlayback() {
+    const label = video.paused ? 'Play padlock highlight' : 'Pause padlock highlight';
+    toggle.title = label;
+    toggle.setAttribute('aria-label', label);
+    toggle.classList.toggle('playing', !video.paused);
+    cancelAnimationFrame(frame);
+    if (Number.isFinite(video.duration)) tick();
+  }
+  toggle.addEventListener('click', () => {
+    if (video.paused) {
+      hydrate(video);
+      video.play().catch(updatePlayback);
+    } else {
+      video.pause();
+    }
+  });
+  chapters.forEach((button, i) => button.addEventListener('click', () => {
+    // Seeking preserves pause so readers can inspect individual stages.
+    hydrate(video);
+    video.currentTime = starts[i];
+  }));
+  video.addEventListener('playing', updatePlayback);
+  video.addEventListener('pause', updatePlayback);
+  video.addEventListener('seeked', updateProgress);
+  video.addEventListener('error', () => { controls.hidden = true; });
+  controls.hidden = false;
+}
+setupPadlockFilm();
+
 function replaceVideo(video, id) {
   stop(video);
   explicitlyPaused.delete(video);
